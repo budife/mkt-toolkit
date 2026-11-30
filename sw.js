@@ -1,5 +1,5 @@
 // Service worker: precache the whole toolkit so every tool works offline.
-const CACHE = 'mkt-toolkit-v11';
+const CACHE = 'mkt-toolkit-v12';
 const PRECACHE = [
   './404.html',
   './assets/HSBC Logo_2026.png',

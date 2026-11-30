@@ -24,8 +24,9 @@ body { margin:0; background:#edf1f4; color:var(--ink); font-family:Univers,"Univ
 .segment { display:flex; align-items:center; justify-content:center; gap:6px; height:32px; padding:0 8px; border:1px solid transparent; border-radius:999px; background:transparent; color:#64748b; font-family:inherit; font-size:11px; font-weight:700; cursor:pointer; transition:background .15s ease, color .15s ease, box-shadow .15s ease; }
 .segment svg { width:14px; height:14px; flex:none; fill:none; stroke:currentColor; stroke-width:1.6; }
 .segment:hover:not(.is-active) { color:#334155; }
-.segment.is-active { background:#fff; border-color:#e2e8f0; color:var(--red); box-shadow:0 1px 2px rgba(15,23,42,.14); }
-.segment:focus-visible { outline:2px solid var(--red); outline-offset:2px; }
+.segment.is-active { background:#fff; border-color:#e2e8f0; color:#db0011; box-shadow:0 1px 2px rgba(15,23,42,.14); }
+.segment:focus-visible { outline:2px solid #db0011; outline-offset:2px; }
+.sidebar-actions .primary { background:#db0011; color:#fff; }
 .button-row { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
 .actions { margin-top:0; display:grid; gap:9px; }
 :root[data-theme="dark"] .segmented { background:#1f2937; }
