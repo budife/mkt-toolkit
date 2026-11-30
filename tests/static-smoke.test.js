@@ -64,6 +64,7 @@ assert.equal(latest[2], latestHeading[2], 'latest changelog date must match make
 
 const currencyPage = fs.readFileSync(path.join(root, 'tools/daily-currency.html'), 'utf8');
 const currencyScript = fs.readFileSync(path.join(root, 'tools/script.js'), 'utf8');
+const currencyStyles = fs.readFileSync(path.join(root, 'tools/style.css'), 'utf8');
 for (const id of ['orientation-toggle', 'orientation-horizontal', 'orientation-vertical', 'orientation-dimensions', 'generate-button', 'download-button', 'download-both-button']) {
   assert.ok(currencyPage.includes(`id="${id}"`), `currency report sidebar must render #${id}`);
 }
@@ -72,5 +73,8 @@ assert.ok(/id="generate-button"[^>]*>Generate Preview</.test(currencyPage), 'pri
 assert.ok(!currencyPage.includes('Generate Preview — '), 'orientation toggle replaces the "Generate Preview — Vertical" flip button');
 assert.ok(currencyScript.includes("'#download-both-button'"), 'download-both button must be wired');
 assert.ok(currencyScript.includes("'#orientation-vertical'"), 'vertical orientation tab must be wired');
+assert.ok(/\.segmented \{[^}]*background:#f1f5f9/.test(currencyStyles), 'orientation toggle must use the #F1F5F9 pill container');
+assert.ok(/\.segment\.is-active \{[^}]*background:#fff[^}]*color:#db0011/.test(currencyStyles), 'active tab must be white with HSBC red #DB0011 text');
+assert.ok(/\.sidebar-actions \.primary \{[^}]*background:#db0011/.test(currencyStyles), 'primary action must use HSBC red #DB0011');
 
 console.log(`Static smoke checks passed: ${htmlFiles.length} HTML pages, ${cards.length} tool cards, ${appFiles.length - 1} cached assets.`);
