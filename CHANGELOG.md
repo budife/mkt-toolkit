@@ -2,6 +2,10 @@
 
 All notable user-visible changes are recorded here. The newest entry must match the first item in `maker-data.js` under `changes`.
 
+## v2.2.1 — 30 Nov 2026
+
+- Nama produk di title tab semua halaman sekarang `mkt-toolkit` (lowercase, ikut nama repo); test smoke ikut menjaga format ini.
+
 ## v2.2.0 — 30 Nov 2026
 
 - Every tool now works offline: the service worker precaches all tool pages, shared styles/scripts, and bundled libraries, and refreshes them in the background. The home grid layout moved from an injected script block into `home-layout.css`, dark mode covers the footer and cards again, and a `node tests/static-smoke.test.js` check guards page links, the 13 tool cards, service worker coverage, and changelog consistency in CI.

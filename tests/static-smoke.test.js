@@ -35,6 +35,10 @@ for (const file of appFiles) {
 const htmlFiles = appFiles.filter((file) => file.endsWith('.html'));
 for (const page of htmlFiles) {
   const html = fs.readFileSync(path.join(root, page), 'utf8');
+  const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1];
+  assert.ok(title, `${page} must declare a <title>`);
+  assert.ok(title.includes('mkt-toolkit'), `${page} title must name the product "mkt-toolkit", got: ${title}`);
+  assert.ok(!title.includes('MkT Toolkit'), `${page} title still uses the old "MkT Toolkit" casing, got: ${title}`);
   for (const match of html.matchAll(/\b(?:src|href)=["']([^"']+)["']/gi)) {
     const ref = match[1];
     if (/^(?:[a-z]+:|\/\/|#|data:)/i.test(ref)) continue;
