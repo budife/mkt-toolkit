@@ -2,7 +2,10 @@
 
 All notable user-visible changes are recorded here. The newest entry must match the first item in `maker-data.js` under `changes`.
 
-## v2.2.1 — 30 Nov 2026
+## v2.2.2 — 30 Nov 2026
+
+- Currency Report output now wraps the full English disclaimer in its existing `.english` italic style, in horizontal and vertical layouts.
+
 
 - Nama produk di title tab semua halaman sekarang `mkt-toolkit` (lowercase, ikut nama repo); test smoke ikut menjaga format ini.
 

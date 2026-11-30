@@ -11,6 +11,7 @@
     instagram:'https://instagram.com/budife.psd/',
     linkedin:'https://linkedin.com/in/budifelt/',
     changes:[
+      {version:'v2.2.2',date:'30 Nov 2026',title:'Italic English currency disclaimer',description:'Currency Report sekarang membungkus disclaimer bahasa Inggris dengan class .english yang sudah ber-font-style italic, untuk output horizontal dan vertikal.'},
       {version:'v2.2.1',date:'30 Nov 2026',title:'Tab title pakai nama repo',description:'Semua halaman sekarang memakai mkt-toolkit (lowercase) di title tab, mengikuti nama repo. Static smoke test menjaga format title ini agar tidak kembali berubah.'},
       {version:'v2.2.0',date:'30 Nov 2026',title:'Offline-first toolkit & guard test',description:'Semua tool sekarang bisa dipakai offline: service worker mem-precache setiap halaman tool, style/script bersama, dan library bundled, lalu memperbaruinya di background. Layout grid home dipindah dari script inject ke home-layout.css, mode gelap kembali menutup footer dan card, dan test node tests/static-smoke.test.js menjaga link halaman, 13 kartu tool, cakupan precache, serta konsistensi changelog lewat CI.'},
       {version:'v2.1.15',date:'21 Oct 2026',title:'Rename to MkT Toolkit',description:'Nama toolkit diubah dari Epsilon menjadi MkT Toolkit di seluruh UI, dokumentasi, dan repositori; repo GitHub sekarang budife/mkt-toolkit.'},
