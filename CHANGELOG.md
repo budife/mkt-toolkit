@@ -2,6 +2,10 @@
 
 All notable user-visible changes are recorded here. The newest entry must match the first item in `maker-data.js` under `changes`.
 
+## v2.2.0 — 30 Nov 2026
+
+- Every tool now works offline: the service worker precaches all tool pages, shared styles/scripts, and bundled libraries, and refreshes them in the background. The home grid layout moved from an injected script block into `home-layout.css`, dark mode covers the footer and cards again, and a `node tests/static-smoke.test.js` check guards page links, the 13 tool cards, service worker coverage, and changelog consistency in CI.
+
 ## v2.1.15 — 21 Oct 2026
 
 - Renamed the toolkit from Epsilon to MkT Toolkit across the UI, docs, and repository; the GitHub repo is now `budife/mkt-toolkit`.

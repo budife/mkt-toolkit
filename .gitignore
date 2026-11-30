@@ -6,3 +6,4 @@ desktop.ini
 
 # never-add guards
 node_modules/
+.tmp-ppt/
