@@ -2,6 +2,10 @@
 
 All notable user-visible changes are recorded here. The newest entry must match the first item in `maker-data.js` under `changes`.
 
+## v2.2.3 — 30 Nov 2026
+
+- Currency Report sidebar adds a live Horizontal/Vertical orientation toggle, selected-orientation PNG export, and one-click dual PNG export.
+
 ## v2.2.2 — 30 Nov 2026
 
 - Currency Report output now wraps the full English disclaimer in its existing `.english` italic style, in horizontal and vertical layouts.

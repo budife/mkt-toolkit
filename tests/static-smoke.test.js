@@ -62,4 +62,15 @@ assert.ok(latest && latestHeading, 'maker data and changelog must declare latest
 assert.equal(latest[1], latestHeading[1], 'latest changelog version must match maker data');
 assert.equal(latest[2], latestHeading[2], 'latest changelog date must match maker data');
 
+const currencyPage = fs.readFileSync(path.join(root, 'tools/daily-currency.html'), 'utf8');
+const currencyScript = fs.readFileSync(path.join(root, 'tools/script.js'), 'utf8');
+for (const id of ['orientation-toggle', 'orientation-horizontal', 'orientation-vertical', 'orientation-dimensions', 'generate-button', 'download-button', 'download-both-button']) {
+  assert.ok(currencyPage.includes(`id="${id}"`), `currency report sidebar must render #${id}`);
+}
+assert.ok(currencyPage.indexOf('id="orientation-toggle"') < currencyPage.indexOf('id="download-button"'), 'orientation toggle must sit above the download actions');
+assert.ok(/id="generate-button"[^>]*>Generate Preview</.test(currencyPage), 'primary action must read "Generate Preview"');
+assert.ok(!currencyPage.includes('Generate Preview — '), 'orientation toggle replaces the "Generate Preview — Vertical" flip button');
+assert.ok(currencyScript.includes("'#download-both-button'"), 'download-both button must be wired');
+assert.ok(currencyScript.includes("'#orientation-vertical'"), 'vertical orientation tab must be wired');
+
 console.log(`Static smoke checks passed: ${htmlFiles.length} HTML pages, ${cards.length} tool cards, ${appFiles.length - 1} cached assets.`);
