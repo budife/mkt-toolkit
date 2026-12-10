@@ -11,6 +11,7 @@
     instagram:'https://instagram.com/budife.psd/',
     linkedin:'https://linkedin.com/in/budifelt/',
     changes:[
+      {version:'v2.3.0',date:'10 Dec 2026',title:'Export selected tools as one local HTML file',items:['Pilih satu atau lebih tool dari home, lalu unduh satu file HTML mandiri untuk dibuka lokal. Semua HTML, CSS, JS, library, dan aset terpilih ikut tertanam; Website Screenshot tetap memerlukan internet.']},
       {version:'v2.2.3',date:'30 Nov 2026',title:'Currency Report orientation and export controls',items:['Switch between horizontal and vertical previews from the sidebar; export the selected size or download both PNG orientations.']},
       {version:'v2.2.2',date:'30 Nov 2026',title:'Italic English currency disclaimer',description:'Currency Report sekarang membungkus disclaimer bahasa Inggris dengan class .english yang sudah ber-font-style italic, untuk output horizontal dan vertikal.'},
       {version:'v2.2.1',date:'30 Nov 2026',title:'Tab title pakai nama repo',description:'Semua halaman sekarang memakai mkt-toolkit (lowercase) di title tab, mengikuti nama repo. Static smoke test menjaga format title ini agar tidak kembali berubah.'},

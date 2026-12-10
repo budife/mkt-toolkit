@@ -1,5 +1,5 @@
 // Service worker: precache the whole toolkit so every tool works offline.
-const CACHE = 'mkt-toolkit-v13';
+const CACHE = 'mkt-toolkit-v14';
 const PRECACHE = [
   './404.html',
   './assets/HSBC Logo_2026.png',
@@ -18,6 +18,9 @@ const PRECACHE = [
   './libs/qrcode-generator.js',
   './libs/xlsx.full.min.js',
   './maker-data.js',
+  './offline-export.js',
+  './offline-ui.css',
+  './offline-ui.js',
   './maker.js',
   './manifest.json',
   './the-maker.css',

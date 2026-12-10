@@ -4,7 +4,7 @@ MkT Toolkit is a browser-based collection of small utilities for reporting, comm
 
 ## Run
 
-Open `index.html` directly in Chrome or Edge, or use VS Code Live Server on port `5501`. Most tools work from `file://`; Website Screenshot needs its configured Google Apps Script or Cloudflare Worker fetcher for remote pages.
+Open `index.html` directly in Chrome or Edge, or use VS Code Live Server on port `5501`. The home page can bundle selected tools and their local dependencies into one standalone `.html` file; open that file directly afterward. Most tools work from `file://`; Website Screenshot needs its configured Google Apps Script or Cloudflare Worker fetcher for remote pages.
 
 ## Tools
 

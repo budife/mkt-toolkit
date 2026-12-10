@@ -2,6 +2,10 @@
 
 All notable user-visible changes are recorded here. The newest entry must match the first item in `maker-data.js` under `changes`.
 
+## v2.3.0 — 10 Dec 2026
+
+- Home can export selected tools as one standalone HTML file. Tool HTML, CSS, JavaScript, libraries, and assets are embedded; Website Screenshot still needs internet access.
+
 ## v2.2.3 — 30 Nov 2026
 
 - Currency Report sidebar adds a live Horizontal/Vertical orientation toggle, selected-orientation PNG export, and one-click dual PNG export.

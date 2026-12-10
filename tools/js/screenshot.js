@@ -3,6 +3,7 @@
 var $=function(s){return document.querySelector(s)};
 var lastImage='';
 var html2canvasPromise=null;
+var html2canvasLoaded=window.MKT_PRELOADED_HTML2CANVAS===true;
 var imageCache=new Map();
 var latestPreviewHtml='';
 var latestPreviewSourceUrl='';
@@ -49,7 +50,7 @@ function updateGasControls(providerKey){
 }
 
 function loadHtml2Canvas(){
-  if(window.html2canvas)return Promise.resolve(window.html2canvas);
+  if(html2canvasLoaded&&window.html2canvas)return Promise.resolve(window.html2canvas);
   if(html2canvasPromise)return html2canvasPromise;
   html2canvasPromise=new Promise(function(resolve,reject){
     var script=document.createElement('script');
