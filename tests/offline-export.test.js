@@ -78,6 +78,13 @@ assert.ok(payloadMatch, 'artifact must embed a JSON payload');
 const payload = JSON.parse(payloadMatch[1]);
 assert.equal(payload.tools.length, 13, 'payload must carry every selected tool');
 assert.ok(payload.logo.startsWith('data:image/png;base64,'), 'shell logo must be embedded');
+assert.ok(html.includes('.offline-stage{position:fixed;inset:0;z-index:0}'), 'tool stage must use full browser viewport rather than lose height to navigation');
+assert.ok(html.includes('.offline-stage iframe{width:100vw;height:100vh;border:0;background:var(--surface);display:block}'), 'embedded tools must receive full viewport dimensions');
+assert.ok(html.includes('id="mkt-tools-toggle"'), 'tool switcher must remain reachable from the full-screen tool view');
+assert.ok(html.includes('id="mkt-menu-panel" hidden'), 'tool switcher panel must start closed so it does not consume viewport');
+assert.ok(html.includes('data-mkt-theme'), 'shell must restate the active theme inside every embedded tool');
+assert.ok(html.includes('MutationObserver'), 'shell must follow theme changes made inside an embedded tool');
+assert.ok(html.includes('localStorage.setItem(THEME_KEY, theme)'), 'shell must persist the chosen theme across tools and reloads');
 
 const embedded = new Set(payload.tools.map((tool) => tool.key));
 for (const card of cards) {

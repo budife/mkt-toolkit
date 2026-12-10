@@ -2,6 +2,10 @@
 
 All notable user-visible changes are recorded here. The newest entry must match the first item in `maker-data.js` under `changes`.
 
+## v2.3.1 — 10 Dec 2026
+
+- The standalone export now gives every embedded tool the full browser viewport, so an exported copy renders the same as the online page; tool switching moved into a small floating button, and the chosen light/dark theme now carries across all tools in the file.
+
 ## v2.3.0 — 10 Dec 2026
 
 - Home can export selected tools as one standalone HTML file. Tool HTML, CSS, JavaScript, libraries, and assets are embedded; Website Screenshot still needs internet access.
