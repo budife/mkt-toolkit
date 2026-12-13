@@ -31,7 +31,7 @@ const io = { read: (assetPath) => {
 const maker = fs.readFileSync(path.join(root, 'maker.js'), 'utf8');
 const cards = [...maker.matchAll(/\{href:'([^']+)',icon:'([^']*)',title:'([^']+)'/g)]
   .map(([, href, icon, title]) => ({ href, icon, title }));
-assert.equal(cards.length, 13, 'expected 13 tool cards to build from');
+assert.equal(cards.length, 6, 'expected 6 tool cards to build from');
 const allPages = cards.map((card) => card.href).sort();
 
 /* ---------- path resolution ---------- */
@@ -76,7 +76,7 @@ assert.ok(!/assets\/[A-Za-z0-9%-]+\.(?:png|jpe?g|svg)/.test(html), 'artifact mus
 const payloadMatch = html.match(/<script type="application\/json" id="mkt-payload">([\s\S]*?)<\/script>/);
 assert.ok(payloadMatch, 'artifact must embed a JSON payload');
 const payload = JSON.parse(payloadMatch[1]);
-assert.equal(payload.tools.length, 13, 'payload must carry every selected tool');
+assert.equal(payload.tools.length, cards.length, 'payload must carry every selected tool');
 assert.ok(payload.logo.startsWith('data:image/png;base64,'), 'shell logo must be embedded');
 assert.ok(html.includes('.offline-stage{position:fixed;inset:0;z-index:0}'), 'tool stage must use full browser viewport rather than lose height to navigation');
 assert.ok(html.includes('.offline-stage iframe{width:100vw;height:100vh;border:0;background:var(--surface);display:block}'), 'embedded tools must receive full viewport dimensions');

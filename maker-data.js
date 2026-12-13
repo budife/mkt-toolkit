@@ -11,6 +11,7 @@
     instagram:'https://instagram.com/budife.psd/',
     linkedin:'https://linkedin.com/in/budifelt/',
     changes:[
+      {version:'v2.4.0',date:'14 Dec 2026',title:'Hapus tujuh tool yang tidak dipakai',items:['Color Studio, Design QA, Image Studio, Presentation Board, Screenshot Reference Board, Social Size Guide, dan Typography Helper dihapus dari grid home, offline export, dan cache service worker. Sisa tool: FX Rate Daily Currency Report, QR Code Generator, Convert Text, Website Screenshot, Template Assembler, dan PDF Tools.']},
       {version:'v2.3.1',date:'10 Dec 2026',title:'Offline export renders like the online tools',items:['Tool di file HTML mandiri sekarang memakai viewport penuh, jadi tampilannya sama dengan versi online. Pemilih tool pindah ke tombol kecil mengapung, dan tema terang/gelap yang dipilih ikut terbawa ke semua tool di file itu.']},
       {version:'v2.3.0',date:'10 Dec 2026',title:'Export selected tools as one local HTML file',items:['Pilih satu atau lebih tool dari home, lalu unduh satu file HTML mandiri untuk dibuka lokal. Semua HTML, CSS, JS, library, dan aset terpilih ikut tertanam; Website Screenshot tetap memerlukan internet.']},
       {version:'v2.2.3',date:'30 Nov 2026',title:'Currency Report orientation and export controls',items:['Switch between horizontal and vertical previews from the sidebar; export the selected size or download both PNG orientations.']},

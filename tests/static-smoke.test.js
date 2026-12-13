@@ -49,7 +49,7 @@ for (const page of htmlFiles) {
 
 const maker = fs.readFileSync(path.join(root, 'maker.js'), 'utf8');
 const cards = [...maker.matchAll(/\{href:'([^']+)',icon:'[^']*',title:'([^']+)'/g)];
-assert.equal(cards.length, 13, 'home grid must define 13 tool cards');
+assert.equal(cards.length, 6, 'home grid must define 6 tool cards');
 for (const [, href] of cards) {
   assert.ok(fs.existsSync(path.join(root, href)), `home card points to missing page ${href}`);
 }

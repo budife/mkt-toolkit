@@ -2,6 +2,10 @@
 
 All notable user-visible changes are recorded here. The newest entry must match the first item in `maker-data.js` under `changes`.
 
+## v2.4.0 — 14 Dec 2026
+
+- Removed Color Studio, Design QA, Image Studio, Presentation Board, Screenshot Reference Board, Social Size Guide, and Typography Helper from the home grid, offline export, and service worker. Remaining tools: FX Rate Daily Currency Report, QR Code Generator, Convert Text, Website Screenshot, Template Assembler, and PDF Tools.
+
 ## v2.3.1 — 10 Dec 2026
 
 - The standalone export now gives every embedded tool the full browser viewport, so an exported copy renders the same as the online page; tool switching moved into a small floating button, and the chosen light/dark theme now carries across all tools in the file.

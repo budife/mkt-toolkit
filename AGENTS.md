@@ -16,7 +16,7 @@ Branding: MkT Toolkit, warna utama `--red: #db0011`, `--ink: #17212b`, font `Uni
 
 ```
 mkt-toolkit/
-├── index.html          # Home — unified tool grid (13 kartu)
+├── index.html          # Home — unified tool grid (6 kartu)
 ├── home.css            # Style home
 ├── maker.js            # Home grid builder (inject + urutkan kartu tool)
 ├── maker-data.js        # Shared maker profile and recent changes data
@@ -28,7 +28,7 @@ mkt-toolkit/
 │   ├── qrcode-generator.js    # QR Code
 │   ├── html-to-image.min.js   # Screenshot / Assembler
 │   └── pdf-lib.min.js         # Screenshot PDF export
-└── tools/              # 13 halaman tool — lihat tabel di §4 (tiap tool: *.html + *.css + *.js)
+└── tools/              # 6 halaman tool — lihat tabel di §4 (tiap tool: *.html + *.css + *.js)
     ├── daily-currency.html / style.css / script.js  # juga pakai .tmp-ppt/ untuk template
     ├── qrcode.html / qr.css / qr-overrides.css / qr.js
     ├── converttext.html / converttext.css / converttext.js
@@ -57,15 +57,8 @@ mkt-toolkit/
 | Website Screenshot | `tools/screenshot.html` | Capture URL jadi PNG/JPG/PDF via Worker + html2canvas |
 | Template Assembler | `tools/assembler.html` | Gabung header + layout image + footer jadi email HTML/Image |
 | PDF Tools | `tools/pdf-tools.html` | Merge + optimasi banyak PDF tanpa rasterisasi |
-| Image Studio | `tools/image-studio.html` | Resize/convert/compress/rename gambar lokal; kompres PDF (re-encode gambar di dalamnya, teks/vektor tetap) |
-| Color Studio | `tools/color-studio.html` | Eksplorasi warna, palettes, shades/tints |
-| Design QA | `tools/design-qa.html` | Cek dimensi/rasio/format/ukuran/nama file sebelum delivery |
-| Social Size Guide | `tools/social-canvas.html` | Kumpulan size social/messaging + kalkulator ukuran |
-| Presentation Board | `tools/presentation-board.html` | Susun banyak gambar jadi board, export PNG/PDF |
-| Typography Helper | `tools/typography-helper.html` | Type scale, preview hierarchy, konversi unit, copy CSS |
-| Screenshot Reference Board | `tools/screenshot-reference-board.html` | Kumpulkan screenshot + catatan sumber jadi reference board |
 
-Home grid ada di `index.html` sebagai `.tool-grid` kosong — **semua 13 kartu dibangun oleh `maker.js` dari array `CARDS`** (satu sumber data, diurutkan A-Z). Tiap tambah tool wajib tambah entri di `CARDS`, baris di tabel §4, dan baris di `README.md`.
+Home grid ada di `index.html` sebagai `.tool-grid` kosong — **semua 6 kartu dibangun oleh `maker.js` dari array `CARDS`** (satu sumber data, diurutkan A-Z). Tiap tambah tool wajib tambah entri di `CARDS`, baris di tabel §4, dan baris di `README.md`.
 
 ## 5. Konvensi Code
 
@@ -86,7 +79,7 @@ start index.html
 ```
 
 Tidak ada unit test / build. Verifikasi manual:
-1. Buka `index.html` → cek 13 card muncul (semua dari `CARDS` di `maker.js`).
+1. Buka `index.html` → cek 6 card muncul (semua dari `CARDS` di `maker.js`).
 2. Buka tiap `tools/*.html` → cek upload/preview/download jalan + link `budd` di header ada.
 3. Klik `budd` → buka `the-maker.html` → tab Profile/Updates switch.
 
@@ -122,4 +115,4 @@ Tidak ada unit test / build. Verifikasi manual:
 - Selalu `git status` + `git diff` sebelum commit. Jangan `force-push`.
 
 ---
-*Last updated: 2026-09-25 — hapus modal maker (entry pindah ke `the-maker.html`), Image Studio kembali masuk grid, sinkronkan daftar tools.*
+*Last updated: 2026-12-14 — hapus Color Studio, Design QA, Image Studio, Presentation Board, Screenshot Reference Board, Social Size Guide, dan Typography Helper; home kini 6 tool.*
