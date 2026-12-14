@@ -1,7 +1,22 @@
-:root{--bg:#f3f6f8;--surface:#fff;--ink:#17212b;--muted:#71808c;--line:#dce3e8;--red:#db0011}
-.field-help{margin:0 0 11px;color:#7c8993;font-size:12px}.tab-notice{min-height:0;margin:0 0 10px;color:#8a5a00;font-size:12px}.tab-notice.visible{min-height:18px;padding:8px 11px;border:1px solid #f0d394;background:#f8e8e8}.vcard-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 8px}.vcard-grid input{width:100%;height:48px;border:1px solid var(--line);border-radius:24px;padding:0 16px;font:inherit;font-size:14px;outline:none}.vcard-grid input.wide{grid-column:1 / -1}.vcard-grid input:focus{border-color:var(--red);box-shadow:0 0 0 3px var(--surface-2)}.options-card input[type=color]{width:100%;height:38px;padding:3px;border:1px solid var(--line);background:var(--surface)}.download-row button,.download-row .download-primary{min-width:0;border-color:#bdc8d0;background:var(--surface);color:#30404d}.download-row button:hover:not(:disabled){border-color:var(--red);color:var(--red)}
-.vcard-paste{margin-bottom:16px}.vcard-paste label{display:block;margin-bottom:8px;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.7px;text-transform:uppercase}.vcard-paste textarea{width:100%;resize:vertical;border:1px solid var(--line);padding:10px;font:inherit;font-size:12px;line-height:1.45;outline:none}.vcard-paste textarea:focus{border-color:var(--red);box-shadow:0 0 0 3px var(--surface-2)}.vcard-paste small{display:block;margin-top:6px;color:#7c8993;font-size:11px}.vcard-apply-row{display:flex;align-items:center;gap:10px;margin-top:10px}.vcard-apply-row small{display:inline;margin-top:0;color:#8a939b;font-size:11px}.vcard-apply{padding:9px 16px;border:1px solid var(--red);background:var(--red);color:#fff;font:inherit;font-size:12px;font-weight:700;letter-spacing:.3px;cursor:pointer;transition:opacity .15s ease}.vcard-apply:hover:not(:disabled){opacity:.88}.vcard-apply:disabled{border-color:var(--line);background:#f1f4f6;color:#9aa5af;cursor:not-allowed}
-
-:root[data-theme="dark"]{--bg:#0f1419;--surface:#161c24;--ink:#e6edf3;--muted:#9aa8b5;--line:#2a3440;--red:#ff4d5a}
-:root{--bg:#f3f6f8;--surface:#ffffff;--surface-2:#f8fafc;--ink:#17212b;--muted:#64748b;--line:#e2e8f0;--red:#db0011;--shadow:0 4px 12px rgba(15,23,42,.06)}
-:root[data-theme="dark"]{--bg:#0b1220;--surface:#111827;--surface-2:#1f2937;--ink:#e5e7eb;--muted:#94a3b8;--line:#334155;--red:#f87171;--shadow:0 4px 12px rgba(0,0,0,.35)}
+/* QR Code: type-specific fields and overrides. */
+.field-help{margin:0 0 11px;color:var(--muted);font-size:12px}
+.tab-notice{min-height:0;margin:0 0 10px;color:#8a5a00;font-size:12px}
+.tab-notice.visible{min-height:18px;padding:8px 11px;border:1px solid #f0d394;background:#f8e8e8}
+.vcard-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 8px}
+.vcard-grid input{width:100%;height:48px;border:1px solid var(--line);border-radius:24px;padding:0 16px;font:inherit;font-size:14px;outline:none;background:var(--surface);color:var(--ink)}
+.vcard-grid input.wide{grid-column:1 / -1}
+.vcard-grid input:focus{border-color:var(--matcha);box-shadow:0 0 0 3px var(--matcha-tint)}
+.options-card input[type="color"]{width:100%;height:38px;padding:3px;border:1px solid var(--line);border-radius:7px;background:var(--surface)}
+.download-row button,.download-row .download-primary{min-width:0;border-radius:8px}
+.download-row button:hover:not(:disabled){border-color:var(--matcha);color:var(--matcha-dark)}
+.vcard-paste{margin-bottom:16px}
+.vcard-paste label{display:block;margin-bottom:8px;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.7px;text-transform:uppercase}
+.vcard-paste textarea{width:100%;resize:vertical;border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit;font-size:12px;line-height:1.45;outline:none;background:var(--surface);color:var(--ink)}
+.vcard-paste textarea:focus{border-color:var(--matcha);box-shadow:0 0 0 3px var(--matcha-tint)}
+.vcard-paste small{display:block;margin-top:6px;color:var(--muted);font-size:11px}
+.vcard-apply-row{display:flex;align-items:center;gap:10px;margin-top:10px}
+.vcard-apply-row small{display:inline;margin-top:0;color:var(--muted);font-size:11px}
+.vcard-apply{padding:9px 16px;border:1px solid var(--matcha);border-radius:8px;background:var(--matcha);color:#fff;font:inherit;font-size:12px;font-weight:700;letter-spacing:.3px;cursor:pointer;transition:opacity .15s ease}
+.vcard-apply:hover:not(:disabled){opacity:.85}
+.vcard-apply:disabled{border-color:var(--line);background:var(--surface-2);color:var(--muted);cursor:not-allowed}
+[data-theme="dark"] .vcard-apply{color:#000}

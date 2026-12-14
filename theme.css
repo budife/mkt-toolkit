@@ -1,3 +1,28 @@
-:root{--bg:#f3f6f8;--surface:#fff;--ink:#17212b;--muted:#71808c;--line:#dce3e8;--red:#db0011}
-:root[data-theme="dark"]{--bg:#0f1419;--surface:#161c24;--ink:#e6edf3;--muted:#9aa8b5;--line:#2a3440;--red:#ff4d5a}
-body{background:var(--bg);color:var(--ink)}
+:root{
+  --bg:#f9f7f2;
+  --surface:#ffffff;
+  --surface-2:#f2f0eb;
+  --ink:#2d2b28;
+  --muted:#8b857a;
+  --line:#e5e1d9;
+  --matcha:#72a832;
+  --matcha-dark:#5b8b1a;
+  --matcha-tint:#e8f4df;
+  --shadow:0 4px 12px rgba(45,43,40,.08)
+}
+:root[data-theme="dark"]{
+  --bg:#1c1b18;
+  --surface:#252320;
+  --surface-2:#2d2b28;
+  --ink:#f2f0eb;
+  --muted:#a8a398;
+  --line:#3a3834;
+  --matcha:#9fd654;
+  --matcha-dark:#b8e67a;
+  --matcha-tint:#2d3a1a;
+  --shadow:0 4px 12px rgba(0,0,0,.35)
+}
+body{background:var(--bg);color:var(--ink);font-family:Univers,"Univers 45 Light","Univers LT Std",Arial,sans-serif}
+a{color:var(--matcha-dark)}
+a:hover{color:var(--matcha)}
+::selection{background:var(--matcha-tint);color:var(--ink)}

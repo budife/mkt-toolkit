@@ -95,7 +95,7 @@ function ensureProgressStyles(){
   if(document.getElementById('ss-progress-log-styles'))return;
   var style=document.createElement('style');
   style.id='ss-progress-log-styles';
-   style.textContent='.ss-progress-log{display:flex;flex-direction:column;gap:5px;text-align:left}.ss-progress-step{display:flex;align-items:flex-start;gap:6px;font-size:11px;line-height:1.35;color:#71808c}.ss-progress-step::before{content:"...";flex:0 0 18px;color:#db0011;font-weight:700}.ss-progress-step.done{color:#53606b}.ss-progress-step.done::before{content:"✓";color:#27834a}.ss-progress-step.current{color:#17212b;font-weight:600}.ss-progress-total{margin-top:3px;padding-top:6px;border-top:1px solid #e3e8ec;color:#71808c;font-size:11px;font-weight:600}.ss-progress-log.collapsed .ss-progress-step:not(:last-child){display:none}.ss-progress-log.collapsed{cursor:pointer}.ss-progress-log.collapsed:hover .ss-progress-step:last-child{color:#db0011}.ss-gas-wake{display:flex;align-items:center;gap:10px;margin:0 0 16px;padding:10px 12px;border:1px solid #e3e8ec;border-radius:7px;background:#f8fafb}.ss-gas-wake-button{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border:1px solid #db0011;border-radius:5px;background:#fff;color:#db0011;font-size:12px;font-weight:700;line-height:1;cursor:pointer;transition:.15s ease}.ss-gas-wake-button::before{content:"↻";font-size:15px;line-height:1}.ss-gas-wake-button:hover:not(:disabled){background:#db0011;color:#fff}.ss-gas-wake-button:active:not(:disabled){transform:translateY(1px)}.ss-gas-wake-button:disabled{opacity:.6;cursor:wait}.ss-gas-status{display:inline-flex;align-items:center;min-height:25px;padding:0 9px;border-radius:999px;background:#eef1f3;color:#71808c;font-size:11px}.ss-gas-status.ready{background:#eaf7ef;color:#27834a}.ss-gas-status.unavailable{background:#fff0f0;color:#c0392b}';
+   style.textContent='.ss-progress-log{display:flex;flex-direction:column;gap:5px;text-align:left}.ss-progress-step{display:flex;align-items:flex-start;gap:6px;font-size:11px;line-height:1.35;color:var(--muted)}.ss-progress-step::before{content:"...";flex:0 0 18px;color:var(--matcha);font-weight:700}.ss-progress-step.done{color:var(--muted)}.ss-progress-step.done::before{content:"✓";color:var(--matcha-dark)}.ss-progress-step.current{color:var(--ink);font-weight:600}.ss-progress-total{margin-top:3px;padding-top:6px;border-top:1px solid var(--line);color:var(--muted);font-size:11px;font-weight:600}.ss-progress-log.collapsed .ss-progress-step:not(:last-child){display:none}.ss-progress-log.collapsed{cursor:pointer}.ss-progress-log.collapsed:hover .ss-progress-step:last-child{color:var(--matcha)}.ss-gas-wake{display:flex;align-items:center;gap:10px;margin:0 0 16px;padding:10px 12px;border:1px solid var(--line);border-radius:7px;background:var(--surface-2)}.ss-gas-wake-button{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border:1px solid var(--matcha);border-radius:5px;background:#fff;color:var(--matcha);font-size:12px;font-weight:700;line-height:1;cursor:pointer;transition:.15s ease}.ss-gas-wake-button::before{content:"↻";font-size:15px;line-height:1}.ss-gas-wake-button:hover:not(:disabled){background:var(--matcha);color:#fff}.ss-gas-wake-button:active:not(:disabled){transform:translateY(1px)}.ss-gas-wake-button:disabled{opacity:.6;cursor:wait}.ss-gas-status{display:inline-flex;align-items:center;min-height:25px;padding:0 9px;border-radius:999px;background:var(--surface-2);color:var(--muted);font-size:11px}.ss-gas-status.ready{background:var(--matcha-tint);color:var(--matcha-dark)}.ss-gas-status.unavailable{background:#fff0f0;color:#c0392b}';
   document.head.appendChild(style);
 }
 
@@ -184,8 +184,8 @@ async function checkGasStatus(button, status){
     if(!payload.ok)throw new Error('Invalid health response');
     status.textContent='Google Apps Script ready ('+(elapsed/1000).toFixed(1)+'s).';
     status.className='ss-gas-status ready';
-    status.style.background='#eaf7ef';
-    status.style.color='#27834a';
+    status.style.background='var(--matcha-tint)';
+    status.style.color='var(--matcha-dark)';
   }catch(error){
     status.textContent=error.name==='AbortError'?'Google Apps Script timed out.':'Google Apps Script unavailable.';
     status.className='ss-gas-status unavailable';
@@ -767,10 +767,10 @@ $('#download-btn').addEventListener('click',download);
    if(optionsCard&&!optionsCard.querySelector('.ss-gas-wake')){
      var wakeWrap=document.createElement('div');
      wakeWrap.className='ss-gas-wake';
-     wakeWrap.style.cssText='display:flex;align-items:center;gap:10px;margin:0 0 16px;padding:10px 12px;border:1px solid #e3e8ec;border-radius:7px;background:#f8fafb';
+     wakeWrap.style.cssText='display:flex;align-items:center;gap:10px;margin:0 0 16px;padding:10px 12px;border:1px solid var(--line);border-radius:7px;background:var(--surface-2)';
      wakeWrap.innerHTML='<button type="button" class="ss-gas-wake-button">Test Connection</button><span class="ss-gas-status">Not checked</span>';
-     wakeWrap.querySelector('button').style.cssText='display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border:1px solid #db0011;border-radius:5px;background:#fff;color:#db0011;font-size:12px;font-weight:700;line-height:1;cursor:pointer';
-     wakeWrap.querySelector('.ss-gas-status').style.cssText='display:inline-flex;align-items:center;min-height:25px;padding:0 9px;border-radius:999px;background:#eef1f3;color:#71808c;font-size:11px';
+     wakeWrap.querySelector('button').style.cssText='display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border:1px solid var(--matcha);border-radius:5px;background:#fff;color:var(--matcha);font-size:12px;font-weight:700;line-height:1;cursor:pointer';
+     wakeWrap.querySelector('.ss-gas-status').style.cssText='display:inline-flex;align-items:center;min-height:25px;padding:0 9px;border-radius:999px;background:var(--surface-2);color:var(--muted);font-size:11px';
      optionsCard.insertBefore(wakeWrap,optionsCard.firstChild.nextSibling);
      wakeWrap.querySelector('button').addEventListener('click',function(){
        checkGasStatus(wakeWrap.querySelector('button'),wakeWrap.querySelector('.ss-gas-status'));

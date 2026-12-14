@@ -233,7 +233,7 @@
   /* ---------- shell (menu + iframe stage) ---------- */
 
   var SHELL_CSS = [
-    ':root{--red:#db0011;--ink:#17212b;--line:#dce3e8;--surface:#fff;--muted:#5b6b7a;--bg:#f6f8fa}',
+    ':root{--matcha:#72a832;--matcha-dark:#5b8b1a;--matcha-tint:#e8f4df;--ink:#2d2b28;--line:#e5e1d9;--surface:#fff;--muted:#8b857a;--bg:#f9f7f2}',
     '[data-theme="dark"]{--ink:#e8eef4;--line:#2a3644;--surface:#111a24;--muted:#93a3b3;--bg:#0b131b}',
     '*{box-sizing:border-box}',
     'html,body{margin:0;height:100%;overflow:hidden}',
@@ -242,7 +242,7 @@
     '.offline-stage iframe{width:100vw;height:100vh;border:0;background:var(--surface);display:block}',
     '.offline-hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px}',
     '.offline-toggle{position:fixed;left:16px;bottom:16px;z-index:2;display:flex;align-items:center;gap:8px;padding:7px 13px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font:inherit;font-size:12px;cursor:pointer;box-shadow:0 2px 10px rgba(15,23,42,.14)}',
-    '.offline-toggle:hover{border-color:var(--red)}',
+    '.offline-toggle:hover{border-color:var(--matcha)}',
     '.offline-toggle img{width:16px;height:16px;display:block}',
     '.offline-panel{position:fixed;left:16px;bottom:58px;z-index:2;width:min(300px,calc(100vw - 32px));max-height:min(62vh,440px);overflow:auto;padding:10px;background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:0 14px 34px rgba(15,23,42,.2)}',
     '.offline-panel-head{display:flex;align-items:center;gap:8px;padding:2px 4px 9px;margin-bottom:8px;border-bottom:1px solid var(--line);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}',
@@ -250,7 +250,7 @@
     '.offline-menu{display:grid;gap:2px}',
     '.offline-menu button{border:0;background:transparent;color:var(--ink);text-align:left;padding:7px 9px;border-radius:6px;font:inherit;font-size:13px;cursor:pointer}',
     '.offline-menu button:hover{background:rgba(219,0,17,.07)}',
-    '.offline-menu button[aria-current="true"]{background:var(--red);color:#fff}',
+    '.offline-menu button[aria-current="true"]{background:var(--matcha);color:#fff}',
     '.offline-menu .offline-online{color:var(--muted);font-size:11px}',
     '.offline-menu button[aria-current="true"] .offline-online{color:rgba(255,255,255,.8)}'
   ].join('\n');
