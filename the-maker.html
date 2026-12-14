@@ -78,7 +78,7 @@
     }());
   </script>
 <script>
-if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(reg){var warm=function(){var w=reg.active||navigator.serviceWorker.controller;if(w)w.postMessage({type:"precache-tools",group:"maker"});};warm();navigator.serviceWorker.addEventListener("controllerchange",warm);}).catch(function(){});});}
 </script>
 </body>
 </html>
