@@ -43,7 +43,6 @@ body{margin:0;height:100vh;overflow:hidden;background:var(--bg);color:var(--ink)
 .primary-button,.secondary-button{height:38px;padding:0 15px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;transition:all .15s}
 .primary-button{width:100%;background:var(--matcha);border-color:var(--matcha);color:#fff}
 .primary-button:hover:not(:disabled){background:var(--matcha-dark);border-color:var(--matcha-dark)}
-[data-theme="dark"] .primary-button{color:#000}
 .primary-button:disabled{opacity:.45;cursor:not-allowed}
 .secondary-button{background:var(--surface);color:var(--muted)}
 .secondary-button:hover{border-color:var(--matcha);color:var(--matcha-dark)}

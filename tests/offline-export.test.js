@@ -47,7 +47,7 @@ assert.equal(api.resolvePath('tools/qrcode.html', 'data:image/png;base64,aa'), n
 
 const qrRefs = api.localRefs(read('tools/qrcode.html').text, 'tools/qrcode.html');
 assert.deepEqual(qrRefs.css, ['tools/qr.css', 'tools/qr-overrides.css', 'tools/footer.css', 'theme.css', 'tools/focus.css'], 'QR stylesheet order must be preserved');
-assert.deepEqual(qrRefs.js, ['libs/qrcode-generator.js', 'libs/pdf-lib.min.js', 'tools/qr.js', 'maker.js', 'theme.js'], 'QR script order must be preserved');
+assert.deepEqual(qrRefs.js, ['libs/qrcode-generator.js', 'libs/pdf-lib.min.js', 'tools/qr.js', 'maker.js'], 'QR script order must be preserved');
 assert.ok(!qrRefs.css.includes('manifest.json'), 'manifest link must not be treated as a stylesheet');
 
 /* ---------- navigation + service worker stripping ---------- */
@@ -82,9 +82,6 @@ assert.ok(html.includes('.offline-stage{position:fixed;inset:0;z-index:0}'), 'to
 assert.ok(html.includes('.offline-stage iframe{width:100vw;height:100vh;border:0;background:var(--surface);display:block}'), 'embedded tools must receive full viewport dimensions');
 assert.ok(html.includes('id="mkt-tools-toggle"'), 'tool switcher must remain reachable from the full-screen tool view');
 assert.ok(html.includes('id="mkt-menu-panel" hidden'), 'tool switcher panel must start closed so it does not consume viewport');
-assert.ok(html.includes('data-mkt-theme'), 'shell must restate the active theme inside every embedded tool');
-assert.ok(html.includes('MutationObserver'), 'shell must follow theme changes made inside an embedded tool');
-assert.ok(html.includes('localStorage.setItem(THEME_KEY, theme)'), 'shell must persist the chosen theme across tools and reloads');
 
 const embedded = new Set(payload.tools.map((tool) => tool.key));
 for (const card of cards) {

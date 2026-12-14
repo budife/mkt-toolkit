@@ -2,6 +2,10 @@
 
 All notable user-visible changes are recorded here. The newest entry must match the first item in `maker-data.js` under `changes`.
 
+## v2.6.0 — 14 Dec 2026
+
+- Remove dark mode entirely: light matcha palette only. Footer moved to the bottom of every tool page and home (`.page-footer`), header is brand-only.
+
 ## v2.5.0 — 14 Dec 2026
 
 - Matcha UI: warm cream background, matcha green accents, clean cards across home and all tool pages (QR Code, Convert Text, Website Screenshot, Template Assembler, PDF Tools, The Maker). Focus rings, dropdowns, and dark mode unified; smoke test updated to matcha tokens.

@@ -7,15 +7,6 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:Univers,"Univers
 .as-brand-mark{width:34px;height:34px;display:grid;place-items:center;background:var(--matcha);color:#fff;font-family:Georgia,serif;font-size:22px;border-radius:8px}
 .back-home{color:var(--muted);font-size:13px;text-decoration:none}
 .back-home:hover{color:var(--matcha-dark)}
-.head-footer{display:flex;align-items:center;gap:24px;flex:1;justify-content:flex-end}
-.head-footer .social-links{display:flex;gap:10px;align-items:center}
-.head-footer .social-links a{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--surface-2);color:var(--muted);transition:color .15s,background .15s,transform .15s}
-.head-footer .social-links a:hover{background:var(--matcha-tint);color:var(--matcha-dark);transform:translateY(-1px)}
-.head-footer .creator-link{position:relative;cursor:pointer;color:var(--muted);font-weight:600;text-decoration:none;font-size:11px}
-.head-footer .creator-link:hover{color:var(--matcha-dark)}
-.head-footer .creator-tooltip{position:absolute;bottom:calc(100%+8px);left:0;padding:6px 10px;background:var(--ink);color:var(--surface);font-size:10px;font-weight:400;white-space:nowrap;border-radius:6px;opacity:0;visibility:hidden;transition:opacity .15s ease,visibility .15s ease;pointer-events:none}
-.head-footer .creator-tooltip::after{content:'';position:absolute;top:100%;left:14px;border:5px solid transparent;border-top-color:var(--ink)}
-.head-footer .creator-link:hover .creator-tooltip{opacity:1;visibility:visible}
 .as-layout{max-width:1440px;margin:0 auto;padding:24px 32px;flex:1;width:100%;overflow:hidden;display:flex;flex-direction:column}
 .as-main{flex:1;display:flex;flex-direction:column;min-height:0}
 .as-main h1{margin:0;font-size:32px;letter-spacing:-0.6px}
@@ -51,7 +42,6 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:Univers,"Univers
 .as-btn.green{background:#14a36c;color:#fff}
 .as-btn.green:hover{background:#128e5d}
 .as-btn:disabled{opacity:.5;cursor:not-allowed}
-[data-theme="dark"] .as-btn.primary{color:#000}
 .preview-card{border:1px solid var(--line);background:var(--surface);padding:20px;min-height:300px;border-radius:12px;box-shadow:var(--shadow)}
 .as-status{color:var(--muted);font-size:13px;text-align:center;margin-bottom:12px}
 .preview-frame-wrap{background:var(--surface-2);padding:16px;flex:1;display:flex;min-height:0;border-radius:8px}

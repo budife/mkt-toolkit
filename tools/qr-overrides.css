@@ -19,4 +19,3 @@
 .vcard-apply{padding:9px 16px;border:1px solid var(--matcha);border-radius:8px;background:var(--matcha);color:#fff;font:inherit;font-size:12px;font-weight:700;letter-spacing:.3px;cursor:pointer;transition:opacity .15s ease}
 .vcard-apply:hover:not(:disabled){opacity:.85}
 .vcard-apply:disabled{border-color:var(--line);background:var(--surface-2);color:var(--muted);cursor:not-allowed}
-[data-theme="dark"] .vcard-apply{color:#000}

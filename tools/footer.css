@@ -1,16 +1,89 @@
-/* Shared header/footer chrome for every tool page. */
-.head-footer{display:flex;align-items:center;gap:16px}
-.head-footer p{margin:0;color:var(--muted);font-size:11px}
-.head-footer .creator-link{position:relative;cursor:pointer;color:var(--muted);font-weight:600;text-decoration:none}
-.head-footer .creator-link:hover{color:var(--matcha-dark)}
-.head-footer .creator-tooltip{position:absolute;top:100%;right:0;padding:6px 12px;background:var(--ink);color:var(--surface);font-size:11px;font-weight:400;white-space:nowrap;border-radius:6px;opacity:0;visibility:hidden;transition:opacity .15s ease,visibility .15s ease;pointer-events:none;z-index:10}
-.head-footer .creator-tooltip::after{content:'';position:absolute;bottom:100%;right:14px;border:5px solid transparent;border-bottom-color:var(--ink)}
-.head-footer .creator-link:hover .creator-tooltip{opacity:1;visibility:visible}
-.head-footer .social-links{display:flex;gap:12px;align-items:center}
-.head-footer .social-links a{color:var(--muted);transition:color .15s ease}
-.head-footer .social-links a:hover{color:var(--matcha-dark)}
-.sidebar-footer{flex-direction:column;align-items:flex-start;gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
-.sidebar-footer .creator-tooltip{top:auto;bottom:100%;right:auto;left:0}
-.sidebar-footer .creator-tooltip::after{bottom:auto;top:100%;right:auto;left:14px;border-bottom-color:transparent;border-top-color:var(--ink)}
+/* Shared footer (page footer + sidebar footer) */
+.page-footer,
+.sidebar-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 20px max(6vw, 40px);
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 11px;
+  flex-shrink: 0;
+}
+.page-footer p,
+.sidebar-footer p {
+  margin: 0;
+}
+.creator-link {
+  position: relative;
+  cursor: pointer;
+  color: var(--muted);
+  font-weight: 600;
+  text-decoration: none;
+}
+.creator-link:hover {
+  color: var(--matcha-dark);
+}
+.creator-tooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  padding: 6px 10px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 10px;
+  font-weight: 400;
+  white-space: nowrap;
+  border-radius: 6px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .15s ease, visibility .15s ease;
+  pointer-events: none;
+}
+.creator-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 14px;
+  border: 5px solid transparent;
+  border-top-color: var(--ink);
+}
+.creator-link:hover .creator-tooltip {
+  opacity: 1;
+  visibility: visible;
+}
+.social-links {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.social-links a {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--muted);
+  transition: color .15s, background .15s, transform .15s;
+}
+.social-links a:hover {
+  background: var(--matcha-tint);
+  color: var(--matcha-dark);
+  transform: translateY(-1px);
+}
 
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--matcha);outline-offset:2px}
+/* Mobile stacking for page-footer only */
+@media (max-width: 620px) {
+  .page-footer {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+    padding: 12px 20px;
+  }
+  .page-footer .social-links {
+    justify-content: center;
+  }
+}
