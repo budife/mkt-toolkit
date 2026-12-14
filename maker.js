@@ -18,7 +18,7 @@
       +'<div class="tool-icon">'+card.icon+'</div>'
       +'<h3>'+card.title+'</h3>'
       +'<p>'+card.desc+'</p>'
-      +'<span class="tool-arrow">Open tool →</span></a>';
+      +'<span class="tool-arrow">Open →</span></a>';
   }).join('');
 
   // Keep the home focused on one scannable grid, sorted A-Z by card title.

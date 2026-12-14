@@ -17,7 +17,7 @@
 
   // Tools whose whole point is a remote service. They still ship in the file,
   // but the menu labels them instead of promising they work without network.
-  var ONLINE_TOOLS = { 'tools/screenshot.html': true };
+  var ONLINE_TOOLS = { 'tools/screenshot.html': true  // fetches remote URLs };
 
   // Dependencies a tool loads at runtime through createElement/innerHTML, so no
   // HTML scan can see them.
