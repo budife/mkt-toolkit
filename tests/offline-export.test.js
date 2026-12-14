@@ -46,7 +46,7 @@ assert.equal(api.resolvePath('tools/qrcode.html', 'data:image/png;base64,aa'), n
 /* ---------- dependency scan ---------- */
 
 const qrRefs = api.localRefs(read('tools/qrcode.html').text, 'tools/qrcode.html');
-assert.deepEqual(qrRefs.css, ['tools/qr.css', 'tools/qr-overrides.css', 'tools/footer.css', 'theme.css', 'tools/focus.css'], 'QR stylesheet order must be preserved');
+assert.deepEqual(qrRefs.css, ['theme.css', 'tools/qr.css'], 'QR stylesheet order must be preserved');
 assert.deepEqual(qrRefs.js, ['libs/qrcode-generator.js', 'libs/pdf-lib.min.js', 'tools/qr.js', 'maker.js'], 'QR script order must be preserved');
 assert.ok(!qrRefs.css.includes('manifest.json'), 'manifest link must not be treated as a stylesheet');
 

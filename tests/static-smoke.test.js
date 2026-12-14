@@ -23,13 +23,19 @@ function relativeUrl(page, href) {
 
 const appFiles = walk(root).map((file) => path.relative(root, file).split(path.sep).join('/')).sort();
 const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
-const cacheMatch = sw.match(/const PRECACHE = \[([\s\S]*?)\];/);
-assert.ok(cacheMatch, 'sw.js must declare PRECACHE list');
-const precache = new Set([...cacheMatch[1].matchAll(/['"]([^'"]+)['"]/g)].map(([, url]) => decodeURIComponent(url.replace(/^\.\//, ''))));
+// sw.js now lazy-caches: SHELL is installed, tool assets are cached per-group on demand.
+const shellMatch = sw.match(/const SHELL = \[([\s\S]*?)\];/);
+assert.ok(shellMatch, 'sw.js must declare SHELL list');
+const groupsMatch = sw.match(/const GROUPS = \{([\s\S]*?)\n\};/);
+assert.ok(groupsMatch, 'sw.js must declare GROUPS map');
+const covered = new Set([
+  ...shellMatch[1].matchAll(/['"]([^'"]+)['"]/g),
+  ...groupsMatch[1].matchAll(/['"]([^'"]+)['"]/g)
+].map(([, url]) => decodeURIComponent(url.replace(/^\.\//, ''))));
 
 for (const file of appFiles) {
   if (file === 'sw.js') continue;
-  assert.ok(precache.has(file), `Service worker PRECACHE is missing ${file}`);
+  assert.ok(covered.has(file), `Service worker is missing ${file} from both SHELL and GROUPS`);
 }
 
 const htmlFiles = appFiles.filter((file) => file.endsWith('.html'));
