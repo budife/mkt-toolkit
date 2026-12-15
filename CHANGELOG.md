@@ -2,6 +2,13 @@
 
 All notable user-visible changes are recorded here. The newest entry must match the first item in `maker-data.js` under `changes`.
 
+## v2.8.1 — 15 Dec 2026
+
+- Convert Text: three-column layout (`input | case controls | output`) capped at 1200px, both textareas fixed at 320px and edge-aligned; copy/download now compact 32px buttons with monochrome SVG icons in the output header.
+- Input header keeps live character/word/line stats and a small SVG Clear button that only appears when text is present; the old bottom Clear bar is gone.
+- Clicking a case mode highlights it (matcha tint) so the active transform is visible; Trim Spaces moved under a divider as a whitespace utility.
+- Copy button flips to "Copied!" with a soft green tint for 1.5s; Copy/Download disable while output is empty.
+- Below 768px the view stacks to one column, case controls become a 2-column grid between input and output, and textareas shrink to 240px.
 ## v2.8.0 — 15 Dec 2026
 
 - Single-page app: `index.html` is now one shell (`#app-view` + global footer) and a hash router (`app.js`) swaps views in place — `#/qr`, `#/convert`, `#/screenshot`, `#/assembler`, `#/pdf`, `#/currency`, `#/maker`. Per-view CSS and scripts load on demand; no page reloads, no build step.

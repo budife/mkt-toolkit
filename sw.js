@@ -1,5 +1,5 @@
 // Service worker: precache the whole toolkit so every tool works offline.
-const CACHE = 'mkt-toolkit-v26';
+const CACHE = 'mkt-toolkit-v27';
 // Core shell: cached immediately on install.
 const SHELL = [
   './index.html',
