@@ -2,6 +2,12 @@
 
 All notable user-visible changes are recorded here. The newest entry must match the first item in `maker-data.js` under `changes`.
 
+## v2.8.3 — 15 Dec 2026
+
+- Daily Currency: HSBC logo now resolves on GitHub Pages (root-relative `assets/...` instead of `../assets/...`).
+- English disclaimer in footer is italic again (`.reference-footer .english { font-style: italic }`) instead of inheriting green accent color.
+- No template content changes — only path fix and typography restoration.
+
 ## v2.8.2 — 15 Dec 2026
 
 - Daily Currency: fix workbook parse crash ("Cannot read properties of undefined (reading 'currencyMeta')"). Scripts injected by the router were `async`, so `parser.js`/`renderer.js` could run before `utils.js` and read a missing `window.EpsilonUtils`.

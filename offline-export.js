@@ -132,12 +132,13 @@
     return { css: css, js: js };
   }
 
-  // ../assets/... references that only exist inside JS strings or innerHTML.
-  // Browser script src/paths resolve against the document, so callers pass the
-  // page path for JS text and the stylesheet path for CSS text.
+  // ../assets/... (and bare assets/... like the SPA slide logo) references
+  // that only exist inside JS strings or innerHTML. Browser script src/paths
+  // resolve against the document, so callers pass the page path for JS text
+  // and the stylesheet path for CSS text.
   function assetRefsInText(text, basePath) {
     var found = [];
-    var re = /(?:\.\.\/)+assets\/[^"'\s)}]+/g;
+    var re = /(?:\.\.\/)?assets\/[^"'\s)}]+/g;
     var match;
     while ((match = re.exec(text))) {
       var resolved = resolvePath(basePath, match[0]);
@@ -244,6 +245,12 @@
         encodeAssetUrl(assetPath),
         assetPath
       ];
+      // Bare `assets/...` relative to the document root (SPA slide logo).
+      if (assetPath.indexOf('assets/') === 0) {
+        variants.push(encodeAssetUrl(assetPath.slice('assets/'.length)).replace(/^/, 'assets/'));
+        // also catch the encoded and raw forms as written
+        if (encodeAssetUrl(assetPath) !== assetPath) variants.push(encodeAssetUrl(assetPath));
+      }
       variants.forEach(function (variant) { html = html.split(variant).join(dataUrl); });
     });
 

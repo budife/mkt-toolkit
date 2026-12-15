@@ -121,6 +121,7 @@
 .reference-footer { position: absolute; right: 67px; bottom: 27px; left: 67px; color: var(--ink); text-align: left; }
 .slide.vslide .reference-footer { right: 80px; bottom: 30px; left: 80px; }
 .reference-footer p { margin: 0; font-size: 15px; line-height: 1.18; }
+.reference-footer .english { font-style: italic; }
 .reference-footer strong { display: block; margin-top: 25px; font-size: 21px; font-weight: 400; }
 .empty-slide { display: grid; place-items: center; background: var(--surface-2); border: 1px solid var(--line); box-shadow: none; }
 .empty-content { width: 540px; text-align: center; color: var(--muted); }
