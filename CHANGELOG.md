@@ -2,6 +2,12 @@
 
 All notable user-visible changes are recorded here. The newest entry must match the first item in `maker-data.js` under `changes`.
 
+## v2.8.4 — 15 Dec 2026
+
+- Daily Currency: slide table restored to its original HSBC look. The matcha rebrand had recolored the template itself (header row `--red` -> `--matcha` green, zebra `#fbe3d6` -> green, footer `#1d2225` -> `--ink`). Now the slide keeps HSBC red across the green UI:
+  - table header `#db0011`, odd rows `#fbe3d6`, footer text `#1d2225`.
+  - vertical slide footer typography restored (`p` 16px/1.2, `strong` 70px/18px).
+
 ## v2.8.3 — 15 Dec 2026
 
 - Daily Currency: HSBC logo now resolves on GitHub Pages (root-relative `assets/...` instead of `../assets/...`).

@@ -102,10 +102,11 @@
 .reference-title p { margin: 0 0 3px; font-size: 28px; font-weight: 700; }
 .slide.vslide .reference-title p { font-size: 30px; }
 .reference-title em { display: block; font-size: 26px; line-height: 1; }
+.slide.vslide .reference-title em { font-size: 26px; }
 .reference-title time { display: block; margin-top: 13px; font-size: 26px; font-weight: 700; }
 .reference-table { width: 1786px; margin: 0 67px; border-collapse: collapse; table-layout: fixed; }
 .slide.vslide .reference-table { width: 920px; margin: 85px 80px 0; }
-.reference-table th { height: 65px; padding: 0 30px; background: var(--matcha); color: #fff; font-size: 21px; font-weight: 700; text-align: right; text-transform: uppercase; white-space: nowrap; }
+.reference-table th { height: 65px; padding: 0 30px; background: #db0011; color: #fff; font-size: 21px; font-weight: 700; text-align: right; text-transform: uppercase; white-space: nowrap; }
 .slide.vslide .reference-table th { height: 60px; font-size: 24px; padding: 0 20px; }
 .reference-table th:first-child { width: 36%; padding-right: 55px; }
 .slide.vslide .reference-table th:first-child { width: 45%; padding-right: 30px; }
@@ -116,13 +117,15 @@
 .slide.vslide .reference-table td:first-child { padding-right: 20px; font-size: 27px; width: 380px; }
 .reference-table td span { font-weight: 300; white-space: nowrap; }
 .reference-table td { white-space: nowrap; }
-.reference-table tbody tr:nth-child(odd) { background: var(--matcha-tint); }
+.reference-table tbody tr:nth-child(odd) { background: #fbe3d6; }
 .reference-table tbody tr:nth-child(even) { background: var(--surface); }
-.reference-footer { position: absolute; right: 67px; bottom: 27px; left: 67px; color: var(--ink); text-align: left; }
+.reference-footer { position: absolute; right: 67px; bottom: 27px; left: 67px; color: #1d2225; text-align: left; }
 .slide.vslide .reference-footer { right: 80px; bottom: 30px; left: 80px; }
 .reference-footer p { margin: 0; font-size: 15px; line-height: 1.18; }
+.slide.vslide .reference-footer p { font-size: 16px; line-height: 1.2; }
 .reference-footer .english { font-style: italic; }
 .reference-footer strong { display: block; margin-top: 25px; font-size: 21px; font-weight: 400; }
+.slide.vslide .reference-footer strong { margin-top: 70px; font-size: 18px; }
 .empty-slide { display: grid; place-items: center; background: var(--surface-2); border: 1px solid var(--line); box-shadow: none; }
 .empty-content { width: 540px; text-align: center; color: var(--muted); }
 .empty-symbol { margin-bottom: 12px; color: var(--line); font-size: 54px; }
