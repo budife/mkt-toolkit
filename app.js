@@ -10,6 +10,10 @@
   var shell = document.getElementById('app-view');
   if (!shell) return;
 
+  // Tool pages live at /<tool>/, one level below the app root. Resolve the
+  // root once at load so later pushState calls cannot break asset URLs.
+  var APP_ROOT = new URL(window.MKT_ROUTE ? '../' : './', location.href).href;
+
   var currentKey = null;
   var cssLinks = [];
   var scriptTags = [];
@@ -25,7 +29,7 @@
     if (document.querySelector('link[data-app-href="' + href + '"]')) return;
     var link = document.createElement('link');
     link.rel = 'stylesheet';
-    link.href = href;
+    link.href = APP_ROOT + href;
     link.setAttribute('data-app-href', href);
     document.head.appendChild(link);
     cssLinks.push(link);
@@ -38,14 +42,23 @@
     // force FIFO execution so utils -> parser -> renderer -> script.js
     // (and html-to-image before exporter.js) always run in registry order.
     script.async = false;
-    script.src = src;
+    script.src = APP_ROOT + src;
     if (isLib) script.setAttribute('data-app-lib', src);
     else scriptTags.push(script);
     document.body.appendChild(script);
   }
 
+  function normalize(route) {
+    if (!route) return '/';
+    var clean = String(route).split('?')[0];
+    // Accept #, / and #/mkt-toolkit/<tool> so shared/short links land on the tool.
+    clean = clean.replace(/^\/(?:mkt-toolkit\/)?/, '/');
+    while (clean.length > 1 && clean.endsWith('/')) clean = clean.slice(0, -1);
+    return clean || '/';
+  }
+
   function apply(route) {
-    if (!route) route = '/';
+    route = normalize(route);
     var key = route === '/maker' ? 'maker' : route.replace(/^\//, '');
     if (key === currentKey) return;
 
@@ -64,6 +77,12 @@
 
     document.title = entry ? entry.title + ' — mkt-toolkit' : 'mkt-toolkit — Your Daily Routine';
     if (window.mktRoute) window.mktRoute('/' + key, entry, VIEWS[key]);
+    if (window.MKT_ROUTE) {
+      shell.querySelectorAll('a[href^="#/"]').forEach(function (anchor) {
+        var target = anchor.getAttribute('href').replace(/^#\/?/, '');
+        anchor.setAttribute('href', target ? APP_ROOT + target + '/' : APP_ROOT);
+      });
+    }
     if (key === 'home' && window.mktMountHome) window.mktMountHome();
 
     var focus = shell.querySelector('h1');
@@ -71,10 +90,59 @@
     window.scrollTo(0, 0);
   }
 
-  function onHash() {
+  var toolPage = !!window.MKT_ROUTE;
+
+  function toolFromPath() {
+    var m = location.pathname.match(/\/([a-z-]+)\/?$/);
+    if (!m || m[1] === 'index') return '';
+    return REGISTRY(m[1]) ? m[1] : '';
+  }
+
+  function boot() {
+    if (toolPage) {
+      // /<tool>/ is a real URL for the tool; hash links still work from here.
+      apply('/' + (toolFromPath() || window.MKT_ROUTE));
+      window.__mktBooted = true;
+      return;
+    }
     apply(location.hash.replace(/^#/, ''));
   }
 
+  function onHash() {
+    // Tool pages own their URL; a hash naming another tool goes to its page.
+    if (toolPage) {
+      var route = normalize(location.hash.replace(/^#/, ''));
+      if (location.protocol === 'file:') { apply(route); return; }
+      var here = toolFromPath() || window.MKT_ROUTE;
+      if (route === '/' + here) return;
+      if (route === '/') { location.replace(new URL('../', location.href).href); return; }
+      location.replace(new URL('../' + route.replace(/^\//, '') + '/', location.href).href);
+      return;
+    }
+    if (location.protocol !== 'file:' && location.hash) {
+      var clean = normalize(location.hash.replace(/^#/, ''));
+      var target = clean.replace(/^\//, '');
+      if (target && REGISTRY(target)) {
+        location.replace(APP_ROOT + target + '/');
+        return;
+      }
+    }
+    apply(location.hash.replace(/^#/, ''));
+  }
+
+  // On http(s) the real URL of a tool is /<tool>/, so cards and footer links
+  // do a normal navigation there instead of a #hash route. file:// keeps hashes.
+  document.addEventListener('click', function (event) {
+    if (toolPage || location.protocol === 'file:') return;
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    var anchor = event.target && event.target.closest ? event.target.closest('a[href^="#/"]') : null;
+    if (!anchor) return;
+    var target = normalize(anchor.getAttribute('href').replace(/^#/, '')).replace(/^\//, '');
+    if (!target || !REGISTRY(target)) return;
+    event.preventDefault();
+    location.href = APP_ROOT + target + '/';
+  });
+
   window.addEventListener('hashchange', onHash);
-  window.addEventListener('load', onHash);
+  window.addEventListener('load', boot);
 }());

@@ -2,6 +2,11 @@
 
 All notable user-visible changes are recorded here. The newest entry must match the first item in `maker-data.js` under `changes`.
 
+## v2.8.5 — 16 Dec 2026
+
+- Clean URLs: every tool now lives at its own page (`/mkt-toolkit/<tool>`), so e.g. `budife.github.io/mkt-toolkit/convert` opens the Convert Text tool directly instead of 404ing. The home cards and in-app links navigate to those pages, and the old hash form (`#/convert`) is redirected there too. The home page keeps `#/`; `file://` links unchanged.
+- Router normalizes `#/mkt-toolkit/<tool>` (with or without a slash) to the tool key, so pasted links like `budife.github.io/mkt-toolkit/#/convert` resolve correctly.
+
 ## v2.8.4 — 15 Dec 2026
 
 - Daily Currency: slide table restored to its original HSBC look. The matcha rebrand had recolored the template itself (header row `--red` -> `--matcha` green, zebra `#fbe3d6` -> green, footer `#1d2225` -> `--ink`). Now the slide keeps HSBC red across the green UI:

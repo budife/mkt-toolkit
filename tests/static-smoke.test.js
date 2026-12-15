@@ -19,7 +19,10 @@ function walk(dir) {
 }
 
 function relativeUrl(page, href) {
-  return path.posix.normalize(path.posix.join(path.posix.dirname(page), href.split(/[?#]/, 1)[0]));
+  const html = fs.readFileSync(path.join(root, page), 'utf8');
+  const base = (html.match(/<base\s+href=["']([^"']+)["']/i) || [])[1];
+  const dir = base ? path.posix.join(path.posix.dirname(page), base) : path.posix.dirname(page);
+  return path.posix.normalize(path.posix.join(dir, href.split(/[?#]/, 1)[0]));
 }
 
 // Evaluate a browser script in a bare sandbox so we can read its globals.
@@ -59,6 +62,25 @@ for (const page of htmlFiles) {
     const target = relativeUrl(page, ref);
     assert.ok(fs.existsSync(path.join(root, target)), `${page} references missing local file ${ref}`);
   }
+}
+
+/* ---------- Clean-URL tool pages mirror the shell ---------- */
+
+const assetRefs = (html) => [...html.matchAll(/\b(?:src|href)=["']([^"']+)["']/gi)]
+  .map((m) => m[1].split(/[?#]/, 1)[0])
+  .filter((ref) => /\.(?:css|js)$/.test(ref))
+  .map((ref) => path.posix.basename(ref))
+  .sort();
+
+const shellAssets = assetRefs(fs.readFileSync(path.join(root, 'index.html'), 'utf8'));
+const toolPages = htmlFiles.filter((page) => /^[a-z-]+\/index\.html$/.test(page)
+  && !page.startsWith('the-maker/'));
+for (const page of toolPages) {
+  const tool = path.posix.basename(path.posix.dirname(page));
+  const html = fs.readFileSync(path.join(root, page), 'utf8');
+  assert.ok(html.includes(`<base href="../">`), `${page} must set <base href="../"> so app assets resolve from the repo root`);
+  assert.ok(html.includes(`window.MKT_ROUTE="${tool}"`), `${page} must set window.MKT_ROUTE="${tool}"`);
+  assert.deepEqual(assetRefs(html), shellAssets, `${page} must load the same scripts/styles as index.html`);
 }
 
 /* ---------- SPA: one shell, views + registry ---------- */

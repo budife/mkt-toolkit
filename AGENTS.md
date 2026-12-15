@@ -57,14 +57,17 @@ mkt-toolkit/
 
 | Tool | Entry | Deskripsi |
 |------|-------|-----------|
-| FX Rate Daily Currency Report | `#/currency` — `apps/style.css` + `apps/script.js` | Convert workbook Counter Rate (Excel) jadi PNG presentasi |
-| QR Code Generator | `#/qr` — `apps/qr.css` + `apps/qr.js` | URL/text/WA/phone/email/WiFi → QR downloadable |
-| Convert Text | `#/convert` — `apps/converttext.css` + `apps/converttext.js` | Upper/lower/title/sentence case |
-| Website Screenshot | `#/screenshot` — `apps/screenshot.css` + `apps/js/` | Capture URL jadi PNG/JPG/PDF via Worker + html2canvas |
-| Template Assembler | `#/assembler` — `apps/assembler.css` + `apps/js/assembler.js` | Gabung header + layout image + footer jadi email HTML/Image |
-| PDF Merge | `#/pdf` — `apps/pdf-merge.css` + `apps/pdf-merge.js` | Merge + optimasi banyak PDF tanpa rasterisasi |
+| FX Rate Daily Currency Report | `/currency/` → `#/currency` — `apps/style.css` + `apps/script.js` | Convert workbook Counter Rate (Excel) jadi PNG presentasi |
+| QR Code Generator | `/qr/` → `#/qr` — `apps/qr.css` + `apps/qr.js` | URL/text/WA/phone/email/WiFi → QR downloadable |
+| Convert Text | `/convert/` → `#/convert` — `apps/converttext.css` + `apps/converttext.js` | Upper/lower/title/sentence case |
+| Website Screenshot | `/screenshot/` → `#/screenshot` — `apps/screenshot.css` + `apps/js/` | Capture URL jadi PNG/JPG/PDF via Worker + html2canvas |
+| Template Assembler | `/assembler/` → `#/assembler` — `apps/assembler.css` + `apps/js/assembler.js` | Gabung header + layout image + footer jadi email HTML/Image |
+| PDF Merge | `/pdf/` → `#/pdf` — `apps/pdf-merge.css` + `apps/pdf-merge.js` | Merge + optimasi banyak PDF tanpa rasterisasi |
 
 Home grid dibangun `maker.js` dari `window.MKT_APPS` (`registry.js`), diurutkan A-Z. Kartu, route, dan offline export membaca data yang sama. Tiap tambah app wajib: entri `registry.js`, markup di `views.js`, baris tabel §4, dan baris di `README.md`.
+
+
+> URL short-link: `/<tool>/` (e.g. `/mkt-toolkit/convert/`) adalah halaman nyata yang memuat shell SPA (`index.html`) dengan `<base href="../">` + `window.MKT_ROUTE`. Jangan dihapus; tanpa itu GitHub Pages mengembalikan 404 untuk path tanpa hash. Di http(s) kartu/link hash diarahkan ke `/<tool>/`; di `file://` hash tetap dipakai. Router juga menormalisasi `#/mkt-toolkit/<tool>` dan menggugah `/<tool>/` → `#/<tool>` saat halaman dibuka via shell.
 
 ## 5. Konvensi Code
 

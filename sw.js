@@ -1,5 +1,5 @@
 // Service worker: precache the whole toolkit so every tool works offline.
-const CACHE = 'mkt-toolkit-v30';
+const CACHE = 'mkt-toolkit-v31';
 // Core shell: cached immediately on install.
 const SHELL = [
   './index.html',
@@ -14,7 +14,14 @@ const SHELL = [
   './404.html',
   './app.js',
   './registry.js',
-  './views.js'
+  './views.js',
+  './qr/index.html',
+  './convert/index.html',
+  './screenshot/index.html',
+  './assembler/index.html',
+  './pdf/index.html',
+  './currency/index.html',
+  './maker/index.html'
 ];
 
 // Tool asset groups. Each page preloads only its own group when it loads,

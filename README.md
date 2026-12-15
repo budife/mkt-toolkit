@@ -4,18 +4,19 @@ MkT Toolkit is a browser-based collection of small utilities for reporting, comm
 
 ## Run
 
-Open `index.html` directly in Chrome or Edge, or use VS Code Live Server on port `5501`. The home page can bundle selected tools and their local dependencies into one standalone `.html` file; open that file directly afterward. Most tools work from `file://`; Website Screenshot needs its configured Google Apps Script or Cloudflare Worker fetcher for remote pages.
+Open `index.html` directly in Chrome or Edge, or use VS Code Live Server on port `5501`. - Each tool also has its own URL (`/convert/`, `/qr/`, …) served from a static copy of the shell with `<base href="../">` and `window.MKT_ROUTE`, so links land directly on the app instead of hashing. `file://` keeps hash routing.
+- The home page can bundle selected tools and their local dependencies into one standalone `.html` file; open that file directly afterward. Most tools work from `file://`; Website Screenshot needs its configured Google Apps Script or Cloudflare Worker fetcher for remote pages.
 
 ## Tools
 
 | Tool | Entry | Purpose |
 | --- | --- | --- |
-| FX Rate Daily Currency Report | `#/currency` (`apps/style.css` + `apps/script.js`) | Convert a Counter Rate Excel workbook into horizontal or vertical PNG presentation output. |
-| QR Code Generator | `#/qr` (`apps/qr.css` + `apps/qr.js`) | Generate URL, text, vCard, mail, Wi-Fi, phone, and other QR codes with PNG, SVG, and PDF export. |
-| Convert Text | `#/convert` (`apps/converttext.css` + `apps/converttext.js`) | Convert text case and clean repeated spaces with separate input and output panes. |
-| Website Screenshot | `#/screenshot` (`apps/screenshot.css` + `apps/js/`) | Fetch and capture remote HTML as PNG, JPG, or PDF with progress reporting. |
-| Template Assembler | `#/assembler` (`apps/assembler.css` + `apps/js/assembler.js`) | Combine a layout image with selectable header and footer templates. |
-| PDF Merge | `#/pdf` (`apps/pdf-merge.css` + `apps/pdf-merge.js`) | Merge and optimize multiple PDFs locally without rasterizing their pages. |
+| FX Rate Daily Currency Report | `/currency/` (`#/currency`, `apps/style.css` + `apps/script.js`) | Convert a Counter Rate Excel workbook into horizontal or vertical PNG presentation output. |
+| QR Code Generator | `/qr/` (`#/qr`, `apps/qr.css` + `apps/qr.js`) | Generate URL, text, vCard, mail, Wi-Fi, phone, and other QR codes with PNG, SVG, and PDF export. |
+| Convert Text | `/convert/` (`#/convert`, `apps/converttext.css` + `apps/converttext.js`) | Convert text case and clean repeated spaces with separate input and output panes. |
+| Website Screenshot | `/screenshot/` (`#/screenshot`, `apps/screenshot.css` + `apps/js/`) | Fetch and capture remote HTML as PNG, JPG, or PDF with progress reporting. |
+| Template Assembler | `/assembler/` (`#/assembler`, `apps/assembler.css` + `apps/js/assembler.js`) | Combine a layout image with selectable header and footer templates. |
+| PDF Merge | `/pdf/` (`#/pdf`, `apps/pdf-merge.css` + `apps/pdf-merge.js`) | Merge and optimize multiple PDFs locally without rasterizing their pages. |
 
 ## Project Notes
 
