@@ -77,13 +77,13 @@ Bentuk final harus diuji dari `file://` di Chrome dan Edge. Jangan klaim kompati
 
 ### 6.3 Manifest dependensi
 
-Buat `offline-manifest.js` sebagai daftar tool, label, kebutuhan jaringan, serta file yang diperlukan. Isi harus memetakan HTML, CSS, JS, vendor library dan runtime asset tiap tool. Contoh runtime dep yang HTML tidak tunjukkan: `tools/js/screenshot.js` memuat `../libs/html2canvas.min.js` secara dinamis.
+Buat `offline-manifest.js` sebagai daftar tool, label, kebutuhan jaringan, serta file yang diperlukan. Isi harus memetakan HTML, CSS, JS, vendor library dan runtime asset tiap tool. Contoh runtime dep yang HTML tidak tunjukkan: `apps/js/screenshot.js` memuat `../libs/html2canvas.min.js` secara dinamis.
 
 Perluas `tests/static-smoke.test.js` untuk memastikan:
 1. seluruh path manifest ada;
 2. referensi lokal dari HTML tercakup dalam manifest;
 3. runtime dependency yang diketahui tercantum;
-4. tidak ada tool/card tanpa entry manifest atau sebaliknya.
+4. tidak ada app/card tanpa entry manifest atau sebaliknya.
 
 ### 6.4 Penanganan asset saat embedding
 

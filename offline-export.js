@@ -15,22 +15,46 @@
 }(typeof window !== 'undefined' ? window : null, function () {
   'use strict';
 
-  // Tools whose whole point is a remote service. They still ship in the file,
+  // Apps whose whole point is a remote service. They still ship in the file,
   // but the menu labels them instead of promising they work without network.
-  var ONLINE_TOOLS = { 'tools/screenshot.html': true  // fetches remote URLs };
+  var ONLINE_APPS = { screenshot: true };
 
-  // Dependencies a tool loads at runtime through createElement/innerHTML, so no
+  // Dependencies an app loads at runtime through createElement/innerHTML, so no
   // HTML scan can see them.
-  var TOOL_EXTRAS = {
-    'tools/screenshot.html': ['libs/html2canvas.min.js'] // screenshot.js: script.src
+  var APP_EXTRAS = {
+    screenshot: ['libs/html2canvas.min.js'] // screenshot.js: script.src
   };
 
+  // Loaded on every app document in the exported file.
   var SHARED_FILES = [
-    'theme.css',
-    'maker.js',
-    'tools/footer.css',
-    'tools/focus.css'
+    'theme.css'
   ];
+
+  function appKeyOf(path) {
+    return String(path).split('/').pop().replace(/\.html$/, '').replace(/-merge$/, '')
+      .replace('qrcode', 'qr').replace('converttext', 'convert').replace('daily-currency', 'currency');
+  }
+
+  function scriptTag(path) {
+    return '<script src="' + escapeHtmlAttr(path) + '"></script>';
+  }
+
+  function linkTag(path) {
+    return '<link rel="stylesheet" href="' + escapeHtmlAttr(path) + '">';
+  }
+
+  // Views live in views.js; registry.js lists each app's CSS and scripts.
+  function parseViews(text) {
+    var match = /window\.MKT_VIEWS\s*=\s*(\{[\s\S]*\});/.exec(String(text));
+    if (!match) throw new Error('Could not read views.js');
+    return JSON.parse(match[1]);
+  }
+
+  function parseRegistry(text) {
+    var match = /window\.MKT_APPS\s*=\s*(\[[\s\S]*?\]);/.exec(String(text));
+    if (!match) throw new Error('Could not read registry.js');
+    return JSON.parse(match[1]);
+  }
 
   var BINARY_ASSETS = { 'assets/mkt-logo.png': 'image/png' };
 
@@ -145,12 +169,16 @@
    * Turn one tool page into a self-contained document.
    * io.read(path) -> { text } | { base64, mime }
    */
-  function inlineTool(pagePath, io) {
+  function inlineApp(pagePath, io) {
     var page = io.read(pagePath);
     if (!page || typeof page.text !== 'string') throw new Error('Missing tool page: ' + pagePath);
-    var html = page.text;
+    return inlineDoc(page.text, pagePath, io);
+  }
+
+  function inlineDoc(source, pagePath, io, appKey) {
+    var html = source;
     var refs = localRefs(html, pagePath);
-    var extras = TOOL_EXTRAS[pagePath] || [];
+    var extras = APP_EXTRAS[appKey || appKeyOf(pagePath)] || [];
     var assetPaths = assetRefsInText(html, pagePath);
 
     // Stylesheets -> <style>, in source order. Replace the whole <link> tag so
@@ -212,7 +240,9 @@
       var dataUrl = 'data:' + (file.mime || 'application/octet-stream') + ';base64,' + file.base64;
       var variants = [
         '../' + encodeAssetUrl(assetPath),
-        '../' + assetPath
+        '../' + assetPath,
+        encodeAssetUrl(assetPath),
+        assetPath
       ];
       variants.forEach(function (variant) { html = html.split(variant).join(dataUrl); });
     });
@@ -257,7 +287,7 @@
     '  var payload = JSON.parse(document.getElementById("mkt-payload").textContent);',
     '  var menu = document.getElementById("mkt-menu");',
     '  var panel = document.getElementById("mkt-menu-panel");',
-    '  var toggle = document.getElementById("mkt-tools-toggle");',
+    '  var toggle = document.getElementById("mkt-apps-toggle");',
     '  var stage = document.getElementById("mkt-stage");',
     '  var frame = null;',
     '  var logo = document.getElementById("mkt-logo");',
@@ -284,8 +314,8 @@
     '    }',
     '    setPanel(false);',
     '  }',
-    '  var initial = payload.tools.filter(function (tool) { return "#" + tool.key === window.location.hash; })[0] || payload.tools[0];',
-    '  payload.tools.forEach(function (tool) {',
+    '  var initial = payload.apps.filter(function (tool) { return "#" + tool.key === window.location.hash; })[0] || payload.apps[0];',
+    '  payload.apps.forEach(function (tool) {',
     '    var button = document.createElement("button");',
     '    button.type = "button";',
     '    button.dataset.key = tool.key;',
@@ -319,14 +349,15 @@
   }
 
   /*
-   * tools: [{key,label,icon,online,doc}]
+   *
+   * apps: [{key,label,icon,online,doc}]
    * meta:  {generatedAt, logo}
    */
-  function renderShell(tools, meta) {
+  function renderShell(apps, meta) {
     var payload = serialisePayload({
       generatedAt: meta.generatedAt,
       logo: meta.logo,
-      tools: tools
+      apps: apps
     });
     var title = 'mkt-toolkit — local';
     return [
@@ -339,9 +370,9 @@
       '<main class="offline-stage" id="mkt-stage"></main>',
       '<div class="offline-panel" id="mkt-menu-panel" hidden>',
       '<div class="offline-panel-head"><img id="mkt-logo" alt="" aria-hidden="true"><span>MkT Toolkit · local copy · ' + escapeHtmlAttr(meta.generatedAt) + '</span></div>',
-      '<nav class="offline-menu" id="mkt-menu" aria-label="Tools"></nav>',
+      '<nav class="offline-menu" id="mkt-menu" aria-label="Apps"></nav>',
       '</div>',
-      '<button type="button" class="offline-toggle" id="mkt-tools-toggle" aria-expanded="false" aria-controls="mkt-menu-panel">Tools (' + tools.length + ')</button>',
+      '<button type="button" class="offline-toggle" id="mkt-apps-toggle" aria-expanded="false" aria-controls="mkt-menu-panel">Apps (' + apps.length + ')</button>',
       '<script type="application/json" id="mkt-payload">' + payload + '</script>',
       '<script>\n' + SHELL_JS + '\n</script>',
       '</body></html>'
@@ -376,47 +407,71 @@
 
   /*
    * Build the artifact.
-   * selected: ['tools/qrcode.html', ...] (repo-relative tool page paths)
+   * selected: ['apps/qrcode.html', ...] (repo-relative app page paths)
    * cards:    maker.js CARDS entries ({href, icon, title})
    * io:       makeIo(fetcher)
    */
   function buildPackage(options) {
     var selected = options.selected || [];
-    var cards = options.cards || [];
     var io = options.io;
     var generatedAt = options.generatedAt || '';
-    if (!selected.length) throw new Error('Select at least one tool.');
+    if (!selected.length) throw new Error('Select at least one app.');
     if (!io) throw new Error('Missing file reader.');
 
-    var tools = selected.map(function (pagePath) {
-      var card = cards.filter(function (entry) { return entry.href === pagePath; })[0];
-      var key = pagePath.split('/').pop().replace(/\.html$/, '');
+    var views = options.views || parseViews(io.read('views.js').text);
+    var registry = options.registry || parseRegistry(io.read('registry.js').text);
+
+    var apps = selected.map(function (selection) {
+      var key = typeof selection === 'string' ? appKeyOf(selection) : selection.key;
+      var entry = registry.filter(function (item) { return item.key === key; })[0];
+      if (!entry) throw new Error('Unknown app: ' + key);
+      var view = views[key];
+      if (typeof view !== 'string') throw new Error('Missing view: ' + key);
+
+      var doc = [
+        '<!doctype html>',
+        '<html lang="en"><head><meta charset="utf-8">',
+        '<meta name="viewport" content="width=device-width, initial-scale=1">',
+        '<title>' + escapeHtmlAttr(entry.title) + '</title>',
+        SHARED_FILES.map(linkTag).join(''),
+        (entry.css || []).map(linkTag).join(''),
+        '</head><body>',
+        view,
+        (entry.libs || []).map(scriptTag).join(''),
+        (entry.scripts || []).map(scriptTag).join(''),
+        '</body></html>'
+      ].join('\n');
+
       return {
         key: key,
-        label: card ? card.title : key,
-        icon: card ? card.icon : '',
-        online: !!ONLINE_TOOLS[pagePath],
-        doc: inlineTool(pagePath, io)
+        label: entry.title,
+        icon: entry.icon || '',
+        online: !!ONLINE_APPS[key],
+        doc: inlineDoc(doc, 'index.html', io, entry.key)
       };
     }).sort(function (a, b) { return a.label.toLowerCase().localeCompare(b.label.toLowerCase()); });
 
     var logo = io.read('assets/mkt-logo.png');
-    return renderShell(tools, {
+    return renderShell(apps, {
       generatedAt: generatedAt,
       logo: logo ? 'data:' + (logo.mime || 'image/png') + ';base64,' + logo.base64 : ''
     });
   }
 
   return {
-    ONLINE_TOOLS: ONLINE_TOOLS,
-    TOOL_EXTRAS: TOOL_EXTRAS,
+    ONLINE_APPS: ONLINE_APPS,
+    APP_EXTRAS: APP_EXTRAS,
     SHARED_FILES: SHARED_FILES,
     resolvePath: resolvePath,
     localRefs: localRefs,
     assetRefsInText: assetRefsInText,
     neutraliseNavigation: neutraliseNavigation,
     stripManifestAndServiceWorker: stripManifestAndServiceWorker,
-    inlineTool: inlineTool,
+    inlineApp: inlineApp,
+    inlineDoc: inlineDoc,
+    parseViews: parseViews,
+    parseRegistry: parseRegistry,
+    appKeyOf: appKeyOf,
     renderShell: renderShell,
     makeIo: makeIo,
     base64FromBytes: base64FromBytes,

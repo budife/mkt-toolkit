@@ -3,6 +3,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const vm = require('node:vm');
 
 const root = path.resolve(__dirname, '..');
 const staticExtensions = new Set(['.html', '.css', '.js', '.json', '.png', '.jpg', '.jpeg', '.svg']);
@@ -21,9 +22,16 @@ function relativeUrl(page, href) {
   return path.posix.normalize(path.posix.join(path.posix.dirname(page), href.split(/[?#]/, 1)[0]));
 }
 
+// Evaluate a browser script in a bare sandbox so we can read its globals.
+function loadGlobal(file, globalName) {
+  const sandbox = { window: {} };
+  vm.runInNewContext(fs.readFileSync(path.join(root, file), 'utf8'), sandbox, { filename: file });
+  return sandbox.window[globalName];
+}
+
 const appFiles = walk(root).map((file) => path.relative(root, file).split(path.sep).join('/')).sort();
 const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
-// sw.js now lazy-caches: SHELL is installed, tool assets are cached per-group on demand.
+// sw.js lazy-caches: SHELL is installed, app assets are cached per-group on demand.
 const shellMatch = sw.match(/const SHELL = \[([\s\S]*?)\];/);
 assert.ok(shellMatch, 'sw.js must declare SHELL list');
 const groupsMatch = sw.match(/const GROUPS = \{([\s\S]*?)\n\};/);
@@ -53,12 +61,34 @@ for (const page of htmlFiles) {
   }
 }
 
-const maker = fs.readFileSync(path.join(root, 'maker.js'), 'utf8');
-const cards = [...maker.matchAll(/\{href:'([^']+)',icon:'[^']*',title:'([^']+)'/g)];
-assert.equal(cards.length, 6, 'home grid must define 6 tool cards');
-for (const [, href] of cards) {
-  assert.ok(fs.existsSync(path.join(root, href)), `home card points to missing page ${href}`);
+/* ---------- SPA: one shell, views + registry ---------- */
+
+const shellHtml = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+assert.ok(shellHtml.includes('id="app-view"'), 'index.html must expose the #app-view SPA outlet');
+for (const script of ['views.js', 'registry.js', 'app.js']) {
+  assert.ok(shellHtml.includes(`src="${script}"`), `index.html must load ${script}`);
 }
+assert.ok(!/<main[^>]*class="[^"]*home/.test(shellHtml), 'home markup must live in views.js, not index.html');
+
+const registry = loadGlobal('registry.js', 'MKT_APPS');
+assert.equal(registry.length, 6, 'registry must define 6 apps');
+const views = loadGlobal('views.js', 'MKT_VIEWS');
+assert.ok(views.home && views.maker, 'views.js must define home and maker views');
+for (const entry of registry) {
+  assert.ok(views[entry.key], `views.js is missing the "${entry.key}" view`);
+  for (const file of [...(entry.css || []), ...(entry.libs || []), ...(entry.scripts || [])]) {
+    assert.ok(fs.existsSync(path.join(root, file)), `registry entry "${entry.key}" points to missing file ${file}`);
+  }
+  assert.ok(entry.title && entry.icon && entry.desc, `registry entry "${entry.key}" needs title, icon and desc`);
+}
+
+const appJs = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
+assert.ok(/hashchange/.test(appJs), 'router must react to hashchange');
+assert.ok(!/fetch\(/.test(appJs), 'router must not fetch HTML fragments (file:// support)');
+
+const maker = fs.readFileSync(path.join(root, 'maker.js'), 'utf8');
+assert.ok(maker.includes('window.MKT_APPS'), 'home grid must build from the registry');
+assert.ok(maker.includes("href=\"#/'"), 'home cards must link to hash routes');
 
 const makerData = fs.readFileSync(path.join(root, 'maker-data.js'), 'utf8');
 const latest = makerData.match(/\{version:'([^']+)',date:'([^']+)'/);
@@ -68,9 +98,9 @@ assert.ok(latest && latestHeading, 'maker data and changelog must declare latest
 assert.equal(latest[1], latestHeading[1], 'latest changelog version must match maker data');
 assert.equal(latest[2], latestHeading[2], 'latest changelog date must match maker data');
 
-const currencyPage = fs.readFileSync(path.join(root, 'tools/daily-currency.html'), 'utf8');
-const currencyScript = fs.readFileSync(path.join(root, 'tools/script.js'), 'utf8');
-const currencyStyles = fs.readFileSync(path.join(root, 'tools/style.css'), 'utf8');
+const currencyPage = views.currency;
+const currencyScript = fs.readFileSync(path.join(root, 'apps/script.js'), 'utf8');
+const currencyStyles = fs.readFileSync(path.join(root, 'apps/style.css'), 'utf8');
 for (const id of ['orientation-toggle', 'orientation-horizontal', 'orientation-vertical', 'orientation-dimensions', 'generate-button', 'download-button', 'download-both-button']) {
   assert.ok(currencyPage.includes(`id="${id}"`), `currency report sidebar must render #${id}`);
 }
@@ -83,4 +113,4 @@ assert.ok(/\.segmented \{[^}]*background:var\(--surface-2\)/.test(currencyStyles
 assert.ok(/\.segment\.is-active \{[^}]*background:var\(--surface\)[^}]*color:var\(--matcha-dark\)/.test(currencyStyles), 'active tab must be white with matcha green text');
 assert.ok(/\.sidebar-actions \.primary \{[^}]*background:var\(--matcha\)/.test(currencyStyles), 'primary action must use matcha green');
 
-console.log(`Static smoke checks passed: ${htmlFiles.length} HTML pages, ${cards.length} tool cards, ${appFiles.length - 1} cached assets.`);
+console.log(`Static smoke checks passed: ${htmlFiles.length} HTML pages, ${registry.length} app views, ${appFiles.length - 1} cached assets.`);

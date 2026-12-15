@@ -2,8 +2,16 @@
 
 All notable user-visible changes are recorded here. The newest entry must match the first item in `maker-data.js` under `changes`.
 
-## v2.6.0 — 14 Dec 2026
+## v2.8.0 — 15 Dec 2026
 
+- Single-page app: `index.html` is now one shell (`#app-view` + global footer) and a hash router (`app.js`) swaps views in place — `#/qr`, `#/convert`, `#/screenshot`, `#/assembler`, `#/pdf`, `#/currency`, `#/maker`. Per-view CSS and scripts load on demand; no page reloads, no build step.
+- One source of truth: `registry.js` (`MKT_APPS`) holds each app's title, icon, description, CSS and scripts; `views.js` holds the markup. The home grid, router and offline export all read the same data.
+- Standalone offline export now builds every embedded document from `views.js` + `registry.js` instead of reading per-page HTML files.
+- The six `apps/*.html` pages and `the-maker.html` are gone; their markup lives in `views.js`. `the-maker/index.html` redirects to `index.html#/maker`. Service worker shell bumped to v26 and covers the router files.
+
+## v2.7.0 — 15 Dec 2026
+
+- Rebrand navigation: the six pages moved from `tools/` to `apps/` and are now called apps, not tools — home cards, offline export, service worker groups, maker page copy, and diagnostics all updated. PDF Tools renamed PDF Merge (`apps/pdf-merge.html`). Public URLs stay on GitHub Pages (`/apps/*`); cache bumped to v21.
 - Remove dark mode entirely: light matcha palette only. Footer moved to the bottom of every tool page and home (`.page-footer`), header is brand-only.
 
 ## v2.5.0 — 14 Dec 2026

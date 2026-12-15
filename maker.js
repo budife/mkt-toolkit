@@ -1,26 +1,38 @@
-(function initHomeCategories(){
-  var toolsWrap=document.querySelector('.tools-wrap');
-  var grid=toolsWrap&&toolsWrap.querySelector('.tool-grid');
-  if(!toolsWrap||!grid)return;
+/* MkT Toolkit — home grid builder (single source: window.MKT_APPS). */
+(function initHomeCategories() {
+  function buildGrid() {
+    var appsWrap = document.querySelector('.apps-wrap');
+    var grid = appsWrap && appsWrap.querySelector('.app-grid');
+    if (!appsWrap || !grid) return;
 
-  // Single source of truth for the home grid: every tool card lives here.
-  var CARDS=[
-    {href:'tools/daily-currency.html',icon:'▦',title:'FX Rate Daily Currency Report',desc:'Transform a counter-rate Excel workbook into a presentation-ready currency report.'},
-    {href:'tools/qrcode.html',icon:'⌁',title:'QR Code Generator',desc:'Create downloadable QR codes for URLs, text, WhatsApp, phone, email, and Wi-Fi content.'},
-    {href:'tools/converttext.html',icon:'Aa',title:'Convert Text',desc:'Convert text case: uppercase, lowercase, title case, sentence case, and more.'},
-    {href:'tools/screenshot.html',icon:'📷',title:'Website Screenshot',desc:'Capture screenshots of any website and download as PNG, JPG, or PDF.'},
-    {href:'tools/assembler.html',icon:'✉',title:'Template Assembler',desc:'Combine header, layout, and footer templates into a complete email HTML.'},
-    {href:'tools/pdf-tools.html',icon:'▤',title:'PDF Tools',desc:'Merge and optimize PDF files without rasterizing their pages.'}
-  ];
+    var apps = window.MKT_APPS || [];
+    grid.innerHTML = apps.map(function (card) {
+      return '<a class="app-card" href="#/' + card.key + '" data-app-key="' + card.key + '">'
+        + '<div class="app-icon">' + card.icon + '</div>'
+        + '<h3>' + card.title + '</h3>'
+        + '<p>' + card.desc + '</p>'
+        + '<span class="app-arrow">Open →</span></a>';
+    }).join('');
 
-  grid.innerHTML=CARDS.map(function(card){
-    return '<a class="tool-card" href="'+card.href+'">'
-      +'<div class="tool-icon">'+card.icon+'</div>'
-      +'<h3>'+card.title+'</h3>'
-      +'<p>'+card.desc+'</p>'
-      +'<span class="tool-arrow">Open →</span></a>';
-  }).join('');
+    Array.from(grid.querySelectorAll('.app-card')).sort(function (a, b) {
+      var ta = (a.querySelector('h3') || {}).textContent || '';
+      var tb = (b.querySelector('h3') || {}).textContent || '';
+      return ta.toLowerCase().localeCompare(tb.toLowerCase());
+    }).forEach(function (card) { grid.appendChild(card); });
+  }
 
-  // Keep the home focused on one scannable grid, sorted A-Z by card title.
-  Array.from(grid.querySelectorAll('.tool-card')).sort(function(a,b){var ta=(a.querySelector('h3')||{}).textContent||'',tb=(b.querySelector('h3')||{}).textContent||'';return ta.toLowerCase().localeCompare(tb.toLowerCase());}).forEach(function(card){grid.appendChild(card);});
+  window.mktRoute = function (route, entry, view) {
+    if (route === '/' || route === '/home') {
+      setTimeout(function () {
+        buildGrid();
+        if (window.mktMountHome) window.mktMountHome();
+      }, 0);
+    }
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', buildGrid);
+  } else {
+    buildGrid();
+  }
 }());

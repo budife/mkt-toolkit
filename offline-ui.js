@@ -1,36 +1,45 @@
 /*
- * Home-page UI for the offline export: pick tools, download one .html.
- * Loaded after maker.js on index.html only.
+ * Home-page UI for the offline export: pick apps, download one .html.
+ * Loaded after app.js on index.html only; re-attaches whenever the home view
+ * is rendered again by the SPA router.
  */
 (function initOfflineExport() {
   'use strict';
 
   var api = window.MKT_OFFLINE_EXPORT;
-  var header = document.querySelector('.home-header');
-  var grid = document.querySelector('.tool-grid');
-  if (!api || !header || !grid) return;
+  if (!api) return;
 
   var TEXT_EXT = /\.(?:css|js|html|json|svg|txt)$/i;
   var cache = Object.create(null);
   var busy = false;
+  var bar = null;
+  var note = null;
+  var startBtn = null;
+  var downloadBtn = null;
+  var cancelBtn = null;
+  var grid = null;
 
-  var bar = document.createElement('div');
-  bar.className = 'offline-toolbar';
-  bar.innerHTML = '<p class="offline-toolbar-note">Simpan tool terpilih jadi satu file HTML yang bisa dibuka langsung dari PC.</p>'
-    + '<div class="offline-toolbar-actions">'
-    + '<button type="button" class="offline-start" data-state="idle">Pilih untuk offline</button>'
-    + '<button type="button" class="offline-download" hidden disabled>Unduh file</button>'
-    + '<button type="button" class="offline-cancel" hidden>Batal</button>'
-    + '</div>';
-  header.appendChild(bar);
+  function makeBar() {
+    bar = document.createElement('div');
+    bar.className = 'offline-bar';
+    bar.innerHTML = '<p class="offline-bar-note">Simpan yang dipilih jadi satu file HTML yang bisa dibuka langsung dari PC.</p>'
+      + '<div class="offline-bar-actions">'
+      + '<button type="button" class="offline-start" data-state="idle">Pilih untuk offline</button>'
+      + '<button type="button" class="offline-download" hidden disabled>Unduh file</button>'
+      + '<button type="button" class="offline-cancel" hidden>Batal</button>'
+      + '</div>';
+    note = bar.querySelector('.offline-bar-note');
+    startBtn = bar.querySelector('.offline-start');
+    downloadBtn = bar.querySelector('.offline-download');
+    cancelBtn = bar.querySelector('.offline-cancel');
 
-  var note = bar.querySelector('.offline-toolbar-note');
-  var startBtn = bar.querySelector('.offline-start');
-  var downloadBtn = bar.querySelector('.offline-download');
-  var cancelBtn = bar.querySelector('.offline-cancel');
+    startBtn.addEventListener('click', function () { setMode(true); });
+    cancelBtn.addEventListener('click', function () { if (!busy) setMode(false); });
+  }
 
   function cards() {
-    return Array.prototype.slice.call(grid.querySelectorAll('.tool-card'));
+    if (!grid) return [];
+    return Array.prototype.slice.call(grid.querySelectorAll('.app-card'));
   }
 
   function selectedCards() {
@@ -42,8 +51,8 @@
     downloadBtn.textContent = count ? 'Unduh file (' + count + ')' : 'Unduh file';
     downloadBtn.disabled = count === 0 || busy;
     note.textContent = count
-      ? count + ' tool dipilih · hasilnya satu file HTML.'
-      : 'Simpan tool terpilih jadi satu file HTML yang bisa dibuka langsung dari PC.';
+      ? count + ' dipilih · hasilnya satu file HTML.'
+      : 'Simpan yang dipilih jadi satu file HTML yang bisa dibuka langsung dari PC.';
   }
 
   function ensureBadge(card) {
@@ -56,6 +65,7 @@
 
   function setMode(on) {
     document.body.classList.toggle('offline-select', on);
+    if (!bar) return;
     startBtn.hidden = on;
     downloadBtn.hidden = !on;
     cancelBtn.hidden = !on;
@@ -84,25 +94,36 @@
     syncState();
   }
 
-  grid.addEventListener('click', function (event) {
-    if (!document.body.classList.contains('offline-select')) return;
-    var card = event.target.closest('.tool-card');
-    if (!card) return;
-    event.preventDefault();
-    toggleCard(card);
-  }, true);
+  function wireGrid(nextGrid) {
+    if (!nextGrid || nextGrid === grid) return;
+    grid = nextGrid;
+    grid.addEventListener('click', function (event) {
+      if (!document.body.classList.contains('offline-select')) return;
+      var card = event.target.closest('.app-card');
+      if (!card) return;
+      event.preventDefault();
+      toggleCard(card);
+    }, true);
+    grid.addEventListener('keydown', function (event) {
+      if (!document.body.classList.contains('offline-select')) return;
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      var card = event.target.closest('.app-card');
+      if (!card) return;
+      event.preventDefault();
+      toggleCard(card);
+    });
+  }
 
-  grid.addEventListener('keydown', function (event) {
-    if (!document.body.classList.contains('offline-select')) return;
-    if (event.key !== 'Enter' && event.key !== ' ') return;
-    var card = event.target.closest('.tool-card');
-    if (!card) return;
-    event.preventDefault();
-    toggleCard(card);
-  });
-
-  startBtn.addEventListener('click', function () { setMode(true); });
-  cancelBtn.addEventListener('click', function () { if (!busy) setMode(false); });
+  /* Mount the bar into whatever home header the router just rendered. */
+  function mount() {
+    var header = document.querySelector('.home-header');
+    var nextGrid = document.querySelector('.app-grid');
+    if (!header || !nextGrid) return;
+    if (!bar) makeBar();
+    if (bar.parentNode !== header) header.appendChild(bar);
+    wireGrid(nextGrid);
+    setMode(document.body.classList.contains('offline-select'));
+  }
 
   /* ---------- file reading ---------- */
 
@@ -111,15 +132,9 @@
     return api.base64FromBytes(bytes);
   }
 
-  function resolveFileAlias(path) {
-    if (path.indexOf('tools/assets/') === 0) return 'assets/' + path.slice('tools/assets/'.length);
-    return path;
-  }
-
   function readFile(path) {
-    var fetchPath = resolveFileAlias(path);
     if (cache[path]) return cache[path];
-    cache[path] = fetch(fetchPath, { cache: 'no-store' }).then(function (response) {
+    cache[path] = fetch(path, { cache: 'no-store' }).then(function (response) {
       if (!response.ok) throw new Error('Gagal membaca ' + path + ' (' + response.status + ')');
       if (TEXT_EXT.test(path)) return response.text().then(function (text) { return { text: text }; });
       return response.arrayBuffer().then(function (buffer) {
@@ -129,17 +144,23 @@
     return cache[path];
   }
 
-  function prefetch(selected) {
+  function prefetch(keys, registry) {
     cache = Object.create(null);
     var queue = Object.create(null);
-    selected.forEach(function (pagePath) {
-      queue[pagePath] = true;
-      (api.TOOL_EXTRAS[pagePath] || []).forEach(function (path) { queue[path] = true; });
+    registry.forEach(function (entry) {
+      if (keys.indexOf(entry.key) < 0) return;
+      queue[entry.key] = true;
+      (entry.css || []).forEach(function (path) { queue[path] = true; });
+      (entry.libs || []).forEach(function (path) { queue[path] = true; });
+      (entry.scripts || []).forEach(function (path) { queue[path] = true; });
+      (api.APP_EXTRAS[entry.key] || []).forEach(function (path) { queue[path] = true; });
     });
     api.SHARED_FILES.forEach(function (path) { queue[path] = true; });
+    queue['views.js'] = true;
+    queue['registry.js'] = true;
     queue['assets/mkt-logo.png'] = true;
 
-    // Resolve dependencies breadth-first (page -> css/js -> assets), then read
+    // Resolve dependencies breadth-first (css/js -> assets), then read
     // everything in parallel and hand a synchronous reader to buildPackage.
     return (async function walk() {
       var scanned = Object.create(null);
@@ -152,17 +173,7 @@
         batch.forEach(function (path, position) {
           var file = results[position];
           if (!file || typeof file.text !== 'string') return;
-          var extra = [];
-          if (/\.html$/i.test(path)) {
-            var refs = api.localRefs(file.text, path);
-            extra = refs.css.concat(refs.js);
-          }
-          extra = extra.concat(api.assetRefsInText(file.text, path));
-          extra.forEach(function (ref) {
-            if (/^tools\/assets\//.test(ref)) {
-              var rootAsset = 'assets/' + ref.slice('tools/assets/'.length);
-              if (!queue[rootAsset]) queue[rootAsset] = true;
-            }
+          api.assetRefsInText(file.text, path).forEach(function (ref) {
             if (!queue[ref]) queue[ref] = true;
           });
         });
@@ -187,17 +198,13 @@
     var resultNote = '';
     downloadBtn.textContent = 'Menyiapkan…';
     try {
-      var selected = picked.map(function (card) { return card.getAttribute('href'); });
-      var files = await prefetch(selected);
+      var keys = picked.map(function (card) { return card.getAttribute('data-app-key'); });
+      var registry = window.MKT_APPS || [];
+      var files = await prefetch(keys, registry);
       var html = api.buildPackage({
-        selected: selected,
-        cards: cards().map(function (card) {
-          return {
-            href: card.getAttribute('href'),
-            icon: (card.querySelector('.tool-icon') || {}).textContent || '',
-            title: (card.querySelector('h3') || {}).textContent || ''
-          };
-        }),
+        selected: keys,
+        views: window.MKT_VIEWS,
+        registry: registry,
         io: { read: function (path) { return files[path] || null; } },
         generatedAt: new Date().toISOString().slice(0, 10)
       });
@@ -221,4 +228,7 @@
       if (resultNote) note.textContent = resultNote;
     }
   });
+
+  window.mktMountHome = mount;
+  mount();
 }());

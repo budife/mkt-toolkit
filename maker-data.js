@@ -1,16 +1,18 @@
 (function(){
   'use strict';
 
-  window.EpsilonMakerData={
+  window.MKT_MAKER_DATA={
     name:'budd',
     fullName:'Budi Indra Ilham',
     role:'Developer & Maker of MkT Toolkit',
     tagline:'Developer yang suka ngoding sambil ngopi.',
-    bio:'Mantan gajian yang jago ngolah angka di Excel, sekarang bikin MkT Toolkit — kumpulan tool kecil buat urusan harian: report kurs, QR code, screenshot website, sampai assemble template email. Suka bikin hal yang praktis, cepat, dan rapi.',
+    bio:'Mantan gajian yang jago ngolah angka di Excel, sekarang bikin MkT Toolkit — kumpulan app kecil buat urusan harian: report kurs, QR code, screenshot website, sampai assemble template email. Suka bikin hal yang praktis, cepat, dan rapi.',
     github:'https://github.com/budife',
     instagram:'https://instagram.com/budife.psd/',
     linkedin:'https://linkedin.com/in/budifelt/',
     changes:[
+      {version:'v2.8.0',date:'15 Dec 2026',title:'Satu halaman, banyak app',items:['Aplikasi sekarang jadi SPA: index.html cuma shell kosong, semua tampilan dipindah ke views.js dan dirender oleh router hash di app.js. Pindah antar app tanpa reload halaman; CSS dan script tiap app dimuat saat dibutuhkan. registry.js jadi satu sumber data untuk kartu home, router, dan offline export. Halaman apps/*.html dan the-maker.html dihapus, cache service worker di-bump ke v26.']},
+      {version:'v2.7.0',date:'15 Dec 2026',title:'Apps, not tools',items:['Semua halaman dipindah dari folder tools/ ke apps/ dan disebut "app" bukan "tool": kartu home, offline export, group service worker, dan teks maker page ikut diubah. PDF Tools diganti nama jadi PDF Merge (apps/pdf-merge.html). Cache service worker di-bump ke v21.']},
       {version:'v2.6.0',date:'14 Dec 2026',title:'Remove dark mode, footer to bottom',items:['Dark mode dihapus total (hanya palet terang matcha). Footer social + creator dipindah dari header ke bawah semua halaman tool, header jadi brand-only.']},
       {version:'v2.5.0',date:'14 Dec 2026',title:'Matcha UI & cleaner tool pages',items:['Warna identitas diubah ke palet matcha: background cream hangat, aksi dan hover pada hijau matcha, font Univers konsisten di semua halaman. Halaman tool (QR, Convert Text, Website Screenshot, Template Assembler, PDF Tools, The Maker) di-get-ukur lagi: panel overflow internal, tombol kompak, focus outline matcha, dan tooltip creator puncak viewport. Test smoke di-update ke token matcha untuk konsistensi palet.']},
       {version:'v2.4.0',date:'14 Dec 2026',title:'Hapus tujuh tool yang tidak dipakai',items:['Color Studio, Design QA, Image Studio, Presentation Board, Screenshot Reference Board, Social Size Guide, dan Typography Helper dihapus dari grid home, offline export, dan cache service worker. Sisa tool: FX Rate Daily Currency Report, QR Code Generator, Convert Text, Website Screenshot, Template Assembler, dan PDF Tools.']},

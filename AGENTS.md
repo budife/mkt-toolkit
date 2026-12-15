@@ -56,15 +56,15 @@ mkt-toolkit/
 | Convert Text | `tools/converttext.html` | Upper/lower/title/sentence case |
 | Website Screenshot | `tools/screenshot.html` | Capture URL jadi PNG/JPG/PDF via Worker + html2canvas |
 | Template Assembler | `tools/assembler.html` | Gabung header + layout image + footer jadi email HTML/Image |
-| PDF Tools | `tools/pdf-tools.html` | Merge + optimasi banyak PDF tanpa rasterisasi |
+| PDF Merge | `apps/pdf-merge.html` | Merge + optimasi banyak PDF tanpa rasterisasi |
 
-Home grid ada di `index.html` sebagai `.tool-grid` kosong — **semua 6 kartu dibangun oleh `maker.js` dari array `CARDS`** (satu sumber data, diurutkan A-Z). Tiap tambah tool wajib tambah entri di `CARDS`, baris di tabel §4, dan baris di `README.md`.
+Home grid ada di `index.html` sebagai `.app-grid` kosong — **semua 6 kartu dibangun oleh `maker.js` dari array `CARDS`** (satu sumber data, diurutkan A-Z). Tiap tambah tool wajib tambah entri di `CARDS`, baris di tabel §4, dan baris di `README.md`.
 
 ## 5. Konvensi Code
 
 - **JS:** vanilla, `var`/`function` style existing (jangan refactor massal ke ES module jika file lain masih IIFE). Jaga `maker.js` (home grid builder) tetap global.
 - **CSS:** pakai custom properties di `:root` (`home.css:1`). Satu tool = satu `*.css` + `footer.css`. Jangan duplikasi style maker.
-- **HTML:** tiap tool page wajib include `footer.css` + entry maker (`creator-link` → `../the-maker.html`, lihat `tools/footer.css`) + `../maker.js` di akhir body. Modal maker sudah dihapus; halaman maker ada di `the-maker.html`.
+- **HTML:** tiap tool page wajib include `footer.css` + entry maker (`creator-link` → `../the-maker.html`, lihat `theme.css`) + `../maker.js` di akhir body. Modal maker sudah dihapus; halaman maker ada di `the-maker.html`.
 - **Bahasa:** UI mix EN/ID, tapi code comment pakai EN. Changelog/recent changes di `the-maker.html` (data dari `maker-data.js`) pakai ID.
 - **Aset:** jangan commit file besar/binary ke git. `.tmp-ppt/` adalah cache lokal.
 
