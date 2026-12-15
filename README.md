@@ -10,12 +10,12 @@ Open `index.html` directly in Chrome or Edge, or use VS Code Live Server on port
 
 | Tool | Entry | Purpose |
 | --- | --- | --- |
-| FX Rate Daily Currency Report | `tools/daily-currency.html` | Convert a Counter Rate Excel workbook into horizontal or vertical PNG presentation output. |
-| QR Code Generator | `tools/qrcode.html` | Generate URL, text, vCard, mail, Wi-Fi, phone, and other QR codes with PNG, SVG, and PDF export. |
-| Convert Text | `tools/converttext.html` | Convert text case and clean repeated spaces with separate input and output panes. |
-| Website Screenshot | `tools/screenshot.html` | Fetch and capture remote HTML as PNG, JPG, or PDF with progress reporting. |
-| Template Assembler | `tools/assembler.html` | Combine a layout image with selectable header and footer templates. |
-| PDF Merge | `apps/pdf-merge.html` | Merge and optimize multiple PDFs locally without rasterizing pages. |
+| FX Rate Daily Currency Report | `#/currency` (`apps/style.css` + `apps/script.js`) | Convert a Counter Rate Excel workbook into horizontal or vertical PNG presentation output. |
+| QR Code Generator | `#/qr` (`apps/qr.css` + `apps/qr.js`) | Generate URL, text, vCard, mail, Wi-Fi, phone, and other QR codes with PNG, SVG, and PDF export. |
+| Convert Text | `#/convert` (`apps/converttext.css` + `apps/converttext.js`) | Convert text case and clean repeated spaces with separate input and output panes. |
+| Website Screenshot | `#/screenshot` (`apps/screenshot.css` + `apps/js/`) | Fetch and capture remote HTML as PNG, JPG, or PDF with progress reporting. |
+| Template Assembler | `#/assembler` (`apps/assembler.css` + `apps/js/assembler.js`) | Combine a layout image with selectable header and footer templates. |
+| PDF Merge | `#/pdf` (`apps/pdf-merge.css` + `apps/pdf-merge.js`) | Merge and optimize multiple PDFs locally without rasterizing their pages. |
 
 ## Project Notes
 

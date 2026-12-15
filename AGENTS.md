@@ -16,25 +16,31 @@ Branding: MkT Toolkit, warna utama `--red: #db0011`, `--ink: #17212b`, font `Uni
 
 ```
 mkt-toolkit/
-├── index.html          # Home — unified tool grid (6 kartu)
-├── home.css            # Style home
-├── maker.js            # Home grid builder (inject + urutkan kartu tool)
-├── maker-data.js        # Shared maker profile and recent changes data
-├── the-maker.html       # Maker profile and changelog page
-├── the-maker.css        # Maker page styles
+├── index.html          # SPA shell: satu header + footer, isi dirender router
+├── app.js              # Hash router (#/qr, #/convert, ...) + pemuat CSS/script per app
+├── registry.js         # window.MKT_APPS — sumber data tunggal tiap app
+├── views.js            # window.MKT_VIEWS — markup tiap view (home, maker, 6 app)
+├── theme.css           # Design system + aturan shell (header/body/footer)
+├── home.css            # Grid kartu di home
+├── maker.js            # Home grid builder dari MKT_APPS + hook mount
+├── maker-data.js       # Shared maker profile and recent changes data
+├── the-maker/index.html # Redirect lama → index.html#/maker
+├── offline-export.js / offline-ui.js / offline-ui.css  # Export HTML satu file
+├── sw.js / manifest.json                              # Service worker + PWA
 ├── assets/             # mkt-logo.png dkk
 ├── libs/               # Vendor offline (jangan hapus)
 │   ├── xlsx.full.min.js       # Daily Currency
 │   ├── qrcode-generator.js    # QR Code
 │   ├── html-to-image.min.js   # Screenshot / Assembler
 │   └── pdf-lib.min.js         # Screenshot PDF export
-└── tools/              # 6 halaman tool — lihat tabel di §4 (tiap tool: *.html + *.css + *.js)
-    ├── daily-currency.html / style.css / script.js  # juga pakai .tmp-ppt/ untuk template
-    ├── qrcode.html / qr.css / qr-overrides.css / qr.js
-    ├── converttext.html / converttext.css / converttext.js
-    ├── screenshot.html / screenshot.css / js/        # pakai Cloudflare Worker untuk proxy
-    ├── assembler.html / assembler.css / js/assembler.js
-    └── footer.css       # style header/footer bareng (creator-link) — dipakai semua tool page
+└── apps/               # Aset tiap app: *.css + *.js (markup ada di views.js)
+    ├── style.css / script.js                        # Daily Currency (.tmp-ppt/ cache lokal)
+    ├── qr.css / qr.js
+    ├── converttext.css / converttext.js
+    ├── screenshot.css / js/                          # pakai Cloudflare Worker untuk proxy
+    ├── assembler.css / js/assembler.js
+    ├── pdf-merge.css / pdf-merge.js / pdf-drop.js
+    └── maker-page.js
 ```
 
 > `README.md` harus selalu list semua tools. Jika tambah/hapus tool, update `README.md`, kartu grid di `maker.js` (`cardOrder`), dan tabel `AGENTS.md` §4 bersamaan.
@@ -51,14 +57,14 @@ mkt-toolkit/
 
 | Tool | Entry | Deskripsi |
 |------|-------|-----------|
-| FX Rate Daily Currency Report | `tools/daily-currency.html` | Convert workbook Counter Rate (Excel) jadi PNG presentasi |
-| QR Code Generator | `tools/qrcode.html` | URL/text/WA/phone/email/WiFi → QR downloadable |
-| Convert Text | `tools/converttext.html` | Upper/lower/title/sentence case |
-| Website Screenshot | `tools/screenshot.html` | Capture URL jadi PNG/JPG/PDF via Worker + html2canvas |
-| Template Assembler | `tools/assembler.html` | Gabung header + layout image + footer jadi email HTML/Image |
-| PDF Merge | `apps/pdf-merge.html` | Merge + optimasi banyak PDF tanpa rasterisasi |
+| FX Rate Daily Currency Report | `#/currency` — `apps/style.css` + `apps/script.js` | Convert workbook Counter Rate (Excel) jadi PNG presentasi |
+| QR Code Generator | `#/qr` — `apps/qr.css` + `apps/qr.js` | URL/text/WA/phone/email/WiFi → QR downloadable |
+| Convert Text | `#/convert` — `apps/converttext.css` + `apps/converttext.js` | Upper/lower/title/sentence case |
+| Website Screenshot | `#/screenshot` — `apps/screenshot.css` + `apps/js/` | Capture URL jadi PNG/JPG/PDF via Worker + html2canvas |
+| Template Assembler | `#/assembler` — `apps/assembler.css` + `apps/js/assembler.js` | Gabung header + layout image + footer jadi email HTML/Image |
+| PDF Merge | `#/pdf` — `apps/pdf-merge.css` + `apps/pdf-merge.js` | Merge + optimasi banyak PDF tanpa rasterisasi |
 
-Home grid ada di `index.html` sebagai `.app-grid` kosong — **semua 6 kartu dibangun oleh `maker.js` dari array `CARDS`** (satu sumber data, diurutkan A-Z). Tiap tambah tool wajib tambah entri di `CARDS`, baris di tabel §4, dan baris di `README.md`.
+Home grid dibangun `maker.js` dari `window.MKT_APPS` (`registry.js`), diurutkan A-Z. Kartu, route, dan offline export membaca data yang sama. Tiap tambah app wajib: entri `registry.js`, markup di `views.js`, baris tabel §4, dan baris di `README.md`.
 
 ## 5. Konvensi Code
 
@@ -79,9 +85,9 @@ start index.html
 ```
 
 Tidak ada unit test / build. Verifikasi manual:
-1. Buka `index.html` → cek 6 card muncul (semua dari `CARDS` di `maker.js`).
-2. Buka tiap `tools/*.html` → cek upload/preview/download jalan + link `budd` di header ada.
-3. Klik `budd` → buka `the-maker.html` → tab Profile/Updates switch.
+1. Buka `index.html` → cek 6 kartu muncul (semua dari `MKT_APPS` di `registry.js`).
+2. Klik tiap kartu / buka `#/qr`, `#/convert`, `#/screenshot`, `#/assembler`, `#/pdf`, `#/currency` → cek upload/preview/download jalan + link `budd` di header ada.
+3. Klik `budd` (atau `#/maker`) → tab Profile/Updates switch.
 
 ## 7. Changelog And Recent Changes
 
@@ -95,9 +101,9 @@ Tidak ada unit test / build. Verifikasi manual:
 
 - **Baca dulu file yang akan diubah** (`Read` sebelum `Edit`).
 - **Edit minimal:** prefer `Edit` file existing daripada `Write` baru. Jangan bikin `*.md` baru kecuali diminta.
-- **Cek dampak ke `index.html` + `README.md`** tiap ubah/tambah tool.
+- **Cek dampak ke `index.html` + `README.md`** tiap ubah/tambah app.
 - **Jangan ubah `libs/`** tanpa alasan kuat + verifikasi offline tetap jalan.
-- **Screenshot Worker:** jika ubah flow `tools/screenshot.html` / `js/*`, pastikan `sandbox="allow-same-origin"` dan lifecycle `srcdoc` tetap benar (lihat git log `127ff7f`, `615d2a2`).
+- **Screenshot Worker:** jika ubah view screenshot (`views.js`) / `apps/js/*`, pastikan `sandbox="allow-same-origin"` dan lifecycle `srcdoc` tetap benar (lihat git log `127ff7f`, `615d2a2`).
 - **Verifikasi via browser** setelah perubahan (bukan cuma `git diff`).
 - **Layout viewport-first:** halaman harus menyesuaikan tinggi viewport; jangan membuat seluruh body/page scroll. Jika konten terlalu panjang, batasi overflow ke area konten internal yang relevan.
 
@@ -115,4 +121,4 @@ Tidak ada unit test / build. Verifikasi manual:
 - Selalu `git status` + `git diff` sebelum commit. Jangan `force-push`.
 
 ---
-*Last updated: 2026-12-14 — hapus Color Studio, Design QA, Image Studio, Presentation Board, Screenshot Reference Board, Social Size Guide, dan Typography Helper; home kini 6 tool.*
+*Last updated: 2026-12-15 — SPA: satu shell + hash router (`app.js`), markup di `views.js`, metadata di `registry.js`, aset di `apps/`; halaman `tools/*.html` dihapus.*
