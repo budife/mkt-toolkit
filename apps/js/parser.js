@@ -1,6 +1,5 @@
 (function () {
   'use strict';
-  const U = window.EpsilonUtils;
   const normalise = (value) => String(value || '').trim().toUpperCase().replace(/\s+/g, ' ');
   const numberValue = (value) => {
     if (typeof value === 'number') return value;
@@ -8,6 +7,9 @@
     return Number.isFinite(parsed) ? parsed : null;
   };
   function parse(buffer) {
+    // Resolved lazily so a parser that executed before utils.js still works.
+    const U = window.EpsilonUtils;
+    if (!U) throw new Error('The currency helpers are unavailable. Reload the page and try again.');
     if (!window.XLSX) throw new Error('The Excel reader library is unavailable.');
     const workbook = XLSX.read(buffer, { type:'array', cellDates:true });
     const sheet = workbook.Sheets[workbook.SheetNames[0]];

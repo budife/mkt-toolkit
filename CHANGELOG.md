@@ -2,6 +2,12 @@
 
 All notable user-visible changes are recorded here. The newest entry must match the first item in `maker-data.js` under `changes`.
 
+## v2.8.2 — 15 Dec 2026
+
+- Daily Currency: fix workbook parse crash ("Cannot read properties of undefined (reading 'currencyMeta')"). Scripts injected by the router were `async`, so `parser.js`/`renderer.js` could run before `utils.js` and read a missing `window.EpsilonUtils`.
+- Script loading is now sequential (`async=false` plus a registry order), and both files resolve the helpers lazily inside their functions with a clear error if they are still missing.
+- Uploaded workbook now renders the preview and download buttons normally; the failure path shows "The currency helpers are unavailable" instead of a TypeError.
+
 ## v2.8.1 — 15 Dec 2026
 
 - Convert Text: three-column layout (`input | case controls | output`) capped at 1200px, both textareas fixed at 320px and edge-aligned; copy/download now compact 32px buttons with monochrome SVG icons in the output header.

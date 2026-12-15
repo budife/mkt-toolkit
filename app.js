@@ -34,6 +34,10 @@
   function loadScript(src, isLib) {
     if (isLib && document.querySelector('script[data-app-lib="' + src + '"]')) return;
     var script = document.createElement('script');
+    // Scripts created with createElement run asynchronously in parallel —
+    // force FIFO execution so utils -> parser -> renderer -> script.js
+    // (and html-to-image before exporter.js) always run in registry order.
+    script.async = false;
     script.src = src;
     if (isLib) script.setAttribute('data-app-lib', src);
     else scriptTags.push(script);

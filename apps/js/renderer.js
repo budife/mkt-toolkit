@@ -1,9 +1,15 @@
 (function () {
   'use strict';
-  const U = window.EpsilonUtils;
   const referenceOrder = ['USD', 'AUD', 'GBP', 'HKD', 'EUR', 'JPY', 'SGD', 'CHF', 'CAD', 'NZD', 'CNY'];
   const bankFooter = 'PT Bank HSBC Indonesia berizin dan diawasi oleh Otoritas Jasa Keuangan (OJK), Bank Indonesia (BI) dan merupakan peserta penjaminan Lembaga Penjamin Simpanan (LPS).';
   let currentMode = 'horizontal';
+
+  // Resolved on call so a renderer that executed before utils.js still works.
+  function u() {
+    const helpers = window.EpsilonUtils;
+    if (!helpers) throw new Error('The currency helpers are unavailable. Reload the page and try again.');
+    return helpers;
+  }
 
   function displayRates(rates) {
     const map = new Map(rates.map((rate) => [rate.code, rate]));
@@ -11,15 +17,15 @@
   }
 
   function row(rate) {
-    return `<tr><td>${rate.name} <span>(${rate.code})</span></td><td>${U.formatRate(rate.chqBuy)}</td><td>${U.formatRate(rate.chqSell)}</td><td>${U.formatRate(rate.noteBuy)}</td><td>${U.formatRate(rate.noteSell)}</td></tr>`;
+    return `<tr><td>${rate.name} <span>(${rate.code})</span></td><td>${u().formatRate(rate.chqBuy)}</td><td>${u().formatRate(rate.chqSell)}</td><td>${u().formatRate(rate.noteBuy)}</td><td>${u().formatRate(rate.noteSell)}</td></tr>`;
   }
 
   function chqRow(rate) {
-    return `<tr><td>${rate.name} <span>(${rate.code})</span></td><td>${U.formatRate(rate.chqBuy)}</td><td>${U.formatRate(rate.chqSell)}</td></tr>`;
+    return `<tr><td>${rate.name} <span>(${rate.code})</span></td><td>${u().formatRate(rate.chqBuy)}</td><td>${u().formatRate(rate.chqSell)}</td></tr>`;
   }
 
   function noteRow(rate) {
-    return `<tr><td>${rate.name} <span>(${rate.code})</span></td><td>${U.formatRate(rate.noteBuy)}</td><td>${U.formatRate(rate.noteSell)}</td></tr>`;
+    return `<tr><td>${rate.name} <span>(${rate.code})</span></td><td>${u().formatRate(rate.noteBuy)}</td><td>${u().formatRate(rate.noteSell)}</td></tr>`;
   }
 
   function renderHorizontal(element, report) {
@@ -40,13 +46,13 @@
     } else {
       renderHorizontal(element, report);
     }
-    U.updateScale(document.querySelector('#preview-stage'), element, document.querySelector('#zoom-label'));
+    u().updateScale(document.querySelector('#preview-stage'), element, document.querySelector('#zoom-label'));
   }
 
   function renderEmpty(element) {
     element.className = 'slide empty-slide';
     element.innerHTML = '<div class="empty-content"><div class="empty-symbol">↗</div><h3>Your slide will appear here</h3><p>Upload a structured currency-rate Excel workbook to generate a presentation preview.</p></div>';
-    U.updateScale(document.querySelector('#preview-stage'), element, document.querySelector('#zoom-label'));
+    u().updateScale(document.querySelector('#preview-stage'), element, document.querySelector('#zoom-label'));
   }
 
   function setMode(mode) {
