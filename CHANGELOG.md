@@ -2,6 +2,12 @@
 
 All notable user-visible changes are recorded here. The newest entry must match the first item in `maker-data.js` under `changes`.
 
+## v2.8.7 — 16 Dec 2026
+
+- Kartu kerja yang sama sekarang dipakai di semua tool. QR Code, Website Screenshot, Template Assembler, PDF Merge, dan FX Rate Daily Currency memakai latar beige hangat dengan panel putih ber-border, radius 16px, dan shadow halus — bukan lagi isi polos menempel di latar.
+- Tiap tool merapikan isinya sendiri: QR memakai satu card form dan satu card preview dengan garis pemisah tipis, Screenshot/Assembler membagi card jadi kolom kontrol (garis kanan) plus panel preview, PDF Merge menaruh judul di atas garis pemisah dengan dua kolom di bawahnya, dan Daily Currency memakai sidebar putih terpisah dari workspace.
+- Input, select, dan tombol dirapikan mengikuti gaya Convert Text (field krem, focus ring olive, tombol netral dengan aksi utama hijau). Mobile: satu kolom, dropzone PDF menumpuk vertikal, label judul preview tidak lagi bertabrakan.
+
 ## v2.8.6 — 16 Dec 2026
 
 - Convert Text sekarang punya kartu kerja sendiri: latar halaman beige hangat, satu card putih dengan border, radius 16px, dan shadow halus, plus garis pemisah di bawah subjudul. Area input (border solid, focus ring olive) dan output (dashed, read-only) dibedakan jelas; tombol case pakai gaya netral dengan active state hijau olive, dan Copy jadi tombol utama hijau saat output tersedia.

@@ -1,12 +1,13 @@
 /* Daily Currency: sidebar controls + slide preview. */
-.app-body { flex-direction: row; }
+.app-body { flex-direction: row; background: #f2f0ea; padding: 16px 18px 18px; gap: 16px; }
 
 .sidebar {
   width: 312px; flex: 0 0 312px; min-height: 0;
   display: flex; flex-direction: column;
-  padding: 20px 20px 16px;
-  background: var(--surface);
-  border-right: 1px solid var(--line);
+  padding: 18px;
+  background: #ffffff;
+  border: 1px solid #e4e1d8; border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .04);
   overflow-y: auto;
 }
 .panel { margin-bottom: 16px; }
@@ -71,12 +72,12 @@
 .button-row { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
 .sidebar-note { margin: 12px 0 0; text-align: center; color: var(--muted); font-size: 10px; }
 
-.workspace { min-width: 0; flex: 1; display: flex; flex-direction: column; }
+.workspace { min-width: 0; flex: 1; display: flex; flex-direction: column; min-height: 0; background: #ffffff; border: 1px solid #e4e1d8; border-radius: 16px; box-shadow: 0 8px 24px rgba(0, 0, 0, .04); overflow: hidden; }
 .workspace-header {
   flex: 0 0 auto;
   display: flex; align-items: center; justify-content: space-between;
   padding: 14px 24px;
-  background: var(--surface); border-bottom: 1px solid var(--line);
+  background: #ffffff; border-bottom: 1px solid #efece6;
 }
 .workspace-header .eyebrow { margin-bottom: 3px; }
 .workspace-header h2 { font-size: 16px; }
@@ -133,11 +134,12 @@
 .empty-content p { font-size: 15px; line-height: 1.5; }
 
 @media (max-width: 760px) {
-  .app-body { flex-direction: column; }
-  .sidebar { width: auto; flex: 0 0 auto; border-right: 0; border-bottom: 1px solid var(--line); }
+  .app-body { flex-direction: column; padding: 12px; gap: 12px; }
+  .sidebar { width: auto; flex: 0 0 auto; border-right: 0; }
   .upload-panel { display: none; }
   .workspace { height: 70vh; }
-  .workspace-header { padding: 12px 16px; }
+  .workspace-header { padding: 12px 16px; flex-direction: column; align-items: flex-start; gap: 4px; }
+  .zoom-label { align-self: flex-start; }
 }
 @media (min-width: 761px) and (max-height: 820px) {
   .sidebar { padding: 14px 16px 12px; }
