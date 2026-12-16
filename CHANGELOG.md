@@ -2,6 +2,10 @@
 
 All notable user-visible changes are recorded here. The newest entry must match the first item in `maker-data.js` under `changes`.
 
+## v2.8.12 — 16 Dec 2026
+
+- File Diff diganti nama jadi **Bandingkan File** — supaya jelas buat yang bukan paham istilah diff. Nama di kartu home, judul halaman, dan deskripsi kini bahasa Indonesia ("Bandingkan versi lama dan baru file yang sama..."). Link `/diff/` tetap agar bookmark tidak rusak.
+
 ## v2.8.11 — 16 Dec 2026
 
 - File Diff: tampilan perbandingan dirombak jadi **daftar perubahan manusiawi kiri-kanan** — bukan lagi format `git diff` atau stacked. Hasil ditampilkan sebagai pasangan berdampingan: kiri lama (lat ar merah muda, kata yang dihapus dicoret), kanan baru (latar hijau muda, kata tambah di-highlight), nomor baris di gutter masing-masing, ringkasan chip di atas. Kolom "Lama" / "Baru" di header.

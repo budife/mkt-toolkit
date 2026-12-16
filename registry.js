@@ -57,8 +57,8 @@
     {
       key: 'diff',
       icon: '±',
-      title: 'File Diff',
-      desc: 'Compare an old and new version of the same file — text, Word, Excel, or PDF — and see exactly which lines changed.',
+      title: 'Bandingkan File',
+      desc: 'Bandingkan versi lama dan baru file yang sama — teks, Word, Excel, PDF — dan lihat baris mana yang berubah.',
       css: ['apps/diff.css'],
       libs: ['apps/diff-engine.js'],
       lazyLibs: ['libs/jszip.min.js', 'libs/xlsx.full.min.js', 'libs/pdf.min.js', 'libs/pdf.worker.min.js'],
