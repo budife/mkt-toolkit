@@ -201,8 +201,10 @@
 .tok.ins { background: #cce6a1; color: #2c4214; }
 
 @media (max-width: 640px) {
-  .diff-change, .diff-cols-head { grid-template-columns: 1fr; gap: 8px; }
+  .diff-change, .diff-cols-head { grid-template-columns: 1fr; gap: 6px; }
+  .diff-cols-pane { font-size: 10px; padding: 0 8px; }
   .diff-side.old { border-bottom: 1px solid #f0dada; }
+  .diff-side .diff-num { flex-basis: 30px; padding-right: 6px; }
 }
 
 @media (max-width: 860px) {
