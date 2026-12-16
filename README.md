@@ -17,6 +17,7 @@ Open `index.html` directly in Chrome or Edge, or use VS Code Live Server on port
 | Website Screenshot | `/screenshot/` (`#/screenshot`, `apps/screenshot.css` + `apps/js/`) | Fetch and capture remote HTML as PNG, JPG, or PDF with progress reporting. |
 | Template Assembler | `/assembler/` (`#/assembler`, `apps/assembler.css` + `apps/js/assembler.js`) | Combine a layout image with selectable header and footer templates. |
 | PDF Merge | `/pdf/` (`#/pdf`, `apps/pdf-merge.css` + `apps/pdf-merge.js`) | Merge and optimize multiple PDFs locally without rasterizing their pages. |
+| File Diff | `/diff/` (`#/diff`, `apps/diff.css` + `apps/diff.js`) | Compare two files (Word, Excel, PDF, CSV, text) and show line-by-line changes with word-level highlights. |
 
 ## Project Notes
 

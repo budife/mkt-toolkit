@@ -39,8 +39,8 @@
   // Loads on demand and returns a promise; files stay in the offline export.
   var lazyPromises = {};
   function loadLibrary(src) {
-    if (document.querySelector('script[data-app-lib="' + src + '"]')) return Promise.resolve();
     if (lazyPromises[src]) return lazyPromises[src];
+    if (document.querySelector('script[data-app-lib="' + src + '"]')) return Promise.resolve();
     lazyPromises[src] = new Promise(function (resolveLib, rejectLib) {
       var script = document.createElement('script');
       script.async = false;

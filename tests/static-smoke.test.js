@@ -93,7 +93,7 @@ for (const script of ['views.js', 'registry.js', 'app.js']) {
 assert.ok(!/<main[^>]*class="[^"]*home/.test(shellHtml), 'home markup must live in views.js, not index.html');
 
 const registry = loadGlobal('registry.js', 'MKT_APPS');
-assert.equal(registry.length, 6, 'registry must define 6 apps');
+assert.equal(registry.length, 7, 'registry must define 7 apps');
 const views = loadGlobal('views.js', 'MKT_VIEWS');
 assert.ok(views.home && views.maker, 'views.js must define home and maker views');
 for (const entry of registry) {
@@ -134,5 +134,12 @@ assert.ok(currencyScript.includes("'#orientation-vertical'"), 'vertical orientat
 assert.ok(/\.segmented \{[^}]*background:var\(--surface-2\)/.test(currencyStyles), 'orientation toggle must use the surface-2 pill container');
 assert.ok(/\.segment\.is-active \{[^}]*background:var\(--surface\)[^}]*color:var\(--matcha-dark\)/.test(currencyStyles), 'active tab must be white with matcha green text');
 assert.ok(/\.sidebar-actions \.primary \{[^}]*background:var\(--matcha\)/.test(currencyStyles), 'primary action must use matcha green');
+
+const diff = registry.find((entry) => entry.key === 'diff');
+assert.ok(diff, 'registry must include the File Diff tool');
+assert.ok(diff.lazyLibs && diff.lazyLibs.length >= 3, 'File Diff must lazy-load Word/Excel/PDF libraries');
+const diffView = views.diff;
+assert.ok(diffView && diffView.includes('id="diff-old"') && diffView.includes('id="diff-new"'), 'File Diff view must expose two file inputs');
+assert.ok(/\.diff-line/.test(fs.readFileSync(path.join(root, 'apps/diff.css'), 'utf8')), 'diff css must define diff line styles');
 
 console.log(`Static smoke checks passed: ${htmlFiles.length} HTML pages, ${registry.length} app views, ${appFiles.length - 1} cached assets.`);

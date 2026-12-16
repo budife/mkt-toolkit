@@ -55,6 +55,16 @@
       scripts: ['apps/pdf-merge.js', 'apps/pdf-drop.js']
     },
     {
+      key: 'diff',
+      icon: '±',
+      title: 'File Diff',
+      desc: 'Compare an old and new version of the same file — text, Word, Excel, or PDF — and see exactly which lines changed.',
+      css: ['apps/diff.css'],
+      libs: ['apps/diff-engine.js'],
+      lazyLibs: ['libs/jszip.min.js', 'libs/xlsx.full.min.js', 'libs/pdf.min.js', 'libs/pdf.worker.min.js'],
+      scripts: ['apps/diff.js']
+    },
+    {
       key: 'currency',
       icon: '▦',
       title: 'FX Rate Daily Currency Report',

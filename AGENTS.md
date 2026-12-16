@@ -63,6 +63,7 @@ mkt-toolkit/
 | Website Screenshot | `/screenshot/` → `#/screenshot` — `apps/screenshot.css` + `apps/js/` | Capture URL jadi PNG/JPG/PDF via Worker + html2canvas |
 | Template Assembler | `/assembler/` → `#/assembler` — `apps/assembler.css` + `apps/js/assembler.js` | Gabung header + layout image + footer jadi email HTML/Image |
 | PDF Merge | `/pdf/` → `#/pdf` — `apps/pdf-merge.css` + `apps/pdf-merge.js` | Merge + optimasi banyak PDF tanpa rasterisasi |
+| File Diff | `/diff/` → `#/diff` — `apps/diff.css` + `apps/diff.js` | Banding 2 file (Word, Excel, PDF, CSV, teks) → diff baris + highlight kata |
 
 Home grid dibangun `maker.js` dari `window.MKT_APPS` (`registry.js`), diurutkan A-Z. Kartu, route, dan offline export membaca data yang sama. Tiap tambah app wajib: entri `registry.js`, markup di `views.js`, baris tabel §4, dan baris di `README.md`.
 

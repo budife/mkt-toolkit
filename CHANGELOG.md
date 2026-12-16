@@ -2,6 +2,12 @@
 
 All notable user-visible changes are recorded here. The newest entry must match the first item in `maker-data.js` under `changes`.
 
+## v2.8.9 — 16 Dec 2026
+
+- Tool baru **File Diff** (`/diff/`): unggah file lama dan file baru, lalu lihat bedanya baris per baris seperti `git diff` — plus highlight kata di dalam baris yang berubah.
+- Mendukung Word (`.docx`), Excel (`.xlsx`, `.xls`), CSV, TSV, PDF, dan teks biasa. Isi file diekstrak lokal di browser; tidak ada file yang diunggah ke server.
+- Tampilan split (kiri lama, kanan baru) atau satu kolom, dengan ringkasan jumlah baris ditambah/dihapus/tidak berubah dan tombol salin hasil ke JSON.
+
 ## v2.8.8 — 16 Dec 2026
 
 - Lebih cepat dibuka: cache offline sekarang per tool (sebelumnya satu grup berisi semua tool), jadi membuka halaman QR tidak lagi mengunduh aset Screenshot/PDF/Currency. Pustaka pdf-lib (525KB) di QR dan Screenshot sekarang diunduh hanya saat ekspor PDF diklik, bukan di setiap kunjungan.
