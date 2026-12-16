@@ -444,7 +444,7 @@
         (entry.css || []).map(linkTag).join(''),
         '</head><body>',
         view,
-        (entry.libs || []).map(scriptTag).join(''),
+        (entry.libs || []).concat(entry.lazyLibs || []).map(scriptTag).join(''),
         (entry.scripts || []).map(scriptTag).join(''),
         '</body></html>'
       ].join('\n');

@@ -1,5 +1,5 @@
 // Service worker: precache the whole toolkit so every tool works offline.
-const CACHE = 'mkt-toolkit-v34';
+const CACHE = 'mkt-toolkit-v35';
 // Core shell: cached immediately on install.
 const SHELL = [
   './index.html',
@@ -27,19 +27,13 @@ const SHELL = [
 // Tool asset groups. Each page preloads only its own group when it loads,
 // so a first visit to the home screen stays cheap.
 const GROUPS = {
-  home: ['./assets/mkt-logo.png','./assets/HSBC Logo_2026.png','./assets/HSBC Logo_2026.svg','./the-maker.css','./the-maker/index.html','./apps/qr.css','./apps/qr.js',
-         './apps/converttext.css','./apps/converttext.js',
-         './apps/screenshot.css','./apps/js/screenshot.js',
-         './apps/assembler.css','./apps/js/assembler.js','./apps/js/parser.js','./apps/js/renderer.js',
-         './apps/js/exporter.js','./apps/assembler.html','./apps/pdf-merge.css','./apps/pdf-merge.js','./apps/pdf-drop.js',
-         './apps/daily-currency.html','./apps/style.css','./assets/HSBC Logo_2026.png','./assets/HSBC Logo_2026.svg',
-         './apps/js/utils.js','./libs/html2canvas.min.js','./libs/html-to-image.min.js','./libs/pdf-lib.min.js','./apps/maker-page.js','./apps/gas/appsscript.json'],
-  qr: ['./apps/qr.css','./apps/qr.js','./libs/qrcode-generator.js','./libs/pdf-lib.min.js','./apps/qrcode.html'],
-  convert: ['./apps/converttext.css','./apps/converttext.js','./apps/converttext.html'],
-  screenshot: ['./apps/screenshot.css','./apps/gas/appsscript.json','./apps/js/screenshot.js','./apps/screenshot.html','./libs/html-to-image.min.js','./libs/pdf-lib.min.js'],
-  assembler: ['./apps/assembler.css','./assets/header.jpg','./assets/footer.jpg','./assets/header-premier.jpg','./assets/footer-with-mobile.jpg','./apps/js/assembler.js','./apps/js/parser.js','./apps/js/renderer.js','./apps/js/exporter.js','./apps/assembler.html','./libs/html-to-image.min.js','./apps/maker-page.js'],
+  home: ['./assets/mkt-logo.png','./assets/HSBC Logo_2026.png','./assets/HSBC Logo_2026.svg','./the-maker.css','./the-maker/index.html','./apps/maker-page.js'],
+  qr: ['./apps/qr.css','./apps/qr.js','./libs/qrcode-generator.js'],
+  convert: ['./apps/converttext.css','./apps/converttext.js'],
+  screenshot: ['./apps/screenshot.css','./apps/js/screenshot.js','./libs/html2canvas.min.js','./libs/html-to-image.min.js','./apps/gas/appsscript.json'],
+  assembler: ['./apps/assembler.css','./assets/header.jpg','./assets/footer.jpg','./assets/header-premier.jpg','./assets/footer-with-mobile.jpg','./apps/js/assembler.js','./apps/js/parser.js','./apps/js/renderer.js','./apps/js/exporter.js','./libs/html-to-image.min.js'],
   pdf: ['./apps/pdf-merge.css','./apps/pdf-merge.js','./apps/pdf-drop.js','./libs/pdf-lib.min.js'],
-  currency: ['./apps/daily-currency.html','./apps/script.js','./apps/style.css','./assets/HSBC Logo_2026.png','./assets/HSBC Logo_2026.svg','./apps/js/utils.js','./apps/js/parser.js','./apps/js/renderer.js','./apps/js/exporter.js','./libs/xlsx.full.min.js','./libs/html-to-image.min.js'],
+  currency: ['./apps/script.js','./apps/style.css','./assets/HSBC Logo_2026.png','./assets/HSBC Logo_2026.svg','./apps/js/utils.js','./apps/js/parser.js','./apps/js/renderer.js','./apps/js/exporter.js','./libs/xlsx.full.min.js','./libs/html-to-image.min.js'],
   maker: ['./the-maker.css','./apps/maker-page.js']
 };
 

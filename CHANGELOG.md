@@ -2,6 +2,11 @@
 
 All notable user-visible changes are recorded here. The newest entry must match the first item in `maker-data.js` under `changes`.
 
+## v2.8.8 — 16 Dec 2026
+
+- Lebih cepat dibuka: cache offline sekarang per tool (sebelumnya satu grup berisi semua tool), jadi membuka halaman QR tidak lagi mengunduh aset Screenshot/PDF/Currency. Pustaka pdf-lib (525KB) di QR dan Screenshot sekarang diunduh hanya saat ekspor PDF diklik, bukan di setiap kunjungan.
+- Tombol "Download Merged PDF" di PDF Merge sekarang berwarna hijau sebagai aksi utama (sebelumnya abu-abu seperti tombol sekunder). Styling mati yang tidak dipakai lagi dibersihkan.
+
 ## v2.8.7 — 16 Dec 2026
 
 - Kartu kerja yang sama sekarang dipakai di semua tool. QR Code, Website Screenshot, Template Assembler, PDF Merge, dan FX Rate Daily Currency memakai latar beige hangat dengan panel putih ber-border, radius 16px, dan shadow halus — bukan lagi isi polos menempel di latar.

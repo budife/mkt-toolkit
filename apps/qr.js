@@ -565,7 +565,11 @@
     if (lastSvg) saveBlob(new Blob([lastSvg], { type: 'image/svg+xml' }), `${lastFileName}.svg`);
   }
   async function downloadPdf() {
-    if (!lastPng || !window.PDFLib) return;
+    if (!lastPng) return;
+    if (!window.PDFLib && window.MKT_LOAD_LIB) {
+      try { await window.MKT_LOAD_LIB('libs/pdf-lib.min.js'); } catch (e) { return; }
+    }
+    if (!window.PDFLib) return;
     const doc = await PDFLib.PDFDocument.create(),
       page = doc.addPage([Number($('#export-size').value), Number($('#export-size').value)]),
       image = await doc.embedPng(lastPng),

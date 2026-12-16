@@ -35,6 +35,25 @@
     cssLinks.push(link);
   }
 
+  // Libraries an app defers until a feature needs them (pdf-lib for PDF export).
+  // Loads on demand and returns a promise; files stay in the offline export.
+  var lazyPromises = {};
+  function loadLibrary(src) {
+    if (document.querySelector('script[data-app-lib="' + src + '"]')) return Promise.resolve();
+    if (lazyPromises[src]) return lazyPromises[src];
+    lazyPromises[src] = new Promise(function (resolveLib, rejectLib) {
+      var script = document.createElement('script');
+      script.async = false;
+      script.src = APP_ROOT + src;
+      script.setAttribute('data-app-lib', src);
+      script.onload = function () { resolveLib(); };
+      script.onerror = function () { rejectLib(new Error('Failed to load ' + src)); delete lazyPromises[src]; };
+      document.body.appendChild(script);
+    });
+    return lazyPromises[src];
+  }
+  window.MKT_LOAD_LIB = loadLibrary;
+
   function loadScript(src, isLib) {
     if (isLib && document.querySelector('script[data-app-lib="' + src + '"]')) return;
     var script = document.createElement('script');

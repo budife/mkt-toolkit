@@ -698,6 +698,9 @@ async function download(){
   var fileName=stem;
   
   if(format==='pdf'){
+    if(!window.PDFLib && window.MKT_LOAD_LIB){
+      try{ await window.MKT_LOAD_LIB('libs/pdf-lib.min.js'); }catch(e){ alert('PDF library failed to load.'); return; }
+    }
     if(!window.PDFLib){
       alert('PDF library not loaded.');
       return;

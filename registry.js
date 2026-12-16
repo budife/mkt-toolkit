@@ -12,7 +12,8 @@
       title: 'QR Code Generator',
       desc: 'Create downloadable QR codes for URLs, text, WhatsApp, phone, email, and Wi-Fi content.',
       css: ['apps/qr.css'],
-      libs: ['libs/qrcode-generator.js', 'libs/pdf-lib.min.js'],
+      libs: ['libs/qrcode-generator.js'],
+      lazyLibs: ['libs/pdf-lib.min.js'],
       scripts: ['apps/qr.js']
     },
     {
@@ -30,7 +31,8 @@
       title: 'Website Screenshot',
       desc: 'Capture screenshots of any website and download as PNG, JPG, or PDF. Needs network.',
       css: ['apps/screenshot.css'],
-      libs: ['libs/pdf-lib.min.js'],
+      libs: [],
+      lazyLibs: ['libs/pdf-lib.min.js'],
       scripts: ['apps/js/screenshot.js'],
       online: true
     },
