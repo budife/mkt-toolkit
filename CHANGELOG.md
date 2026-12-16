@@ -2,6 +2,10 @@
 
 All notable user-visible changes are recorded here. The newest entry must match the first item in `maker-data.js` under `changes`.
 
+## v2.8.13 — 16 Dec 2026
+
+- Layout File Diff (Bandingkan File) diperbaiki: di lebar ≤640px pane lama/baru kini benar-benar menumpuk satu per kolom (489px per pane), gap dirapatkan, gutter nomor baris menyusut, dan header kolom "Lama"/"Baru" ikut menumpuk. Di >640px tetap dua kolom berdampingan. Tidak ada lagi tumpang tindih atau horizontal overflow dari 1920 sampai 390px, untuk teks, Excel, dan PDF.
+
 ## v2.8.12 — 16 Dec 2026
 
 - File Diff diganti nama jadi **Bandingkan File** — supaya jelas buat yang bukan paham istilah diff. Nama di kartu home, judul halaman, dan deskripsi kini bahasa Indonesia ("Bandingkan versi lama dan baru file yang sama..."). Link `/diff/` tetap agar bookmark tidak rusak.
