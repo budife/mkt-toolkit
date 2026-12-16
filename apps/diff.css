@@ -163,39 +163,53 @@
   color: #6d6659;
 }
 
-/* rows: old above, new below, like a track-changes view */
-.diff-row {
-  display: flex; align-items: flex-start; gap: 0;
+/* side-by-side: old pane left, new pane right */
+.diff-cols-head {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+  margin: 14px 0 4px;
+  font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  color: #8b857a;
+}
+
+
+.diff-change {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+  margin: 2px 0 10px;
+}
+.diff-side {
+  min-width: 0;
+  display: flex; align-items: flex-start; gap: 2px;
   border-radius: 6px;
   font-size: 13px; line-height: 1.6;
 }
-.diff-num {
-  flex: 0 0 58px; text-align: right;
-  padding: 2px 10px 0 0;
-  color: #b3ada1; font-size: 11px;
-  font-variant-numeric: tabular-nums;
-  user-select: none;
-}
-.diff-cell {
-  flex: 1 1 auto; min-width: 0;
-  padding: 2px 12px 2px 0;
-  white-space: pre-wrap; word-break: break-word;
-}
+.diff-side.old { background: #fdf0f0; }
+.diff-side.new { background: #f0f7e4; }
+.diff-side.is-empty { background: #f6f4ef; }
+.diff-side .diff-cell { padding: 2px 10px; }
+.diff-side .diff-num { flex: 0 0 58px; text-align: right; padding: 2px 10px 0 0; color: #b3ada1; font-size: 11px; font-variant-numeric: tabular-nums; user-select: none; }
+.diff-side.old .diff-num, .diff-side.new .diff-num { color: #b3ada1; }
+.diff-side.is-empty .diff-num, .diff-side.is-empty .diff-cell { color: #c2bcae; }
+.diff-cell { flex: 1 1 auto; min-width: 0; white-space: pre-wrap; word-break: break-word; }
 .diff-row.equal { color: var(--ink); }
 .diff-row.equal .diff-cell { color: #4c4a44; }
-.diff-row.old .diff-cell { background: #fdf0f0; color: #7c3a3a; }
-.diff-row.new .diff-cell { background: #f0f7e4; color: #3d5420; }
+.diff-row.old .diff-cell { color: #7c3a3a; }
+.diff-row.new .diff-cell { color: #3d5420; }
 .diff-row.old .diff-num, .diff-row.new .diff-num { color: #b3ada1; }
-
-.diff-change { border-left: 3px solid transparent; }
-.diff-change .diff-row.old { box-shadow: inset 3px 0 0 #d99b9b; }
-.diff-change .diff-row.new { box-shadow: inset 3px 0 0 #a9c47f; }
 
 .tok { border-radius: 3px; }
 .tok.del { background: #f7c3c3; color: #762626; text-decoration: line-through; }
 .tok.ins { background: #cce6a1; color: #2c4214; }
 
+@media (max-width: 640px) {
+  .diff-change, .diff-cols-head { grid-template-columns: 1fr; gap: 8px; }
+  .diff-side.old { border-bottom: 1px solid #f0dada; }
+}
+
 @media (max-width: 860px) {
+  .diff-change, .diff-cols-head { gap: 8px; }
+  .diff-side { font-size: 12px; }
+  .diff-side .diff-num { flex-basis: 34px; padding-right: 6px; font-size: 10px; }
+  .diff-side .diff-cell { padding: 2px 8px; }
   .diff-layout { overflow-y: auto; }
   .diff-main { overflow: visible; }
   .diff-head { display: block; padding: 18px 20px 14px; }

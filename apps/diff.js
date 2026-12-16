@@ -189,24 +189,49 @@
     return row;
   }
 
-  function renderTokenRow(num, tokens, side) {
-    var row = el('div', 'diff-row ' + side);
-    row.appendChild(el('span', 'diff-num', num == null ? '' : String(num)));
+  /* One line of the result: old pane on the left, new pane on the right. */
+  function renderPane(num, tokens, side) {
+    var pane = el('div', 'diff-side ' + side);
+    pane.appendChild(el('span', 'diff-num', num == null ? '' : String(num)));
     var cell = el('span', 'diff-cell');
-    tokens.forEach(function (token) {
-      cell.appendChild(el('span', token.changed ? 'tok ' + (side === 'old' ? 'del' : 'ins') : 'tok', token.text));
-    });
-    row.appendChild(cell);
-    return row;
+    if (tokens) {
+      tokens.forEach(function (token) {
+        cell.appendChild(el('span', token.changed ? 'tok ' + (side === 'old' ? 'del' : 'ins') : 'tok', token.text));
+      });
+    }
+    pane.appendChild(cell);
+    return pane;
+  }
+
+  function paneForRow(row, line, side) {
+    if (!row) {
+      var empty = el('div', 'diff-side ' + side + ' is-empty');
+      empty.appendChild(el('span', 'diff-num', ''));
+      empty.appendChild(el('span', 'diff-cell', '—'));
+      return empty;
+    }
+    var num = side === 'old' ? row.oldNumber : row.newNumber;
+    var sheetRow = splitSheetRow(row.text);
+    var tokens = side === 'old' ? line.leftWords : line.rightWords;
+    if (tokens) {
+      var trimmed = trimSheetPrefix(tokens);
+      return renderPane(trimmed.num != null ? trimmed.num : num, trimmed.tokens, side);
+    }
+    return renderPane(sheetRow ? sheetRow.num : num, null, side);
   }
 
   function renderChange(line) {
     var wrap = el('div', 'diff-change');
-    var left = trimSheetPrefix(line.leftWords);
-    var right = trimSheetPrefix(line.rightWords);
-    wrap.appendChild(renderTokenRow(left.num != null ? left.num : line.left.oldNumber, left.tokens, 'old'));
-    wrap.appendChild(renderTokenRow(right.num != null ? right.num : line.right.newNumber, right.tokens, 'new'));
+    wrap.appendChild(paneForRow(line.left, line, 'old'));
+    wrap.appendChild(paneForRow(line.right, line, 'new'));
     return wrap;
+  }
+
+  function renderColumnHead() {
+    var head = el('div', 'diff-cols-head');
+    head.appendChild(el('span', 'diff-cols-pane old', 'Lama'));
+    head.appendChild(el('span', 'diff-cols-pane new', 'Baru'));
+    return head;
   }
 
   function renderRows(result) {
@@ -218,6 +243,7 @@
       head.appendChild(el('span', 'diff-group-title', 'Perubahan ' + (index + 1)));
       head.appendChild(el('span', 'diff-group-range', changed + ' baris · mulai baris ' + start));
       fragment.appendChild(head);
+      if (index === 0) fragment.appendChild(renderColumnHead());
 
       hunk.lines.forEach(function (line) {
         if (line.type === 'equal') {
@@ -235,17 +261,7 @@
           ));
           return;
         }
-        if (line.type === 'change') {
-          fragment.appendChild(renderChange(line));
-          return;
-        }
-        if (line.type === 'delete') {
-          var delRow = splitSheetRow(line.left.text);
-          fragment.appendChild(renderRow(delRow ? delRow.num : line.left.oldNumber, delRow ? delRow.text : line.left.text, 'old'));
-          return;
-        }
-        var insRow = splitSheetRow(line.right.text);
-        fragment.appendChild(renderRow(insRow ? insRow.num : line.right.newNumber, insRow ? insRow.text : line.right.text, 'new'));
+        fragment.appendChild(renderChange(line));
       });
     });
     return fragment;

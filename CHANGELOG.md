@@ -2,6 +2,12 @@
 
 All notable user-visible changes are recorded here. The newest entry must match the first item in `maker-data.js` under `changes`.
 
+## v2.8.11 — 16 Dec 2026
+
+- File Diff: tampilan perbandingan dirombak jadi **daftar perubahan manusiawi kiri-kanan** — bukan lagi format `git diff` atau stacked. Hasil ditampilkan sebagai pasangan berdampingan: kiri lama (lat ar merah muda, kata yang dihapus dicoret), kanan baru (latar hijau muda, kata tambah di-highlight), nomor baris di gutter masing-masing, ringkasan chip di atas. Kolom "Lama" / "Baru" di header.
+- Layout: upload dua slot berdampingan (Old → New) dengan panah, opsi + tombol dalam satu baris (checkbox kiri, Compare/Clear kanan), hasil penuh lebar, tanpa sidebar sempit. Mobile <640px: otomatis jadi stacked (lama di atas, baru di bawah).
+- Excel: judul sheet "Sheet · Data" ditampilkan sebagai bagian, nomor baris R-n ditampilkan di gutter bukan di teks. PDF: judul "Halaman N dari M" sebagai bagian.
+
 ## v2.8.10 — 16 Dec 2026
 
 - File Diff: tampilan perbandingan dirombak jadi **daftar perubahan manusiawi** — bukan lagi format `git diff`. Hasil ditampilkan sebagai kartu: baris lama di atas (merah muda, kata dihapus dicoret), baris baru di bawah (hijau muda, kata tambah di-highlight), ringkasan chip di atas, nomor baris di gutter.
