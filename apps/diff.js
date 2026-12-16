@@ -1,4 +1,4 @@
-/* File Diff — compare two file versions and highlight what changed.
+/* File Diff — compare two file versions and show what changed.
  *
  * Supports text/code, .docx/.odt (JSZip), .xlsx/.xls (SheetJS) and .pdf
  * (pdf.js) by turning each into plain text first, then running the line diff
@@ -7,19 +7,24 @@
 (function () {
   'use strict';
 
-  var engine = window.MKT_DIFF;
   var state = {
     oldFile: null,
     newFile: null,
     oldName: '',
     newName: '',
-    result: null,
-    mode: 'split'
+    result: null
   };
 
   var els = {};
 
   function $(id) { return document.getElementById(id); }
+
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text != null) node.textContent = text;
+    return node;
+  }
 
   function humanSize(bytes) {
     if (bytes < 1024) return bytes + ' B';
@@ -143,131 +148,137 @@
     return readText(file).then(function (text) { return { text: text, kind: 'text' }; });
   }
 
+  /* ---------- reading helpers ---------- */
+
+  /* Section markers produced by the extractors: a sheet block or a PDF page. */
+  function sectionOf(text) {
+    var sheet = /^## Sheet: (.+)$/.exec(text);
+    if (sheet) return 'Sheet · ' + sheet[1];
+    var page = /^===== Halaman (\d+) dari (\d+) =====$/.exec(text);
+    if (page) return 'Halaman ' + page[1] + ' dari ' + page[2];
+    return null;
+  }
+
+  /* Spreadsheet rows arrive as "R12: a | b"; show 12 in the gutter instead. */
+  function splitSheetRow(text) {
+    var match = /^R(\d+): ?([\s\S]*)$/.exec(text);
+    return match ? { num: match[1], text: match[2] } : null;
+  }
+
+  function trimSheetPrefix(tokens) {
+    if (!tokens.length) return { num: null, tokens: tokens };
+    var match = /^R(\d+):$/.exec(tokens[0].text);
+    if (!match) return { num: null, tokens: tokens };
+    var rest = tokens.slice(1);
+    if (rest.length && /^\s+$/.test(rest[0].text)) rest = rest.slice(1);
+    return { num: match[1], tokens: rest };
+  }
+
   /* ---------- rendering ---------- */
 
+  function renderSection(label) {
+    var wrap = el('div', 'diff-section');
+    wrap.appendChild(el('span', 'diff-section-label', label));
+    return wrap;
+  }
+
+  function renderRow(num, text, type) {
+    var row = el('div', 'diff-row ' + type);
+    row.appendChild(el('span', 'diff-num', num == null ? '' : String(num)));
+    row.appendChild(el('span', 'diff-cell', text));
+    return row;
+  }
+
+  function renderTokenRow(num, tokens, side) {
+    var row = el('div', 'diff-row ' + side);
+    row.appendChild(el('span', 'diff-num', num == null ? '' : String(num)));
+    var cell = el('span', 'diff-cell');
+    tokens.forEach(function (token) {
+      cell.appendChild(el('span', token.changed ? 'tok ' + (side === 'old' ? 'del' : 'ins') : 'tok', token.text));
+    });
+    row.appendChild(cell);
+    return row;
+  }
+
+  function renderChange(line) {
+    var wrap = el('div', 'diff-change');
+    var left = trimSheetPrefix(line.leftWords);
+    var right = trimSheetPrefix(line.rightWords);
+    wrap.appendChild(renderTokenRow(left.num != null ? left.num : line.left.oldNumber, left.tokens, 'old'));
+    wrap.appendChild(renderTokenRow(right.num != null ? right.num : line.right.newNumber, right.tokens, 'new'));
+    return wrap;
+  }
 
   function renderRows(result) {
     var fragment = document.createDocumentFragment();
-    result.hunks.forEach(function (hunk) {
-      var label = document.createElement('div');
-      label.className = 'diff-hunk-label';
-      label.textContent = '@@ -' + hunk.oldStart + ' / +' + hunk.newStart + ' @@';
-      fragment.appendChild(label);
+    result.hunks.forEach(function (hunk, index) {
+      var changed = hunk.lines.filter(function (line) { return line.type !== 'equal'; }).length;
+      var start = hunk.oldStart || hunk.newStart || 0;
+      var head = el('div', 'diff-group-head');
+      head.appendChild(el('span', 'diff-group-title', 'Perubahan ' + (index + 1)));
+      head.appendChild(el('span', 'diff-group-range', changed + ' baris · mulai baris ' + start));
+      fragment.appendChild(head);
 
       hunk.lines.forEach(function (line) {
         if (line.type === 'equal') {
-          fragment.appendChild(renderLine('equal', line.left.number != null ? line.left.number : line.left.oldNumber, line.right.number != null ? line.right.number : line.right.oldNumber, line.left.text));
+          var text = line.left.text;
+          var section = sectionOf(text);
+          if (section) {
+            fragment.appendChild(renderSection(section));
+            return;
+          }
+          var sheetRow = splitSheetRow(text);
+          fragment.appendChild(renderRow(
+            sheetRow ? sheetRow.num : line.left.oldNumber,
+            sheetRow ? sheetRow.text : text,
+            'equal'
+          ));
           return;
         }
         if (line.type === 'change') {
           fragment.appendChild(renderChange(line));
           return;
         }
-        fragment.appendChild(renderLine(line.type, line.left && line.left.oldNumber, line.right && line.right.newNumber, line.left ? line.left.text : line.right.text));
+        if (line.type === 'delete') {
+          var delRow = splitSheetRow(line.left.text);
+          fragment.appendChild(renderRow(delRow ? delRow.num : line.left.oldNumber, delRow ? delRow.text : line.left.text, 'old'));
+          return;
+        }
+        var insRow = splitSheetRow(line.right.text);
+        fragment.appendChild(renderRow(insRow ? insRow.num : line.right.newNumber, insRow ? insRow.text : line.right.text, 'new'));
       });
     });
     return fragment;
   }
 
-  function renderLine(type, oldNumber, newNumber, text) {
-    var row = document.createElement('div');
-    row.className = 'diff-line ' + type;
-    row.appendChild(renderNumbers(oldNumber, newNumber));
-    var code = document.createElement('div');
-    code.className = 'diff-code';
-    code.textContent = text;
-    row.appendChild(code);
-    return row;
-  }
-
-  function renderNumbers(oldNumber, newNumber) {
-    var wrap = document.createElement('div');
-    wrap.className = 'diff-numbers';
-    wrap.appendChild(numberCell(oldNumber));
-    wrap.appendChild(numberCell(newNumber));
-    return wrap;
-  }
-
-  function numberCell(number) {
-    var cell = document.createElement('span');
-    cell.className = 'diff-number';
-    cell.textContent = number == null ? '' : String(number);
-    return cell;
-  }
-
-  function renderChange(line) {
-    var row = document.createElement('div');
-    row.className = 'diff-line change';
-    row.appendChild(renderNumbers(line.left.oldNumber, line.right.newNumber));
-
-    var pair = document.createElement('div');
-    pair.className = 'diff-change-pair';
-
-    var left = document.createElement('div');
-    left.className = 'diff-side diff-old';
-    line.leftWords.forEach(function (token) {
-      var span = document.createElement('span');
-      span.className = token.changed ? 'tok del' : 'tok';
-      span.textContent = token.text;
-      left.appendChild(span);
-    });
-
-    var right = document.createElement('div');
-    right.className = 'diff-side diff-new';
-    line.rightWords.forEach(function (token) {
-      var span = document.createElement('span');
-      span.className = token.changed ? 'tok ins' : 'tok';
-      span.textContent = token.text;
-      right.appendChild(span);
-    });
-
-    pair.appendChild(left);
-    pair.appendChild(right);
-    row.appendChild(pair);
-    return row;
-  }
-
   function renderSummary(result) {
-    var wrap = document.createElement('div');
-    wrap.className = 'diff-summary';
+    var wrap = el('div', 'diff-summary');
     [
-      { cls: 'summary-chip added', text: '+' + result.added + ' added' },
-      { cls: 'summary-chip removed', text: '-' + result.removed + ' removed' },
-      { cls: 'summary-chip', text: result.unchanged + ' unchanged' }
+      { cls: 'summary-chip added', text: result.added + ' baris baru' },
+      { cls: 'summary-chip removed', text: result.removed + ' baris dihapus' },
+      { cls: 'summary-chip', text: result.unchanged + ' baris sama' }
     ].forEach(function (item) {
-      var chip = document.createElement('span');
-      chip.className = item.cls;
-      chip.textContent = item.text;
-      wrap.appendChild(chip);
+      wrap.appendChild(el('span', item.cls, item.text));
     });
     return wrap;
   }
 
   function renderEmpty(message) {
     els.output.innerHTML = '';
-    var p = document.createElement('p');
-    p.className = 'diff-empty';
-    p.textContent = message;
-    els.output.appendChild(p);
+    els.output.appendChild(el('p', 'diff-empty', message));
   }
 
   /* ---------- flow ---------- */
 
   function setFile(side, file) {
     if (!file) return;
-    var suffix = side === 'old' ? 'Old' : 'New';
-    var label = $('diff-drop-' + suffix.toLowerCase());
+    var label = $('diff-drop-' + side);
     label.querySelector('.diff-file-name').textContent = file.name;
     label.querySelector('.diff-file-meta').textContent = humanSize(file.size) + ' · ' + window.MKT_DIFF.extensionOf(file.name).toUpperCase();
     label.classList.add('has-file');
-    if (side === 'old') state.oldFile = file; else state.newFile = file;
-    state[side === 'old' ? 'oldName' : 'newName'] = file.name;
-    maybeCompare();
-  }
-
-  function maybeCompare() {
-    if (!state.oldFile || !state.newFile) return;
-    runCompare();
+    if (side === 'old') { state.oldFile = file; state.oldName = file.name; }
+    else { state.newFile = file; state.newName = file.name; }
+    if (state.oldFile && state.newFile) runCompare();
   }
 
   function runCompare() {
@@ -275,10 +286,7 @@
     setStatus('Membandingkan file…');
     els.compare.disabled = true;
 
-    var oldFile = state.oldFile;
-    var newFile = state.newFile;
-
-    Promise.all([extract(oldFile), extract(newFile)]).then(function (results) {
+    Promise.all([extract(state.oldFile), extract(state.newFile)]).then(function (results) {
       if (!window.MKT_DIFF) throw new Error('Engine diff tidak dimuat.');
       var oldText = results[0].text;
       var newText = results[1].text;
@@ -293,18 +301,23 @@
 
       state.result = result;
       els.output.innerHTML = '';
-      els.output.appendChild(renderSummary(result));
-      els.output.appendChild(renderRows(result));
-      applyMode();
+
+      if (!result.added && !result.removed) {
+        els.output.appendChild(renderEmpty('Tidak ada perbedaan — kedua file isinya sama.'));
+        setStatus('Selesai: tidak ada perbedaan.');
+      } else {
+        els.output.appendChild(renderSummary(result));
+        els.output.appendChild(renderRows(result));
+        setStatus('Selesai: ' + result.added + ' baris baru, ' + result.removed + ' baris dihapus.');
+      }
+
       els.compare.disabled = false;
-      setStatus('Selesai: ' + result.added + ' baris baru, ' + result.removed + ' baris dihapus.');
       els.download.disabled = false;
       els.copy.disabled = false;
     }).catch(function (error) {
       els.compare.disabled = false;
       els.download.disabled = true;
       els.copy.disabled = true;
-      els.output.innerHTML = '';
       renderEmpty(error && error.message ? error.message : 'Gagal membandingkan file.');
       setStatus('Perbandingan gagal: ' + (error && error.message ? error.message : error), true);
     });
@@ -315,37 +328,34 @@
     state.newFile = null;
     state.result = null;
     ['old', 'new'].forEach(function (side) {
-      var suffix = side === 'old' ? 'Old' : 'New';
-      var label = $('diff-drop-' + suffix.toLowerCase());
+      var label = $('diff-drop-' + side);
       label.classList.remove('has-file');
-      label.querySelector('.diff-file-name').textContent = 'Tidak ada file';
-      label.querySelector('.diff-file-meta').textContent = 'Drop file di sini';
+      label.querySelector('.diff-file-name').textContent = side === 'old' ? 'Pilih file lama' : 'Pilih file baru';
+      label.querySelector('.diff-file-meta').textContent = 'Teks, Word, Excel, PDF';
       var input = $('diff-' + side);
       if (input) input.value = '';
     });
-    els.output.innerHTML = '';
-    renderEmpty('Differences will appear here after comparing.');
+    renderEmpty('Perbedaannya akan muncul di sini setelah dibandingkan.');
     els.compare.disabled = true;
     els.download.disabled = true;
     els.copy.disabled = true;
-    setStatus('Add both files to begin.');
+    setStatus('Tambahkan kedua file untuk mulai.');
   }
 
   function reportText() {
     if (!state.result) return '';
-    var header = 'File Diff — ' + state.oldName + ' vs ' + state.newName + '\n';
-    header += 'Added: ' + state.result.added + ' | Removed: ' + state.result.removed + '\n\n';
+    var out = 'File Diff — ' + state.oldName + ' vs ' + state.newName + '\n';
+    out += 'Baru: ' + state.result.added + ' | Dihapus: ' + state.result.removed + '\n\n';
     state.result.hunks.forEach(function (hunk) {
-      header += '@@ -' + hunk.oldStart + ' / +' + hunk.newStart + ' @@\n';
       hunk.lines.forEach(function (line) {
-        if (line.type === 'equal') header += ' ' + line.left.text;
-        else if (line.type === 'change') header += '- ' + line.left.text + '\n+ ' + line.right.text;
-        else if (line.type === 'delete') header += '- ' + line.left.text;
-        else header += '+ ' + line.right.text;
+        if (line.type === 'equal') out += '  ' + line.left.text + '\n';
+        else if (line.type === 'change') out += '- ' + line.left.text + '\n+ ' + line.right.text + '\n';
+        else if (line.type === 'delete') out += '- ' + line.left.text + '\n';
+        else out += '+ ' + line.right.text + '\n';
       });
-      header += '\n';
+      out += '\n';
     });
-    return header;
+    return out;
   }
 
   function downloadReport() {
@@ -366,16 +376,15 @@
     var text = reportText();
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function () {
-        setStatus('Diff copied to clipboard.');
-      }, function () { setStatus('Could not copy. Use download instead.', true); });
+        setStatus('Hasil perbandingan disalin ke clipboard.');
+      }, function () { setStatus('Tidak bisa menyalin. Pakai Download saja.', true); });
     } else {
-      setStatus('Clipboard not available. Use download instead.', true);
+      setStatus('Clipboard tidak tersedia. Pakai Download saja.', true);
     }
   }
 
-  function bindDropzone(id, side, input) {
-    var zone = $(id);
-    zone.addEventListener('click', function () { input.click(); });
+  function bindDropzone(side, input) {
+    var zone = $('diff-drop-' + side);
     zone.addEventListener('dragover', function (event) { event.preventDefault(); zone.classList.add('dragging'); });
     zone.addEventListener('dragleave', function () { zone.classList.remove('dragging'); });
     zone.addEventListener('drop', function (event) {
@@ -387,11 +396,6 @@
     input.addEventListener('change', function () { if (input.files[0]) setFile(side, input.files[0]); });
   }
 
-  function applyMode() {
-    if (!els.output) return;
-    els.output.classList.toggle('mode-split', state.mode === 'split');
-  }
-
   function wire() {
     els = {
       output: $('diff-output'),
@@ -401,22 +405,16 @@
       copy: $('diff-copy'),
       ignoreCase: $('diff-ignore-case'),
       ignoreSpace: $('diff-ignore-space'),
-      trimBlank: $('diff-trim-blank'),
-      mode: $('diff-mode')
+      trimBlank: $('diff-trim-blank')
     };
 
-    bindDropzone('diff-drop-old', 'old', $('diff-old'));
-    bindDropzone('diff-drop-new', 'new', $('diff-new'));
+    bindDropzone('old', $('diff-old'));
+    bindDropzone('new', $('diff-new'));
 
     els.compare.addEventListener('click', runCompare);
     $('diff-reset').addEventListener('click', reset);
     els.download.addEventListener('click', downloadReport);
     els.copy.addEventListener('click', copyReport);
-    els.mode.addEventListener('change', function () {
-      state.mode = els.mode.value;
-      if (state.result) renderRows(state.result);
-      applyMode();
-    });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire);

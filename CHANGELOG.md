@@ -2,11 +2,16 @@
 
 All notable user-visible changes are recorded here. The newest entry must match the first item in `maker-data.js` under `changes`.
 
+## v2.8.10 — 16 Dec 2026
+
+- File Diff: tampilan perbandingan dirombak jadi **daftar perubahan manusiawi** — bukan lagi format `git diff`. Hasil ditampilkan sebagai kartu: baris lama di atas (merah muda, kata dihapus dicoret), baris baru di bawah (hijau muda, kata tambah di-highlight), ringkasan chip di atas, nomor baris di gutter.
+- Layout: upload jadi dua slot berdampingan (lama → baru), hasil perbedaan penuh lebar, tanpa sidebar. Header ringkas, opsi dalam satu baris, status jadi baris tipis.
+- Excel: judul sheet "Sheet · Data" ditampilkan sebagai bagian, nomor baris R-n ditampilkan di gutter bukan di teks. PDF: judul "Halaman N dari M" sebagai bagian.
+
 ## v2.8.9 — 16 Dec 2026
 
-- Tool baru **File Diff** (`/diff/`): unggah file lama dan file baru, lalu lihat bedanya baris per baris seperti `git diff` — plus highlight kata di dalam baris yang berubah.
+- Tool baru **File Diff** (`/diff/`): unggah file lama dan file baru, lalu lihat bedanya baris per baris dengan highlight kata di dalam baris yang berubah.
 - Mendukung Word (`.docx`), Excel (`.xlsx`, `.xls`), CSV, TSV, PDF, dan teks biasa. Isi file diekstrak lokal di browser; tidak ada file yang diunggah ke server.
-- Tampilan split (kiri lama, kanan baru) atau satu kolom, dengan ringkasan jumlah baris ditambah/dihapus/tidak berubah dan tombol salin hasil ke JSON.
 
 ## v2.8.8 — 16 Dec 2026
 
