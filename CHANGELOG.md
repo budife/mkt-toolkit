@@ -2,6 +2,11 @@
 
 All notable user-visible changes are recorded here. The newest entry must match the first item in `maker-data.js` under `changes`.
 
+## v2.8.6 — 16 Dec 2026
+
+- Convert Text sekarang punya kartu kerja sendiri: latar halaman beige hangat, satu card putih dengan border, radius 16px, dan shadow halus, plus garis pemisah di bawah subjudul. Area input (border solid, focus ring olive) dan output (dashed, read-only) dibedakan jelas; tombol case pakai gaya netral dengan active state hijau olive, dan Copy jadi tombol utama hijau saat output tersedia.
+- Layout tetap responsif: tiga kolom di desktop, satu kolom dengan tombol case 2-up di mobile.
+
 ## v2.8.5 — 16 Dec 2026
 
 - Clean URLs: every tool now lives at its own page (`/mkt-toolkit/<tool>`), so e.g. `budife.github.io/mkt-toolkit/convert` opens the Convert Text tool directly instead of 404ing. The home cards and in-app links navigate to those pages, and the old hash form (`#/convert`) is redirected there too. The home page keeps `#/`; `file://` links unchanged.

@@ -1,18 +1,34 @@
-/* Convert Text: input / case controls / output, aligned on one grid. */
-.convert-layout { flex: 1 1 0; min-height: 0; overflow: hidden; display: flex; }
+/* Convert Text: contained in one elevated card on a warm beige page. */
+.convert-layout {
+  flex: 1 1 0; min-height: 0; overflow: hidden; display: flex;
+  background: #f2f0ea;
+}
 .convert-main {
   flex: 1 1 0; min-width: 0; overflow-y: auto;
-  width: 100%; max-width: 1200px; margin: 0 auto;
-  padding: 20px var(--gutter) 24px;
+  display: flex; flex-direction: column; justify-content: safe center;
+  width: 100%; max-width: 1240px; margin: 0 auto;
+  padding: 24px var(--gutter) 32px;
 }
-.convert-main h1 { font-size: 26px; letter-spacing: -.4px; }
-.convert-main .lead { margin: 6px 0 18px; color: var(--muted); font-size: 13px; }
+.convert-card {
+  max-width: 1080px; margin: 0 auto;
+  background: #ffffff;
+  border: 1px solid #e4e1d8;
+  border-radius: 16px;
+  padding: 32px 36px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+}
+.convert-head {
+  padding-bottom: 20px; margin-bottom: 24px;
+  border-bottom: 1px solid #efece6;
+}
+.convert-head h1 { font-size: 26px; letter-spacing: -.4px; }
+.convert-head .lead { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
 
 /* 3 columns: input | controls | output */
 .panes {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 190px minmax(0, 1fr);
-  gap: 16px;
+  gap: 18px;
   align-items: start;
 }
 .pane { display: flex; flex-direction: column; min-width: 0; }
@@ -33,10 +49,22 @@
   background: var(--surface); color: var(--muted);
   cursor: pointer; transition: border-color .15s, color .15s, background .15s;
 }
-.pane-clear:hover { border-color: var(--matcha); color: var(--matcha-dark); background: var(--matcha-tint); }
+.pane-clear:hover { border-color: #5c7a29; color: #5c7a29; background: #f2f6ec; }
 .pane-clear[hidden] { display: none; }
 
-.input-card, .output-card { border: 1px solid var(--line); background: var(--surface); border-radius: var(--r); overflow: hidden; }
+.input-card {
+  border: 1px solid #dcd9d0; background: #faf9f6;
+  border-radius: var(--r); overflow: hidden;
+  transition: border-color .15s, box-shadow .15s;
+}
+.input-card:focus-within {
+  border-color: #5c7a29;
+  box-shadow: 0 0 0 3px rgba(92, 122, 41, .14);
+}
+.output-card {
+  border: 1px dashed #d5d2c8; background: #f4f3ee;
+  border-radius: var(--r); overflow: hidden;
+}
 .input-card textarea, .output-card textarea {
   display: block; width: 100%; height: 320px; box-sizing: border-box;
   resize: none; border: none; padding: 12px;
@@ -44,7 +72,7 @@
   background: transparent; color: var(--ink); outline: none;
 }
 .input-card textarea::placeholder, .output-card textarea::placeholder { color: var(--muted); }
-.output-card textarea { background: var(--surface-2); }
+.input-card textarea:focus, .output-card textarea:focus { outline: none; }
 
 /* Middle column: case conversions, then the whitespace utility. */
 .case-buttons { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
@@ -52,21 +80,22 @@
 .utility-block {
   display: flex; flex-direction: column; gap: 6px;
   margin-top: 8px; padding-top: 10px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid #efece6;
 }
 .utility-label { margin: 0; font-size: 10px; font-weight: 600; letter-spacing: .7px; text-transform: uppercase; color: var(--muted); }
 
 .case-btn {
   height: 34px; padding: 0 12px;
-  border: 1px solid var(--line); border-radius: var(--r-sm);
-  background: var(--surface); color: var(--ink);
+  border: 1px solid #e2dfd7; border-radius: var(--r-sm);
+  background: #f7f6f2; color: var(--ink);
   font: inherit; font-size: 12px; font-weight: 600;
   text-align: left; cursor: pointer; white-space: nowrap;
   overflow: hidden; text-overflow: ellipsis;
   transition: border-color .15s, color .15s, background .15s;
 }
-.case-btn:hover { border-color: var(--matcha); color: var(--matcha-dark); }
-.case-btn.active { border-color: var(--matcha); background: var(--matcha-tint); color: var(--matcha-dark); }
+.case-btn:hover { background: #eceae2; border-color: #d8d3c4; }
+.case-btn.active { border-color: #5c7a29; background: #5c7a29; color: #ffffff; }
+.case-btn.active:hover { background: #526f24; border-color: #526f24; }
 .case-btn:disabled { opacity: .5; cursor: not-allowed; }
 
 /* Output actions: compact so they never push the textarea down. */
@@ -74,19 +103,23 @@
 .pane-action-btn {
   display: inline-flex; align-items: center; gap: 5px;
   height: 32px; padding: 0 10px;
-  border: 1px solid var(--line); border-radius: var(--r-sm);
-  background: var(--surface); color: var(--ink);
+  border: 1px solid #e2dfd7; border-radius: var(--r-sm);
+  background: #f7f6f2; color: var(--ink);
   font: inherit; font-size: 11px; font-weight: 600; cursor: pointer;
   transition: border-color .15s, color .15s, background .15s, opacity .15s;
 }
 .pane-action-btn svg { flex: 0 0 auto; }
-.pane-action-btn:hover:not(:disabled) { border-color: var(--matcha); color: var(--matcha-dark); }
+.pane-action-btn:hover:not(:disabled) { background: #eceae2; border-color: #d8d3c4; }
 .pane-action-btn:disabled { opacity: .45; cursor: not-allowed; }
-.pane-action-btn.copied { border-color: var(--matcha); background: var(--matcha-tint); color: var(--matcha-dark); }
+.pane-action-btn.copied { border-color: #5c7a29; background: #5c7a29; color: #ffffff; }
+#copy-btn:not(:disabled) { border-color: #5c7a29; background: #5c7a29; color: #ffffff; }
+#copy-btn:not(:disabled):hover { background: #526f24; border-color: #526f24; }
+#copy-btn.copied { border-color: #526f24; background: #526f24; color: #ffffff; }
 
 /* Stack to one column: input, conversions (2-up), output. */
 @media (max-width: 768px) {
   .convert-main { padding: 16px var(--gutter) 20px; }
+  .convert-card { padding: 24px 20px; border-radius: 14px; }
   .panes { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .pane-head { height: auto; min-height: 34px; flex-wrap: wrap; }
   .pane-stats { white-space: normal; }
