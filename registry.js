@@ -8,7 +8,6 @@
   window.MKT_APPS = [
     {
       key: 'qr',
-      category: 'text-media',
       icon: '⌁',
       title: 'QR Code Generator',
       desc: 'Create downloadable QR codes for URLs, text, WhatsApp, phone, email, and Wi-Fi content.',
@@ -19,7 +18,6 @@
     },
     {
       key: 'convert',
-      category: 'text-media',
       icon: 'Aa',
       title: 'Convert Text',
       desc: 'Convert text case: uppercase, lowercase, title case, sentence case, and more.',
@@ -29,7 +27,6 @@
     },
     {
       key: 'screenshot',
-      category: 'text-media',
       icon: '📷',
       title: 'Website Screenshot',
       desc: 'Capture screenshots of any website and download as PNG, JPG, or PDF. Needs network.',
@@ -41,7 +38,6 @@
     },
     {
       key: 'assembler',
-      category: 'marketing',
       icon: '✉',
       title: 'Template Assembler',
       desc: 'Combine header, layout, and footer templates into a complete email HTML.',
@@ -51,7 +47,6 @@
     },
     {
       key: 'pdf',
-      category: 'documents',
       icon: '▤',
       title: 'PDF Merge',
       desc: 'Merge and optimize PDF files without rasterizing their pages.',
@@ -61,7 +56,6 @@
     },
     {
       key: 'diff',
-      category: 'documents',
       icon: '±',
       title: 'Bandingkan File',
       desc: 'Bandingkan versi lama dan baru file yang sama — teks, Word, Excel, PDF — dan lihat baris mana yang berubah.',
@@ -72,7 +66,6 @@
     },
     {
       key: 'currency',
-      category: 'documents',
       icon: '▦',
       title: 'FX Rate Daily Currency Report',
       desc: 'Transform a counter-rate Excel workbook into a presentation-ready currency report.',

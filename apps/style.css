@@ -19,17 +19,17 @@
   text-align: center; cursor: pointer;
   transition: border-color .15s, background .15s;
 }
-.drop-zone:hover { border-color: var(--accent); }
-.drop-zone.dragging { border-color: var(--accent); background: var(--accent-tint); }
-.drop-zone .upload-icon { color: var(--accent-dark); font-size: 24px; line-height: 1; margin-bottom: 10px; }
+.drop-zone:hover { border-color: var(--matcha); }
+.drop-zone.dragging { border-color: var(--matcha); background: var(--matcha-tint); }
+.drop-zone .upload-icon { color: var(--matcha-dark); font-size: 24px; line-height: 1; margin-bottom: 10px; }
 .drop-zone strong { font-size: 13px; }
 .drop-zone small { color: var(--muted); font-size: 11px; margin: 6px 16px 12px; }
 .choose-button { padding: 7px 13px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface); color: var(--ink); font-size: 11px; font-weight: 600; cursor: pointer; }
-.choose-button:hover { border-color: var(--accent); color: var(--accent-dark); }
+.choose-button:hover { border-color: var(--matcha); color: var(--matcha-dark); }
 .file-name { padding: 10px 3px 0; color: var(--muted); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .status-line { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; }
 .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--line); flex-shrink: 0; }
-.status-dot.success { background: var(--accent); }
+.status-dot.success { background: var(--matcha); }
 .status-dot.error { background: #c0392b; }
 .status-dot.working { background: #e69a00; }
 .status-detail { margin: 7px 0; color: var(--muted); font-size: 11px; line-height: 1.45; }
@@ -54,7 +54,7 @@
 .segment:hover:not(.is-active) { color: var(--ink); }
 .segment.is-active {
   background: var(--surface); border-color: var(--line);
-  color: var(--accent-dark);
+  color: var(--matcha-dark);
   box-shadow: 0 1px 2px rgba(45,43,40,.1);
 }
 .actions { display: grid; gap: 9px; }
@@ -65,10 +65,10 @@
   transition: background .15s, border-color .15s, color .15s;
 }
 .button:disabled { opacity: .45; cursor: not-allowed; }
-.sidebar-actions .primary, .primary { background: var(--accent); color: #fff; }
-.sidebar-actions .primary:hover:not(:disabled), .primary:hover:not(:disabled) { background: var(--accent-dark); }
+.sidebar-actions .primary, .primary { background: var(--matcha); color: #fff; }
+.sidebar-actions .primary:hover:not(:disabled), .primary:hover:not(:disabled) { background: var(--matcha-dark); }
 .secondary { border-color: var(--line); background: var(--surface); color: var(--ink); }
-.secondary:hover:not(:disabled) { border-color: var(--accent); color: var(--accent-dark); }
+.secondary:hover:not(:disabled) { border-color: var(--matcha); color: var(--matcha-dark); }
 .button-row { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
 
 .workspace { min-width: 0; flex: 1; display: flex; flex-direction: column; min-height: 0; background: #ffffff; border: 1px solid #e4e1d8; border-radius: 16px; box-shadow: 0 8px 24px rgba(0, 0, 0, .04); overflow: hidden; }
@@ -157,5 +157,5 @@
 
 /* Shared component states (compact to keep the three-token contract stable). */
 .segmented { background:var(--surface-2) }
-.segment.is-active { background:var(--surface); color:var(--accent-dark) }
-.sidebar-actions .primary { background:var(--accent); color:#fff }
+.segment.is-active { background:var(--surface); color:var(--matcha-dark) }
+.sidebar-actions .primary { background:var(--matcha); color:#fff }
