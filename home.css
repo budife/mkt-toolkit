@@ -68,6 +68,7 @@ h1,h2,h3,p { margin: 0; }
 .app-arrow {
   margin-top: auto; padding-top: 12px;
   color: var(--matcha-dark); font-size: 11px; font-weight: 700;
+  text-align: right;
 }
 
 .page-footer {
