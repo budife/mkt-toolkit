@@ -16,11 +16,16 @@ a:hover { color: var(--matcha); }
 h1,h2,h3,p { margin: 0; }
 
 .home { display: flex; flex-direction: column; flex: 1 1 0; min-height: 0; overflow: hidden; height: 100%; }
+
+/* Header with inner container aligned to grid */
 .home-header {
   flex: 0 0 auto;
+  background: var(--surface); border-bottom: 1px solid var(--line);
+}
+.home-header-inner {
   display: flex; align-items: center; gap: 22px;
   padding: 12px var(--gutter); min-height: 68px;
-  background: var(--surface); border-bottom: 1px solid var(--line);
+  width: 100%;
 }
 .home-logo { width: 52px; height: 52px; object-fit: contain; flex-shrink: 0; }
 .home-title { display: flex; flex-direction: column; gap: 2px; }
@@ -31,16 +36,17 @@ h1,h2,h3,p { margin: 0; }
 .home-title h1 { font-size: 22px; font-weight: 700; letter-spacing: -.4px; line-height: 1.1; }
 .home-title p { color: var(--muted); font-size: 13px; line-height: 1.4; }
 
+/* Grid area */
 .apps-wrap {
   flex: 1 1 0; min-height: 0; overflow-y: auto;
   padding: 24px var(--gutter) 20px;
-  display: flex; flex-direction: column; justify-content: center;
+  display: flex; flex-direction: column;
 }
 .app-grid {
   display: grid; grid-template-columns: repeat(3, 1fr);
   grid-template-rows: repeat(2, minmax(140px, 1fr));
   gap: 14px; flex: 0 1 auto; min-height: 0; max-height: min(100%, 470px);
-  max-width: 1180px; width: 100%; margin: 0 auto;
+  width: 100%; max-width: 1180px; margin: 0;
 }
 .app-card {
   display: flex; flex-direction: column; position: relative;
@@ -66,9 +72,12 @@ h1,h2,h3,p { margin: 0; }
 
 .page-footer {
   flex: 0 0 auto;
+  background: var(--surface); border-top: 1px solid var(--line);
+}
+.footer-inner {
   display: flex; align-items: center; justify-content: space-between; gap: 20px;
   padding: 12px var(--gutter);
-  background: var(--surface); border-top: 1px solid var(--line);
+  width: 100%;
   color: var(--muted); font-size: 11px;
 }
 .page-footer p { margin: 0; }
