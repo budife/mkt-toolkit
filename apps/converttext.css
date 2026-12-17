@@ -1,135 +1,90 @@
-/* Convert Text: contained in one elevated card on a warm beige page. */
+/* Convert Text — updated to new design system */
 .convert-layout {
-  flex: 1 1 0; min-height: 0; overflow: hidden; display: flex;
-  background: #f2f0ea;
+  flex: 1 1 0; min-height: 0;
+  display: flex; flex-direction: column;
+  width: 100%; gap: 18px;
 }
-.convert-main {
-  flex: 1 1 0; min-width: 0; overflow-y: auto;
-  display: flex; flex-direction: column; justify-content: safe center;
-  width: 100%; max-width: 1240px; margin: 0 auto;
-  padding: 24px var(--gutter) 32px;
-}
-.convert-card {
-  max-width: 1080px; margin: 0 auto;
-  background: #ffffff;
-  border: 1px solid #e4e1d8;
-  border-radius: 16px;
-  padding: 32px 36px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
-}
-.convert-head {
-  padding-bottom: 20px; margin-bottom: 24px;
-  border-bottom: 1px solid #efece6;
-}
-.convert-head h1 { font-size: 26px; letter-spacing: -.4px; }
-.convert-head .lead { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
-
-/* 3 columns: input | controls | output */
 .panes {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 190px minmax(0, 1fr);
-  gap: 18px;
-  align-items: start;
+  display: flex; flex-direction: column; gap: 18px;
+  width: 100%;
 }
-.pane { display: flex; flex-direction: column; min-width: 0; }
-
-/* Equal head height keeps both textarea top edges on one line. */
+.pane { min-width: 0; }
 .pane-head {
-  display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  height: 34px; margin-bottom: 8px;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; margin: 0 0 8px;
 }
-.pane-head-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
-.pane-label { font-size: 11px; font-weight: 600; letter-spacing: .7px; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
-.pane-stats { font-size: 11px; color: var(--muted); white-space: nowrap; }
-
+.pane-head-left { display: flex; align-items: center; gap: 10px; }
+.pane-label {
+  color: var(--accent-dark); font-size: 10px; font-weight: 700;
+  letter-spacing: 1.4px; text-transform: uppercase;
+}
+.pane-stats { color: var(--soft-muted); font-size: 11px; }
+.pane-actions { display: flex; gap: 8px; }
 .pane-clear {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 20px; height: 20px; padding: 0; flex: 0 0 auto;
-  border: 1px solid var(--line); border-radius: 50%;
-  background: var(--surface); color: var(--muted);
-  cursor: pointer; transition: border-color .15s, color .15s, background .15s;
+  width: 24px; height: 24px; display: grid; place-items: center;
+  border: none; background: transparent; color: var(--soft-muted);
+  border-radius: 5px; cursor: pointer; transition: color .15s, background .15s;
 }
-.pane-clear:hover { border-color: #5c7a29; color: #5c7a29; background: #f2f6ec; }
+.pane-clear:hover { color: var(--accent-dark); background: var(--surface-2); }
 .pane-clear[hidden] { display: none; }
 
-.input-card {
-  border: 1px solid #dcd9d0; background: #faf9f6;
-  border-radius: var(--r); overflow: hidden;
+.input-card, .output-card {
+  width: 100%; border-radius: var(--r);
+  padding: 14px;
   transition: border-color .15s, box-shadow .15s;
 }
+.input-card {
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+}
 .input-card:focus-within {
-  border-color: #5c7a29;
-  box-shadow: 0 0 0 3px rgba(92, 122, 41, .14);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(92,122,41,.14);
 }
 .output-card {
-  border: 1px dashed #d5d2c8; background: #f4f3ee;
-  border-radius: var(--r); overflow: hidden;
+  background: var(--output-bg);
+  border: 1px dashed var(--output-line);
 }
 .input-card textarea, .output-card textarea {
-  display: block; width: 100%; height: 320px; box-sizing: border-box;
-  resize: none; border: none; padding: 12px;
-  font: inherit; font-size: 13px; line-height: 1.5;
-  background: transparent; color: var(--ink); outline: none;
+  width: 100%; height: 280px; min-height: 240px;
+  border: none; background: transparent;
+  font: inherit; font-size: 14px; line-height: 1.6;
+  color: var(--ink); resize: vertical; outline: none;
+  tab-size: 2;
 }
-.input-card textarea::placeholder, .output-card textarea::placeholder { color: var(--muted); }
+.output-card textarea { color: var(--ink); }
+.input-card textarea::placeholder, .output-card textarea::placeholder {
+  color: var(--soft-muted);
+}
 .input-card textarea:focus, .output-card textarea:focus { outline: none; }
 
-/* Middle column: case conversions, then the whitespace utility. */
-.case-buttons { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.case-group { display: flex; flex-direction: column; gap: 6px; }
-.utility-block {
-  display: flex; flex-direction: column; gap: 6px;
-  margin-top: 8px; padding-top: 10px;
-  border-top: 1px solid #efece6;
-}
-.utility-label { margin: 0; font-size: 10px; font-weight: 600; letter-spacing: .7px; text-transform: uppercase; color: var(--muted); }
-
+/* Case buttons */
+.case-buttons { display: flex; flex-direction: column; gap: 16px; }
+.case-group { display: flex; flex-wrap: wrap; gap: 8px; }
 .case-btn {
-  height: 34px; padding: 0 12px;
-  border: 1px solid #e2dfd7; border-radius: var(--r-sm);
-  background: #f7f6f2; color: var(--ink);
+  appearance: none;
+  min-height: 36px; padding: 8px 16px;
+  border: 1px solid var(--line); border-radius: var(--r-sm);
+  background: var(--surface); color: var(--ink);
   font: inherit; font-size: 12px; font-weight: 600;
-  text-align: left; cursor: pointer; white-space: nowrap;
-  overflow: hidden; text-overflow: ellipsis;
-  transition: border-color .15s, color .15s, background .15s;
+  cursor: pointer; text-transform: lowercase;
+  transition: border-color .15s, background .15s, color .15s;
 }
-.case-btn:hover { background: #eceae2; border-color: #d8d3c4; }
-.case-btn.active { border-color: #5c7a29; background: #5c7a29; color: #ffffff; }
-.case-btn.active:hover { background: #526f24; border-color: #526f24; }
-.case-btn:disabled { opacity: .5; cursor: not-allowed; }
-
-/* Output actions: compact so they never push the textarea down. */
-.pane-actions { display: flex; gap: 6px; flex: 0 0 auto; }
-.pane-action-btn {
-  display: inline-flex; align-items: center; gap: 5px;
-  height: 32px; padding: 0 10px;
-  border: 1px solid #e2dfd7; border-radius: var(--r-sm);
-  background: #f7f6f2; color: var(--ink);
-  font: inherit; font-size: 11px; font-weight: 600; cursor: pointer;
-  transition: border-color .15s, color .15s, background .15s, opacity .15s;
+.case-btn:disabled {
+  opacity: .5; cursor: not-allowed;
+  background: var(--surface); border-color: var(--line); color: var(--muted);
 }
-.pane-action-btn svg { flex: 0 0 auto; }
-.pane-action-btn:hover:not(:disabled) { background: #eceae2; border-color: #d8d3c4; }
-.pane-action-btn:disabled { opacity: .45; cursor: not-allowed; }
-.pane-action-btn.copied { border-color: #5c7a29; background: #5c7a29; color: #ffffff; }
-#copy-btn:not(:disabled) { border-color: #5c7a29; background: #5c7a29; color: #ffffff; }
-#copy-btn:not(:disabled):hover { background: #526f24; border-color: #526f24; }
-#copy-btn.copied { border-color: #526f24; background: #526f24; color: #ffffff; }
+.case-btn:hover { border-color: var(--accent); color: var(--accent-dark); }
+.case-btn.active { border-color: var(--accent); background: var(--accent-tint); color: var(--accent-dark); }
+.utility-block { display: flex; flex-direction: column; gap: 8px; }
+.utility-label {
+  margin: 0; color: var(--soft-muted); font-size: 10px;
+  font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase;
+}
+.utility-block .case-btn { align-self: flex-start; }
 
-/* Stack to one column: input, conversions (2-up), output. */
 @media (max-width: 768px) {
-  .convert-main { padding: 16px var(--gutter) 20px; }
-  .convert-card { padding: 24px 20px; border-radius: 14px; }
-  .panes { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .pane-head { height: auto; min-height: 34px; flex-wrap: wrap; }
-  .pane-stats { white-space: normal; }
-  .input-card textarea, .output-card textarea { height: 240px; }
-  .case-buttons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-  .case-group { display: contents; }
-  .utility-block {
-    grid-column: 1 / -1; margin-top: 0; padding-top: 10px;
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;
-  }
-  .utility-label { grid-column: 1 / -1; }
-  .case-btn { height: 32px; text-align: center; }
+  .panes { gap: 16px; }
+  .input-card textarea, .output-card textarea { height: 240px; min-height: 200px; }
+  .case-btn { min-height: 32px; padding: 6px 12px; font-size: 11px; }
 }

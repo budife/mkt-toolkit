@@ -2,6 +2,10 @@
 
 All notable user-visible changes are recorded here. The newest entry must match the first item in `maker-data.js` under `changes`.
 
+## v2.9.0 — 17 Dec 2026
+
+- Redesain UI total: palet terbaru (latar #F2F0EA, panel putih #FFFFFF border #E4E1D8, aksen hijau olive #5C7A29, teks #1F241D/#5A6055/#888E83). Home: max-width 1120px sejajar header/grid/footer, search real-time + pill filter kategori (All/Documents/Marketing/Text & Media), grid 3/2/1 kolom, kartu flex vertical dengan link Open di bawah tidak terpotong, hover border hijau olive + naik halus. Semua halaman sub-tool dibungkus card putih max 1060px padding 32–36px, garis pemisah tipis di bawah judul, input bg #FAF9F6 border #DCD9D0 focus ring olive, output #F4F3EE dashed, tombol utama & active hijau olive. Responsif mobile first.
+
 ## v2.8.13 — 16 Dec 2026
 
 - Layout File Diff (Bandingkan File) diperbaiki: di lebar ≤640px pane lama/baru kini benar-benar menumpuk satu per kolom (489px per pane), gap dirapatkan, gutter nomor baris menyusut, dan header kolom "Lama"/"Baru" ikut menumpuk. Di >640px tetap dua kolom berdampingan. Tidak ada lagi tumpang tindih atau horizontal overflow dari 1920 sampai 390px, untuk teks, Excel, dan PDF.
