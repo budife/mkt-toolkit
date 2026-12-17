@@ -2,6 +2,10 @@
 
 All notable user-visible changes are recorded here. The newest entry must match the first item in `maker-data.js` under `changes`.
 
+## v2.8.14 — 17 Dec 2026
+
+- Home terpusat: header, grid kartu, dan footer sekarang berpasangan dan rata di tengah layar di 1440, 768, dan 390px, dengan konten maksimum 1120px dan padding 24px di setiap sisi. Tombol panah "lihat lebih lanjut" per kartu menempel di tepi kanan isi kartu (bukan 23px di dalam padding). Scroll pindah dari bungkus grid ke `#app-view` supaya baris kanan grid dan header tidak menyimpang 8px karena scrollbar, dan tooltip creator dikuasai supaya tidak memicu horizontal overflow di 390px.
+
 ## v2.8.13 — 16 Dec 2026
 
 - Layout File Diff (Bandingkan File) diperbaiki: di lebar ≤640px pane lama/baru kini benar-benar menumpuk satu per kolom (489px per pane), gap dirapatkan, gutter nomor baris menyusut, dan header kolom "Lama"/"Baru" ikut menumpuk. Di >640px tetap dua kolom berdampingan. Tidak ada lagi tumpang tindih atau horizontal overflow dari 1920 sampai 390px, untuk teks, Excel, dan PDF.
