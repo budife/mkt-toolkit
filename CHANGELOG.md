@@ -2,6 +2,10 @@
 
 All notable user-visible changes are recorded here. The newest entry must match the first item in `maker-data.js` under `changes`.
 
+## v2.8.20 — 28 Dec 2026
+
+- Perbaikan ikon GitHub di footer halaman: path SVG ikon memakai varian angka ganda (`... 0 0-6.627 ...`) yang membuat Chrome melaporkan error `<path> attribute d: Expected number`. Dipulihkan ke path kanonik (`... 0-6.627 ...`) di semua halaman (home, 7 tool, maker).
+
 ## v2.8.19 — 28 Dec 2026
 
 - Perbaikan halaman tool yang tampak kosong di bawah header (mis. QR): kalau tampilan tool muncul tapi tanpa kontrol sama sekali — biasanya karena script tool tersimpan lama di cache service worker — router sekarang self-heal: memuat ulang sekali otomatis, dan kalau masih kosong menampilkan tombol "Muat ulang". Service worker naik ke v43 sehingga cache lama terhapus dan file tool diambil ulang.
