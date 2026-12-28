@@ -146,3 +146,15 @@
   .diff-bar { flex-direction: column; align-items: flex-start; gap: 12px; padding: 12px 20px; }
   .diff-results { padding: 0 20px 20px; }
 }
+.diff-side.old .diff-num, .diff-side.new .diff-num { color: #b3ada1; }
+.diff-side.is-empty .diff-num, .diff-side.is-empty .diff-cell { color: #c2bcae; }
+.diff-cell { flex: 1 1 auto; min-width: 0; white-space: pre-wrap; word-break: break-word; }
+.diff-row.equal { color: var(--ink); }
+.diff-row.equal .diff-cell { color: #4c4a44; }
+.diff-row.old .diff-cell { color: #7c3a3a; }
+.diff-row.new .diff-cell { color: #3d5420; }
+.diff-row.old .diff-num, .diff-row.new .diff-num { color: #b3ada1; }
+
+.tok { border-radius: 3px; }
+.tok.del { background: #f7c3c3; color: #762626; text-decoration: line-through; }
+.tok.ins { background: #cce6a1; color: #2c4214; }

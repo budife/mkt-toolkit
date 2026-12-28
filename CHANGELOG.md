@@ -2,6 +2,10 @@
 
 All notable user-visible changes are recorded here. The newest entry must match the first item in `maker-data.js` under `changes`.
 
+## v2.8.16 — 28 Dec 2026
+
+- Perbaikan CI "Syntax check": tampilan FX Rate Daily Currency dan Bandingkan File sempat tertinggal pada markup baru (v2.9.0) yang tidak cocok dengan `apps/script.js`/`apps/diff.js` dan test statis — tombol Generate/Download dan kontrol orientasi hilang, sedangkan File Diff kehilangan input `diff-old`/`diff-new`. Keduanya dikembalikan ke markup lama yang sesuai dengan script dan test, ditambah kontrak token `--matcha`/`--matcha-dark` di `apps/style.css` dan gaya `.diff-row` di `apps/diff.css`. Test statis juga di-perbaiki regex whitespace agar tidak gagal pada formatting CSS.
+
 ## v2.8.15 — 28 Dec 2026
 
 - QR Code Generator: generate yang gagal (mis. isi terlalu panjang, "code length overflow") dulu mematikan tombol download tapi tetap menampilkan QR lama sehingga bisa mengunduh code yang sudah tidak valid. Sekarang preview dibersihkan, tombol download terkunci, pesan error diubah jadi "Could not generate this QR code. Try shorter content.", dan penyebab aslinya (mis. "code length overflow") dicatat ke console lewat console.error. Selain itu, berpindah tipe konten (URL/Phone/Mail/Wi-Fi/vCard) dulu meminta konfirmasi modal window.confirm yang menghalangi otomasi; konfirmasi itu dihapus — pindah tipe langsung mereset preview dan tidak lagi menggantung.

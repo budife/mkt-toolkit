@@ -131,7 +131,7 @@ assert.ok(/id="generate-button"[^>]*>Generate Preview</.test(currencyPage), 'pri
 assert.ok(!currencyPage.includes('Generate Preview — '), 'orientation toggle replaces the "Generate Preview — Vertical" flip button');
 assert.ok(currencyScript.includes("'#download-both-button'"), 'download-both button must be wired');
 assert.ok(currencyScript.includes("'#orientation-vertical'"), 'vertical orientation tab must be wired');
-assert.ok(/\.segmented \{[^}]*background:var\(--surface-2\)/.test(currencyStyles), 'orientation toggle must use the surface-2 pill container');
+assert.ok(/\.segmented\s*\{([^}]*?)background:\s*var\(--surface-2\)/.test(currencyStyles), 'orientation toggle must use the surface-2 pill container');
 assert.ok(/\.segment\.is-active \{[^}]*background:var\(--surface\)[^}]*color:var\(--matcha-dark\)/.test(currencyStyles), 'active tab must be white with matcha green text');
 assert.ok(/\.sidebar-actions \.primary \{[^}]*background:var\(--matcha\)/.test(currencyStyles), 'primary action must use matcha green');
 

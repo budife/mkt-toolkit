@@ -283,3 +283,8 @@
   .segment { height: 26px; }
   .button { height: 30px; }
 }
+
+/* Shared component states (compact to keep the three-token contract stable). */
+.segmented { background:var(--surface-2) }
+.segment.is-active { background:var(--surface); color:var(--matcha-dark) }
+.sidebar-actions .primary { background:var(--matcha); color:#fff }
