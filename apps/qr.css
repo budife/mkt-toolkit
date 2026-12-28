@@ -76,6 +76,68 @@
 }
 #qr-input::placeholder { color: var(--soft-muted); }
 
+/* Global form fields — every tab (URL, vCard, Mail, Wi-Fi) */
+#input-area input,
+#input-area textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  background: #FAF9F6;
+  border: 1px solid #DCD9D0;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  color: #1F241D;
+  transition: border-color .15s, box-shadow .15s;
+}
+#input-area input:focus,
+#input-area textarea:focus {
+  outline: none;
+  border-color: #5C7A29;
+  box-shadow: 0 0 0 3px rgba(92, 122, 41, .18);
+}
+#input-area input::placeholder,
+#input-area textarea::placeholder { color: var(--soft-muted); }
+#input-area label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #5A6055;
+}
+
+/* vCard paste area: label > textarea > apply row > help */
+.vcard-paste { display: flex; flex-direction: column; gap: 8px; }
+#vcard-bundle { min-height: 90px; line-height: 1.5; resize: vertical; }
+.vcard-apply-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.vcard-apply {
+  padding: 8px 14px;
+  background: #F7F6F2;
+  border: 1px solid #DCD9D0;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: #1F241D;
+  cursor: pointer;
+  transition: background .15s, border-color .15s;
+}
+.vcard-apply:hover:not(:disabled) { background: #ECEAE2; }
+.vcard-apply:disabled { opacity: .5; cursor: not-allowed; }
+.vcard-paste small { color: var(--soft-muted); font-size: 12px; line-height: 1.4; }
+
+/* vCard field grid: 2 columns, .wide spans full, 1 column on mobile */
+.vcard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 12px;
+}
+.vcard-grid input.wide { grid-column: 1 / -1; }
+@media (max-width: 600px) {
+  .vcard-grid { grid-template-columns: 1fr; }
+}
+
 /* Primary generate button */
 .generate {
   width: 100%;

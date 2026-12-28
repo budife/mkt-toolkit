@@ -2,6 +2,10 @@
 
 All notable user-visible changes are recorded here. The newest entry must match the first item in `maker-data.js` under `changes`.
 
+## v2.8.25 — 28 Dec 2026
+
+- Perbaikan tab vCard di halaman QR (/qr): styling form kini global di dalam `#input-area`, jadi semua tab (URL, vCard, Mail, Wi-Fi) konsisten — input/textarea (text/email/tel/url/password) pakai lebar penuh, border-box, padding 10px 12px, latar #FAF9F6, border #DCD9D0, radius 8px, font 14px, warna #1F241D, fokus ring olive #5C7A29; label di atas input (block, 13px, 500, #5A6055). Area paste vCard di susun vertikal (label > textarea min-height 90px > tombol "Apply to fields" secondary #F7F6F2/#DCD9D0 + teks "or press Ctrl+Enter"). Grid field vCard pakai CSS Grid 2 kolom (gap 12px, 1 kolom di mobile) dan Website span penuh (`grid-column: 1 / -1`). Mail dan Wi-Fi ikut konsisten, tanpa kontrol default browser. SW naik ke v49.
+
 ## v2.8.24 — 28 Dec 2026
 
 - Perbaikan styling halaman QR (/qr): kartu kerja kini punya padding 32px di seluruh sisi sehingga judul, tab, dan kedua kolom tidak menempel di tepi; textarea URL lebar penuh (min-height 110px, padding 12px 14px, latar #FAF9F6, border #DCD9D0, radius 10px) dengan focus ring hijau olive #5C7A29; tombol Generate QR Code jadi primary full-width (#5C7A29, teks putih, font-weight 600, radius 10px, tanpa border default browser, hover #4B6420); opsi Error correction/Export size/Module shape/Module color dirapikan dengan gap konsisten, select ber-padding nyaman dan border #DCD9D0, dan Module color dipadatkan (56×36) bukan balok penuh; panel preview memakai align-self start agar tidak melar ke form, padding 24px, dan tombol PNG/SVG/PDF jadi satu baris pill proporsional dengan border halus dan gap rapi. SW naik ke v48.
