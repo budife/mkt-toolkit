@@ -2,6 +2,10 @@
 
 All notable user-visible changes are recorded here. The newest entry must match the first item in `maker-data.js` under `changes`.
 
+## v2.8.22 — 28 Dec 2026
+
+- Perbaikan layout halaman tool (QR, Convert, Screenshot, Assembler, PDF Merge): `.tool-body` memakai `flex: 1 1 0` (basis 0) sehingga konten form/preview kolaps ke 0 atau terpotong di balik header/footer saat tinggi parent tidak pasti. Sekarang basis auto dan anak layout flex diberi `min-height: auto`, sehingga seluruh form input dan preview QR muncul lagi. Validasi di browser: form + generate QR + preview tampil di semua tool; Currency/Diff (struktur `main.app-shell`) tidak terdampak. SW naik ke v46.
+
 ## v2.8.21 — 28 Dec 2026
 
 - Perbaikan self-heal halaman tool: pengecekan kosong hanya menunggu ada kontrol

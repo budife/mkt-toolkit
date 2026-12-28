@@ -149,6 +149,7 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 0;
+  flex: 0 1 auto;
   overflow: hidden;
 }
 .tool-head {
@@ -160,10 +161,14 @@ body {
 .tool-head h1 { font-size: 24px; letter-spacing: -.3px; }
 .tool-head .lead { margin: 8px 0 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
 .tool-body {
-  flex: 1 1 0;
+  flex: 1 1 auto;
   min-height: 0;
   overflow: auto;
 }
+
+/* tool layouts use flex:1 1 0 children that collapse to 0 in auto-height parents;
+   floor them to content so form/preview size the body and can scroll */
+.tool-body [class$="-layout"] > * { min-height: auto; }
 
 /* Page footer */
 .page-footer {
