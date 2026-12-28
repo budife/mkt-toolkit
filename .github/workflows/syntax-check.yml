@@ -18,7 +18,7 @@ jobs:
         run: |
           find . -path './.git' -prune -o -path './.tmp-ppt' -prune -o -path './node_modules' -prune -o -path './tools/gas' -prune -o -name '*.js' -print0 | xargs -0 -n1 node --check
       - name: node --check (Apps Script Code.gs as plain ES5/ES2015)
-        run: cp tools/gas/Code.gs /tmp/Code.js && node --check /tmp/Code.js
+        run: cp apps/gas/Code.gs /tmp/Code.js && node --check /tmp/Code.js
       - name: Static smoke tests
         run: node tests/static-smoke.test.js
       - name: Validate manifest.json
