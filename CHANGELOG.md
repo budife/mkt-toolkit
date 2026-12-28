@@ -2,6 +2,10 @@
 
 All notable user-visible changes are recorded here. The newest entry must match the first item in `maker-data.js` under `changes`.
 
+## v2.8.19 — 28 Dec 2026
+
+- Perbaikan halaman tool yang tampak kosong di bawah header (mis. QR): kalau tampilan tool muncul tapi tanpa kontrol sama sekali — biasanya karena script tool tersimpan lama di cache service worker — router sekarang self-heal: memuat ulang sekali otomatis, dan kalau masih kosong menampilkan tombol "Muat ulang". Service worker naik ke v43 sehingga cache lama terhapus dan file tool diambil ulang.
+
 ## v2.8.18 — 28 Dec 2026
 
 - Offline export (standalone HTML satu file) dihapus dari seluruh toolkit: UI pemilihan tool, tombol download, build bundle, dan service-worker precachenya. Hapus `offline-export.js`, `offline-ui.js`, `offline-ui.css`, test terkait, dan PRD draft. Halaman tool kembali ke state normal; SW naik ke v42.

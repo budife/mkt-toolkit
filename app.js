@@ -18,6 +18,32 @@
   var cssLinks = [];
   var scriptTags = [];
 
+  // Self-heal: if a tool view mounts but renders no interactive controls
+  // (e.g. a stale cached tool script), reload once, then offer a retry.
+  var healTimer = null;
+  function viewIsBlank() {
+    var view = document.getElementById('app-view');
+    if (!view) return true;
+    return view.querySelectorAll('input,button,select,textarea,canvas').length === 0;
+  }
+  function scheduleHeal() {
+    if (healTimer) clearTimeout(healTimer);
+    healTimer = setTimeout(function () {
+      healTimer = null;
+      if (!toolPage) return;
+      if (!REGISTRY(currentKey) || currentKey === 'home') return;
+      if (!viewIsBlank()) { sessionStorage.removeItem('mtk_heal_at'); return; }
+      var last = parseInt(sessionStorage.getItem('mtk_heal_at') || '0', 10);
+      if (Date.now() - last < 10000) {
+        var view = document.getElementById('app-view');
+        if (view) view.innerHTML = '<div style="padding:24px;font:16px/1.6 system-ui,sans-serif;text-align:center"><p>Gagal memuat alat ini.</p><button style="margin-top:12px;padding:10px 18px;cursor:pointer" onclick="location.reload()">Muat ulang</button></div>';
+        return;
+      }
+      sessionStorage.setItem('mtk_heal_at', String(Date.now()));
+      location.reload();
+    }, 4000);
+  }
+
   function clearDeps() {
     cssLinks.forEach(function (node) { if (node.parentNode) node.parentNode.removeChild(node); });
     cssLinks = [];
@@ -84,6 +110,7 @@
     var entry = REGISTRY(key);
     if (!entry || !VIEWS[key]) { key = 'home'; entry = null; }
     currentKey = key;
+    if (healTimer) { clearTimeout(healTimer); healTimer = null; }
 
     clearDeps();
     shell.innerHTML = VIEWS[key] || '';
@@ -106,6 +133,7 @@
     var focus = shell.querySelector('h1');
     if (focus) { focus.setAttribute('tabindex', '-1'); focus.focus({ preventScroll: true }); }
     window.scrollTo(0, 0);
+    if (entry) scheduleHeal();
   }
 
   var toolPage = !!window.MKT_ROUTE;
