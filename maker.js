@@ -25,7 +25,6 @@
     if (route === '/' || route === '/home') {
       setTimeout(function () {
         buildGrid();
-        if (window.mktMountHome) window.mktMountHome();
       }, 0);
     }
   };

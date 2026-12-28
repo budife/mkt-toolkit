@@ -2,11 +2,9 @@
 
 All notable user-visible changes are recorded here. The newest entry must match the first item in `maker-data.js` under `changes`.
 
-## v2.8.17 — 28 Dec 2026
+## v2.8.18 — 28 Dec 2026
 
-- Offline export: fix the crash "Cannot read properties of null (reading 'addEventListener')" at `offline-ui.js:191` — the download button listener was bound before the export bar existed. It now binds inside `makeBar()` and the handler is extracted to `onDownloadClick()`, so building and downloading works.
-- Offline export: libraries that load lazily (`lazyLibs`, e.g. `libs/jszip.min.js` for Bandingkan File / PDF Merge) were never fetched or embedded, so those exports failed with "Missing script". They are now queued in `prefetch()` and inlined.
-- Offline export: fix logo 404 on export. `views.js` stores HTML with escaped quotes (`mkt-logo.png\"`), and `assetRefsInText`'s regex didn't exclude backslash, so it captured `assets/mkt-logo.png\` (trailing backslash) and fetched it as a directory. The regex now stops at a backslash.
+- Offline export (standalone HTML satu file) dihapus dari seluruh toolkit: UI pemilihan tool, tombol download, build bundle, dan service-worker precachenya. Hapus `offline-export.js`, `offline-ui.js`, `offline-ui.css`, test terkait, dan PRD draft. Halaman tool kembali ke state normal; SW naik ke v42.
 
 ## v2.8.16 — 28 Dec 2026
 

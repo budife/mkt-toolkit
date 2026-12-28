@@ -102,7 +102,6 @@
         anchor.setAttribute('href', target ? APP_ROOT + target + '/' : APP_ROOT);
       });
     }
-    if (key === 'home' && window.mktMountHome) window.mktMountHome();
 
     var focus = shell.querySelector('h1');
     if (focus) { focus.setAttribute('tabindex', '-1'); focus.focus({ preventScroll: true }); }

@@ -191,26 +191,6 @@ h1,h2,h3,p { margin: 0; }
   text-align: center; color: var(--soft-muted); font-size: 13px; padding: 40px 0;
 }
 
-/* Offline select mode */
-body.offline-select .app-card {
-  flex: 1 1 auto; min-height: 132px; cursor: pointer;
-}
-body.offline-select .app-card:hover { box-shadow: var(--shadow-hover); }
-body.offline-select .app-card .app-arrow { visibility: hidden; }
-body.offline-select .select-badge {
-  position: absolute; top: 12px; right: 12px;
-  width: 22px; height: 22px;
-  border: 1px solid var(--line); border-radius: 5px;
-  background: var(--surface); display: grid; place-items: center;
-}
-body.offline-select .app-card.is-selected { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
-body.offline-select .app-card.is-selected .select-badge { background: var(--accent); border-color: var(--accent); }
-body.offline-select .app-card.is-selected .select-badge::after {
-  content: ''; width: 5px; height: 9px;
-  border: solid #fff; border-width: 0 2px 2px 0;
-  transform: rotate(45deg); margin-top: -2px;
-}
-
 /* Footer — aligned with header/grid */
 .page-footer {
   flex: 0 0 auto;

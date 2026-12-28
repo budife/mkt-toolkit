@@ -25,7 +25,6 @@ mkt-toolkit/
 ├── maker.js            # Home grid builder dari MKT_APPS + hook mount
 ├── maker-data.js       # Shared maker profile and recent changes data
 ├── the-maker/index.html # Redirect lama → index.html#/maker
-├── offline-export.js / offline-ui.js / offline-ui.css  # Export HTML satu file
 ├── sw.js / manifest.json                              # Service worker + PWA
 ├── assets/             # mkt-logo.png dkk
 ├── libs/               # Vendor offline (jangan hapus)
@@ -65,7 +64,7 @@ mkt-toolkit/
 | PDF Merge | `/pdf/` → `#/pdf` — `apps/pdf-merge.css` + `apps/pdf-merge.js` | Merge + optimasi banyak PDF tanpa rasterisasi |
 | Bandingkan File | `/diff/` → `#/diff` — `apps/diff.css` + `apps/diff.js` | Banding 2 file (Word, Excel, PDF, CSV, teks) → diff baris + highlight kata |
 
-Home grid dibangun `maker.js` dari `window.MKT_APPS` (`registry.js`), diurutkan A-Z. Kartu, route, dan offline export membaca data yang sama. Tiap tambah app wajib: entri `registry.js`, markup di `views.js`, baris tabel §4, dan baris di `README.md`.
+Home grid dibangun `maker.js` dari `window.MKT_APPS` (`registry.js`), diurutkan A-Z. Kartu, route, dan halaman tool membaca data yang sama. Tiap tambah app wajib: entri `registry.js`, markup di `views.js`, baris tabel §4, dan baris di `README.md`.
 
 
 > URL short-link: `/<tool>/` (e.g. `/mkt-toolkit/convert/`) adalah halaman nyata yang memuat shell SPA (`index.html`) dengan `<base href="../">` + `window.MKT_ROUTE`. Jangan dihapus; tanpa itu GitHub Pages mengembalikan 404 untuk path tanpa hash. Di http(s) kartu/link hash diarahkan ke `/<tool>/`; di `file://` hash tetap dipakai. Router juga menormalisasi `#/mkt-toolkit/<tool>` dan menggugah `/<tool>/` → `#/<tool>` saat halaman dibuka via shell.
