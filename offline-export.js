@@ -138,7 +138,7 @@
   // and the stylesheet path for CSS text.
   function assetRefsInText(text, basePath) {
     var found = [];
-    var re = /(?:\.\.\/)?assets\/[^"'\s)}]+/g;
+    var re = /(?:\.\.\/)?assets\/[^"'\s)}\\]+/g;
     var match;
     while ((match = re.exec(text))) {
       var resolved = resolvePath(basePath, match[0]);

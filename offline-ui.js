@@ -35,6 +35,7 @@
 
     startBtn.addEventListener('click', function () { setMode(true); });
     cancelBtn.addEventListener('click', function () { if (!busy) setMode(false); });
+    downloadBtn.addEventListener('click', onDownloadClick);
   }
 
   function cards() {
@@ -152,6 +153,7 @@
       queue[entry.key] = true;
       (entry.css || []).forEach(function (path) { queue[path] = true; });
       (entry.libs || []).forEach(function (path) { queue[path] = true; });
+      (entry.lazyLibs || []).forEach(function (path) { queue[path] = true; });
       (entry.scripts || []).forEach(function (path) { queue[path] = true; });
       (api.APP_EXTRAS[entry.key] || []).forEach(function (path) { queue[path] = true; });
     });
@@ -188,7 +190,7 @@
     }());
   }
 
-  downloadBtn.addEventListener('click', async function () {
+  async function onDownloadClick() {
     if (busy) return;
     var picked = selectedCards();
     if (!picked.length) return;
@@ -227,7 +229,7 @@
       syncState();
       if (resultNote) note.textContent = resultNote;
     }
-  });
+  }
 
   window.mktMountHome = mount;
   mount();

@@ -2,6 +2,12 @@
 
 All notable user-visible changes are recorded here. The newest entry must match the first item in `maker-data.js` under `changes`.
 
+## v2.8.17 — 28 Dec 2026
+
+- Offline export: fix the crash "Cannot read properties of null (reading 'addEventListener')" at `offline-ui.js:191` — the download button listener was bound before the export bar existed. It now binds inside `makeBar()` and the handler is extracted to `onDownloadClick()`, so building and downloading works.
+- Offline export: libraries that load lazily (`lazyLibs`, e.g. `libs/jszip.min.js` for Bandingkan File / PDF Merge) were never fetched or embedded, so those exports failed with "Missing script". They are now queued in `prefetch()` and inlined.
+- Offline export: fix logo 404 on export. `views.js` stores HTML with escaped quotes (`mkt-logo.png\"`), and `assetRefsInText`'s regex didn't exclude backslash, so it captured `assets/mkt-logo.png\` (trailing backslash) and fetched it as a directory. The regex now stops at a backslash.
+
 ## v2.8.16 — 28 Dec 2026
 
 - Perbaikan CI "Syntax check": tampilan FX Rate Daily Currency dan Bandingkan File sempat tertinggal pada markup baru (v2.9.0) yang tidak cocok dengan `apps/script.js`/`apps/diff.js` dan test statis — tombol Generate/Download dan kontrol orientasi hilang, sedangkan File Diff kehilangan input `diff-old`/`diff-new`. Keduanya dikembalikan ke markup lama yang sesuai dengan script dan test, ditambah kontrak token `--matcha`/`--matcha-dark` di `apps/style.css` dan gaya `.diff-row` di `apps/diff.css`. Test statis juga di-perbaiki regex whitespace agar tidak gagal pada formatting CSS.
