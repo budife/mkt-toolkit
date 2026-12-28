@@ -2,6 +2,10 @@
 
 All notable user-visible changes are recorded here. The newest entry must match the first item in `maker-data.js` under `changes`.
 
+## v2.8.15 — 28 Dec 2026
+
+- QR Code Generator: generate yang gagal (mis. isi terlalu panjang, "code length overflow") dulu mematikan tombol download tapi tetap menampilkan QR lama sehingga bisa mengunduh code yang sudah tidak valid. Sekarang preview dibersihkan, tombol download terkunci, pesan error diubah jadi "Could not generate this QR code. Try shorter content.", dan penyebab aslinya (mis. "code length overflow") dicatat ke console lewat console.error. Selain itu, berpindah tipe konten (URL/Phone/Mail/Wi-Fi/vCard) dulu meminta konfirmasi modal window.confirm yang menghalangi otomasi; konfirmasi itu dihapus — pindah tipe langsung mereset preview dan tidak lagi menggantung.
+
 ## v2.8.14 — 17 Dec 2026
 
 - Home terpusat: header, grid kartu, dan footer sekarang berpasangan dan rata di tengah layar di 1440, 768, dan 390px, dengan konten maksimum 1120px dan padding 24px di setiap sisi. Tombol panah "lihat lebih lanjut" per kartu menempel di tepi kanan isi kartu (bukan 23px di dalam padding). Scroll pindah dari bungkus grid ke `#app-view` supaya baris kanan grid dan header tidak menyimpang 8px karena scrollbar, dan tooltip creator dikuasai supaya tidak memicu horizontal overflow di 390px.

@@ -286,14 +286,6 @@
   function setType(type) {
     const hadGenerated = Boolean(lastPng);
     const previous = activeType;
-    if (
-      hadGenerated &&
-      previous !== type &&
-      !window.confirm(
-        'Switching QR type will reset the current content and preview. Click OK to continue.',
-      )
-    )
-      return;
     if (hadGenerated && previous !== type) resetPreview();
     activeType = type;
     document
@@ -541,7 +533,11 @@
       $('#tab-notice').textContent = '';
       $('#tab-notice').classList.remove('visible');
     } catch (error) {
-      $('#qr-status').textContent = 'This content is too long for the selected QR format.';
+      // Clear the stale preview so a failed generate never leaves an old QR
+      // (or enabled downloads) on screen; log the real cause to the console.
+      resetPreview();
+      console.error('[QR] generation failed:', error);
+      $('#qr-status').textContent = 'Could not generate this QR code. Try shorter content.';
     }
   }
   function saveBlob(blob, name) {
