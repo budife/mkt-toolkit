@@ -11,6 +11,7 @@
     instagram:'https://instagram.com/budife.psd/',
     linkedin:'https://linkedin.com/in/budifelt/',
     changes:[
+      {version:'v2.8.23',date:'28 Dec 2026',title:'Preview QR tampil penuh',items:['Panel preview QR: gambar hasil (ukuran ekspor, mis. 1000px) tadinya terpotong di panel 378px karena CSS membatasi `.preview-inner` padahal gambar disimpan di `#qr-output`. `.qr-output` kini diskalakan (max-width/height 100%, flex center) sehingga kode QR penuh terlihat tanpa terpotong. SW v47.']},
       {version:'v2.8.22',date:'28 Dec 2026',title:'Layout tool divalidasi (konten kembali)',items:['Perbaikan layout halaman tool: `.tool-body` basis flex 0 membuat form/preview kolaps ke 0 atau terpotong. Basis auto + min-height auto pada anak layout flex mengembalikan seluruh form input dan preview QR. Divalidasi di browser untuk QR/Convert/Screenshot/Assembler/PDF Merge; Currency/Diff tidak terdampak. SW v46.']},
       {version:'v2.8.21',date:'28 Dec 2026',title:'Self-heal tool diperkuat',items:['Pengecekan halaman kosong sekarang butuh kontrol input isi, bukan hanya tombol/select statis. Kalau script tool stale tidak menginputkan form, halaman reload lalu tampilkan pesan + tombol Muat ulang. SW v45.']},
       {version:'v2.8.20',date:'28 Dec 2026',title:'Ikon GitHub footer dibenerin',items:['Path SVG ikon GitHub di footer memakai varian angka ganda yang bikin Chrome log error Expected number pada atribut path d. Dipulihkan ke path kanonik di semua halaman (home, 7 tool, maker).']},

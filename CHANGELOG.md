@@ -6,6 +6,10 @@ All notable user-visible changes are recorded here. The newest entry must match 
 
 - Perbaikan layout halaman tool (QR, Convert, Screenshot, Assembler, PDF Merge): `.tool-body` memakai `flex: 1 1 0` (basis 0) sehingga konten form/preview kolaps ke 0 atau terpotong di balik header/footer saat tinggi parent tidak pasti. Sekarang basis auto dan anak layout flex diberi `min-height: auto`, sehingga seluruh form input dan preview QR muncul lagi. Validasi di browser: form + generate QR + preview tampil di semua tool; Currency/Diff (struktur `main.app-shell`) tidak terdampak. SW naik ke v46.
 
+## v2.8.23 — 28 Dec 2026
+
+- Perbaikan panel preview QR: gambar hasil (ukuran ekspor, mis. 1000px) ditampilkan penuh di panel preview (378px) yang tadinya terpotong karena CSS membatasi `.preview-inner` padahal gambar disimpan di `#qr-output` (`.qr-output`). Sekarang `.qr-output` diskalakan (`max-width/height: 100%`, flex center) sehingga kode QR penuh tampil tanpa terpotong. SW naik ke v47.
+
 ## v2.8.21 — 28 Dec 2026
 
 - Perbaikan self-heal halaman tool: pengecekan kosong hanya menunggu ada kontrol

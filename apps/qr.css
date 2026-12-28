@@ -33,6 +33,17 @@
   max-width: 100%; height: auto; border: 1px solid var(--line);
   border-radius: var(--r-sm); box-shadow: var(--shadow-sm);
 }
+/* #qr-output holds the generated image (qr.js replaceChildren(img));
+   scale it to the preview panel instead of rendering at export size. */
+.qr-output {
+  flex: 1; min-height: 0; width: 100%; padding: 20px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--surface-2);
+}
+.qr-output img, .qr-output canvas {
+  max-width: 100%; max-height: 100%; width: auto; height: auto;
+  border: 1px solid var(--line); border-radius: var(--r-sm); box-shadow: var(--shadow-sm);
+}
 .preview-empty {
   flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
   color: var(--soft-muted); font-size: 13px; text-align: center; padding: 40px 20px;
