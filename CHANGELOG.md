@@ -2,6 +2,15 @@
 
 All notable user-visible changes are recorded here. The newest entry must match the first item in `maker-data.js` under `changes`.
 
+## v2.8.21 — 28 Dec 2026
+
+- Perbaikan self-heal halaman tool: pengecekan kosong hanya menunggu ada kontrol
+  (termasuk tombol/select statis), sehingga kalau script tool (mis. apps/qr.js) stale
+  dan tidak menginputkan form, halaman tampil tanpa fungsi tanpa reload.
+  Sekarang self-heal membutuhkan kontrol input isi (text/file/number/date, textarea,
+  canvas — eksklusi color/range/checkbox/radio); kalau tidak ada, halaman reload
+  (maaf cache) lalu tampilkan pesan + tombol Muat ulang. SW naik ke v45.
+
 ## v2.8.20 — 28 Dec 2026
 
 - Perbaikan ikon GitHub di footer halaman: path SVG ikon memakai varian angka ganda (`... 0 0-6.627 ...`) yang membuat Chrome melaporkan error `<path> attribute d: Expected number`. Dipulihkan ke path kanonik (`... 0-6.627 ...`) di semua halaman (home, 7 tool, maker).

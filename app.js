@@ -24,7 +24,11 @@
   function viewIsBlank() {
     var view = document.getElementById('app-view');
     if (!view) return true;
-    return view.querySelectorAll('input,button,select,textarea,canvas').length === 0;
+    // Count content-entry controls only: text/file/number/date inputs, textarea, canvas.
+    // Exclude config/selection pickers (color/range/checkbox/radio) and static buttons/
+    // selects. The qr input is injected by apps/qr.js into #input-area, so a stale qr.js
+    // leaves only chrome + a color picker — that must count as blank, not healthy.
+    return view.querySelectorAll('input:not([type=color]):not([type=range]):not([type=checkbox]):not([type=radio]), textarea, canvas').length === 0;
   }
   function scheduleHeal() {
     if (healTimer) clearTimeout(healTimer);

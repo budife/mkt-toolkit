@@ -11,6 +11,7 @@
     instagram:'https://instagram.com/budife.psd/',
     linkedin:'https://linkedin.com/in/budifelt/',
     changes:[
+      {version:'v2.8.21',date:'28 Dec 2026',title:'Self-heal tool diperkuat',items:['Pengecekan halaman kosong sekarang butuh kontrol input isi, bukan hanya tombol/select statis. Kalau script tool stale tidak menginputkan form, halaman reload lalu tampilkan pesan + tombol Muat ulang. SW v45.']},
       {version:'v2.8.20',date:'28 Dec 2026',title:'Ikon GitHub footer dibenerin',items:['Path SVG ikon GitHub di footer memakai varian angka ganda yang bikin Chrome log error Expected number pada atribut path d. Dipulihkan ke path kanonik di semua halaman (home, 7 tool, maker).']},
       {version:'v2.8.19',date:'28 Dec 2026',title:'Self-heal untuk tool kosong',items:['Halaman tool yang tampak kosong di bawah header (mis. QR) karena script tool tersimpan lama di cache service worker: router mendeteksi view tool tanpa kontrol sama sekali, memuat ulang sekali otomatis, dan menampilkan tombol Muat ulang kalau masih kosong. Service worker naik ke v43, cache lama dihapus, dan file tool diambil ulang.']},
       {version:'v2.8.18',date:'28 Dec 2026',title:'Offline export dihapus',items:['Fitur export offline (HTML satu file) dihapus dari seluruh toolkit: UI pemilihan tool, tombol download, pembuatan bundle, dan precache service worker. File offline-export.js, offline-ui.js, offline-ui.css, test terkait, dan PRD draft dihapus; halaman tool kembali ke state normal; service worker naik ke v42.']},
