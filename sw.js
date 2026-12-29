@@ -1,5 +1,5 @@
 // Service worker: precache the whole toolkit so every tool works offline.
-const CACHE = 'mkt-toolkit-v64';
+const CACHE = 'mkt-toolkit-v66';
 
 // Re-fetch each URL bypassing the HTTP cache, then store it under the
 // canonical URL. Without this, an old cached CSS can be reinstalled into a
@@ -45,7 +45,7 @@ const GROUPS = {
   assembler: ['./apps/assembler.css','./assets/header.jpg','./assets/footer.jpg','./assets/header-premier.jpg','./assets/footer-with-mobile.jpg','./apps/js/assembler.js','./apps/js/parser.js','./apps/js/renderer.js','./apps/js/exporter.js','./libs/html-to-image.min.js'],
   pdf: ['./apps/pdf-merge.css','./apps/pdf-merge.js','./apps/pdf-drop.js','./libs/pdf-lib.min.js'],
   currency: ['./apps/script.js','./apps/style.css','./assets/HSBC Logo_2026.png','./assets/HSBC Logo_2026.svg','./apps/js/utils.js','./apps/js/parser.js','./apps/js/renderer.js','./apps/js/exporter.js','./libs/xlsx.full.min.js','./libs/html-to-image.min.js'],
-  diff: ['./apps/diff.css','./apps/diff.js','./apps/diff-engine.js','./libs/jszip.min.js','./libs/xlsx.full.min.js','./libs/pdf.min.js','./libs/pdf.worker.min.js'],
+  diff: ['./apps/diff.css','./apps/diff.js','./apps/diff-engine.js','./apps/diff-visual.js','./libs/jszip.min.js','./libs/xlsx.full.min.js','./libs/pdf.min.js','./libs/pdf.worker.min.js','./libs/mammoth.min.js'],
   maker: ['./the-maker.css','./apps/maker-page.js']
 };
 

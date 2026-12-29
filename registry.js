@@ -62,7 +62,7 @@
       css: ['apps/diff.css'],
       libs: ['apps/diff-engine.js'],
       lazyLibs: ['libs/jszip.min.js', 'libs/xlsx.full.min.js', 'libs/pdf.min.js', 'libs/pdf.worker.min.js'],
-      scripts: ['apps/diff.js']
+      scripts: ['apps/diff.js', 'apps/diff-visual.js']
     },
     {
       key: 'currency',

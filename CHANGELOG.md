@@ -2,6 +2,13 @@
 
 All notable user-visible changes are recorded here. The newest entry must match the first item in `maker-data.js` under `changes`.
 
+## v2.8.38 — 30 Dec 2026
+
+- Bandingkan File kini punya tampilan visual asli untuk PDF, DOCX, dan gambar, bukan jatuh ke Text Diff. PDF dirender 2 halaman dengan dua kolom lama/baru dan kotak perbedaan; DOCX dipecah per blok dengan hanya baris lama di kolom lama dan baris baru di kolom baru; gambar memakai side-by-side, overlay difference, dan slider drag. Ringkasan sekarang tampil di atas hasil dengan chip baris + meta format, tombol Compact/Full Width, dan tab Visual Compare aktif.
+- Perbaikan akar PDF: `File.arrayBuffer()` mengembalikan Promise, sehingga `new Uint8Array(...)` menghasilkan array kosong dan pdf.js melaporkan file 0 byte. Buffer kini diselesaikan sebelum dicetak dan divalidasi `byteLength`; DOCX juga memakai alur buffer yang sama. Tambahan `requestAnimationFrame` pada overlay PDF agar ukuran overlay tidak dihitung sebelum DOM ditempatkan.
+- Text Diff tetap ada: garis PDF dikelompokkan berdasarkan jarak X sebelum digabung, sehingga kalimat tidak terpecah. Saat visual gagal, fallback Text Diff dengan pesan error jelas.
+- Divalidasi di headless Chrome: PDF 2 halaman 4 canvas non-blank, DOCX 10 pane/16 token, gambar 3 mode, teks 2/2/3; summary dan status benar. `node tests/static-smoke.test.js` lulus 11 halaman, 7 view, 60 asset cache. SW v66 dengan `libs/mammoth.min.js` di grup diff.
+
 ## v2.8.37 — 29 Dec 2026
 
 - Footer global ditulis ulang dan dipakai seragam di 9 halaman (home, 7 tool, /maker): "MKT Toolkit" 700/14px + "Your Daily Routine" 13px + "© 2026 · Crafted by budd" 12px; ikon Instagram/LinkedIn/Github di kotak 34×34 radius 8, #F7F6F2, border #E4E1D8, warna #5A6055, hover #F1F5EA/#5C7A29, transition all .2s. Inner max-width 1120, padding 20px 36px (20px 16px di <=640), flex space-between/align center/gap 16; mobile <=640 column center gap 12. Link "← All Tools" dihapus dari semua footer.

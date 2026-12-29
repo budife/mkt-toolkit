@@ -12,7 +12,15 @@
     newFile: null,
     oldName: '',
     newName: '',
-    result: null
+    oldKind: '',
+    newKind: '',
+    oldVisual: '',
+    newVisual: '',
+    visualKind: '',
+    result: null,
+    visualMeta: null,
+    visualRendered: false,
+    mode: 'text'
   };
 
   var els = {};
@@ -120,23 +128,52 @@
     var lines = [];
     var current = [];
     var lastY = null;
+    var lastX = null;
+    var lastText = '';
+    var lastWidth = 0;
+
     content.items.forEach(function (item) {
       if (!item.str) return;
+      var x = item.transform[4];
       var y = Math.round(item.transform[5]);
-      if (lastY !== null && Math.abs(y - lastY) > 3) {
-        lines.push(current.join(' ').trim());
+      var size = item.height || 10;
+
+      if (lastY !== null && Math.abs(y - lastY) > Math.max(2, size * 0.5)) {
+        lines.push(current.join('').trim());
         current = [];
+        lastY = null;
+        lastText = '';
+        lastWidth = 0;
       }
-      lastY = y;
+
+      if (lastY !== null && current.length) {
+        var gap = x - (lastX + lastWidth);
+        var threshold = Math.max(1.5, size * 0.22);
+        if (gap > threshold && !/\s$/.test(lastText) && !/^\s/.test(item.str)) current.push(' ');
+      }
+
       current.push(item.str);
+      lastY = y;
+      lastX = x;
+      lastText = item.str;
+      lastWidth = item.width || Math.max(item.str.length * size * 0.5, 1);
     });
-    if (current.length) lines.push(current.join(' ').trim());
+
+    if (current.length) lines.push(current.join('').trim());
     var text = lines.filter(function (line) { return line.trim() !== ''; }).join('\n');
     return '===== Halaman ' + pageNumber + ' dari ' + totalPages + ' =====\n' + text;
   }
 
+  function visualKindFor(file, kind) {
+    if (kind === 'pdf') return 'pdf';
+    if (kind === 'doc' && /\.docx$/i.test(file.name)) return 'doc';
+    if (/\.(png|jpe?g|webp|gif|bmp|avif)$/i.test(file.name)) return 'image';
+    return '';
+  }
+
   function extract(file) {
     var kind = window.MKT_DIFF.kindOf(file.name);
+    if (/\.(png|jpe?g|webp|gif|bmp|avif)$/i.test(file.name)) return Promise.resolve({ text: '', kind: 'image' });
     var buffer = function () { return file.arrayBuffer(); };
     if (kind === 'pdf') return buffer().then(pdfText).then(function (text) { return { text: text, kind: 'pdf' }; });
     if (kind === 'doc') return buffer().then(docxText).then(function (text) { return { text: text, kind: 'doc' }; });
@@ -267,21 +304,94 @@
     return fragment;
   }
 
-  function renderSummary(result) {
+  function renderSummary(result, meta) {
+    if (!els.summary) return el('div', 'diff-summary');
+    els.summary.innerHTML = '';
+    els.summary.hidden = false;
     var wrap = el('div', 'diff-summary');
     [
       { cls: 'summary-chip added', text: result.added + ' baris baru' },
       { cls: 'summary-chip removed', text: result.removed + ' baris dihapus' },
-      { cls: 'summary-chip', text: result.unchanged + ' baris sama' }
+      { cls: 'summary-chip neutral', text: result.unchanged + ' baris sama' }
     ].forEach(function (item) {
       wrap.appendChild(el('span', item.cls, item.text));
     });
-    return wrap;
+    if (meta) wrap.appendChild(el('span', 'summary-chip meta', meta.label + ' · ' + meta.detail));
+    els.summary.appendChild(wrap);
+    return els.summary;
+  }
+
+  function clearOutput() {
+    if (!els.textPane || !els.visualPane) return;
+    els.textPane.innerHTML = '';
+    els.visualPane.innerHTML = '';
+    if (els.summary) els.summary.hidden = true;
+  }
+
+  function renderTextPane(result, oldText, newText) {
+    els.textPane.innerHTML = '';
+    if (!result || (!oldText.trim() && !newText.trim())) {
+      els.textPane.appendChild(el('p', 'diff-empty',
+        state.visualKind ? 'File ini tidak memuat teks yang bisa dibandingkan. Gunakan Visual Compare.' :
+          'File ini tidak berisi teks yang bisa dibandingkan.'));
+      return;
+    }
+    if (!result.added && !result.removed) {
+      els.textPane.appendChild(el('p', 'diff-empty', 'Tidak ada perbedaan — kedua file isinya sama.'));
+      return;
+    }
+    els.textPane.appendChild(renderRows(result));
+  }
+
+  function renderVisual() {
+    if (!state.visualKind || !window.MKT_DIFF_VISUAL) {
+      setMode('text', { silent: true });
+      return;
+    }
+    if (state.visualRendered) return;
+    state.visualRendered = true;
+    els.visualPane.innerHTML = '<div class="diff-visual-loading">Menyiapkan tampilan visual…</div>';
+    setStatus('Menyiapkan tampilan visual…');
+    window.MKT_DIFF_VISUAL.render({
+      oldFile: state.oldFile,
+      newFile: state.newFile,
+      kind: state.visualKind,
+      mount: els.visualPane
+    }).then(function (meta) {
+      state.visualMeta = meta || null;
+      renderSummary(state.result, state.visualMeta);
+      if (state.mode === 'visual') setStatus('Selesai: tampilan visual.');
+    }).catch(function (error) {
+      state.visualRendered = false;
+      els.visualPane.innerHTML = '';
+      els.visualPane.appendChild(el('p', 'diff-empty',
+        'Tampilan visual tidak dapat dibuat: ' + (error && error.message ? error.message : error)));
+      setMode('text');
+      setStatus('Visual fallback ke Text Diff: ' + (error && error.message ? error.message : error), true);
+    });
+  }
+
+  function setMode(mode, options) {
+    options = options || {};
+    if (mode === 'visual' && !state.visualKind) mode = 'text';
+    state.mode = mode;
+    if (!els.textTab || !els.visualTab) return;
+    els.textTab.classList.toggle('is-active', mode === 'text');
+    els.visualTab.classList.toggle('is-active', mode === 'visual');
+    els.textTab.setAttribute('aria-selected', mode === 'text' ? 'true' : 'false');
+    els.visualTab.setAttribute('aria-selected', mode === 'visual' ? 'true' : 'false');
+    els.textTab.disabled = !state.result;
+    els.visualTab.disabled = !state.visualKind;
+    els.textPane.hidden = mode !== 'text';
+    els.visualPane.hidden = mode !== 'visual';
+    if (mode === 'visual') renderVisual();
+    else if (mode === 'text' && !state.visualRendered) els.visualPane.innerHTML = '';
   }
 
   function renderEmpty(message) {
-    els.output.innerHTML = '';
-    els.output.appendChild(el('p', 'diff-empty', message));
+    clearOutput();
+    els.textPane.appendChild(el('p', 'diff-empty', message));
+    setMode('text', { silent: true });
   }
 
   /* ---------- flow ---------- */
@@ -306,7 +416,15 @@
       if (!window.MKT_DIFF) throw new Error('Engine diff tidak dimuat.');
       var oldText = results[0].text;
       var newText = results[1].text;
-      if (!oldText.trim() && !newText.trim()) throw new Error('File tidak berisi teks yang bisa dibandingkan.');
+      var oldKind = results[0].kind;
+      var newKind = results[1].kind;
+      var oldVisual = visualKindFor(state.oldFile, oldKind);
+      var newVisual = visualKindFor(state.newFile, newKind);
+      var bothVisual = !!(oldVisual && newVisual && oldVisual === newVisual);
+
+      if (!bothVisual && (!oldText.trim() || !newText.trim())) {
+        throw new Error('File tidak berisi teks yang bisa dibandingkan.');
+      }
 
       var result = window.MKT_DIFF.compareText(oldText, newText, {
         ignoreCase: els.ignoreCase.checked,
@@ -315,25 +433,46 @@
         context: 3
       });
 
+      state.oldKind = oldKind;
+      state.newKind = newKind;
+      state.oldVisual = oldVisual;
+      state.newVisual = newVisual;
+      state.visualKind = bothVisual ? oldVisual : '';
       state.result = result;
-      els.output.innerHTML = '';
+      state.visualMeta = null;
+      state.visualRendered = false;
+      clearOutput();
+      renderSummary(result);
+      renderTextPane(result, oldText, newText);
 
-      if (!result.added && !result.removed) {
-        els.output.appendChild(renderEmpty('Tidak ada perbedaan — kedua file isinya sama.'));
-        setStatus('Selesai: tidak ada perbedaan.');
+      if (bothVisual) {
+        setMode('visual');
+        renderVisual();
       } else {
-        els.output.appendChild(renderSummary(result));
-        els.output.appendChild(renderRows(result));
-        setStatus('Selesai: ' + result.added + ' baris baru, ' + result.removed + ' baris dihapus.');
+        setMode('text', { silent: true });
       }
 
+      var hasText = !!(oldText.trim() || newText.trim());
       els.compare.disabled = false;
-      els.download.disabled = false;
-      els.copy.disabled = false;
+      els.download.disabled = !hasText;
+      els.copy.disabled = !hasText;
+
+      if (bothVisual) {
+        setStatus('Selesai: bandingkan visual, atau pilih Text Diff untuk teks.');
+      } else if (!result.added && !result.removed) {
+        setStatus('Selesai: tidak ada perbedaan.');
+      } else {
+        setStatus('Selesai: ' + result.added + ' baris baru, ' + result.removed + ' baris dihapus.');
+      }
     }).catch(function (error) {
+      state.result = null;
+      state.visualKind = '';
+      state.visualRendered = false;
+      state.visualMeta = null;
       els.compare.disabled = false;
       els.download.disabled = true;
       els.copy.disabled = true;
+      clearOutput();
       renderEmpty(error && error.message ? error.message : 'Gagal membandingkan file.');
       setStatus('Perbandingan gagal: ' + (error && error.message ? error.message : error), true);
     });
@@ -343,6 +482,14 @@
     state.oldFile = null;
     state.newFile = null;
     state.result = null;
+    state.oldKind = '';
+    state.newKind = '';
+    state.oldVisual = '';
+    state.newVisual = '';
+    state.visualKind = '';
+    state.visualMeta = null;
+    state.visualRendered = false;
+    state.mode = 'text';
     ['old', 'new'].forEach(function (side) {
       var label = $('diff-drop-' + side);
       label.classList.remove('has-file');
@@ -351,6 +498,7 @@
       var input = $('diff-' + side);
       if (input) input.value = '';
     });
+    clearOutput();
     renderEmpty('Perbedaannya akan muncul di sini setelah dibandingkan.');
     els.compare.disabled = true;
     els.download.disabled = true;
@@ -415,6 +563,12 @@
   function wire() {
     els = {
       output: $('diff-output'),
+      summary: $('diff-summary'),
+      textPane: $('diff-text-pane'),
+      visualPane: $('diff-visual-pane'),
+      textTab: $('diff-text-tab'),
+      visualTab: $('diff-visual-tab'),
+      widthToggle: $('diff-width-toggle'),
       status: $('diff-status'),
       compare: $('diff-compare'),
       download: $('diff-download'),
@@ -431,6 +585,19 @@
     $('diff-reset').addEventListener('click', reset);
     els.download.addEventListener('click', downloadReport);
     els.copy.addEventListener('click', copyReport);
+
+    els.textTab.addEventListener('click', function () { setMode('text'); });
+    els.visualTab.addEventListener('click', function () { setMode('visual'); });
+
+    if (els.widthToggle) {
+      els.widthToggle.addEventListener('click', function () {
+        var compact = els.widthToggle.getAttribute('aria-pressed') !== 'true';
+        els.widthToggle.setAttribute('aria-pressed', compact ? 'true' : 'false');
+        els.widthToggle.textContent = compact ? 'Full Width' : 'Compact';
+        var page = document.querySelector('.diff-page');
+        if (page) page.classList.toggle('is-compact', compact);
+      });
+    }
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire);
