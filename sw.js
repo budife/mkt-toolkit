@@ -1,5 +1,5 @@
 // Service worker: precache the whole toolkit so every tool works offline.
-const CACHE = 'mkt-toolkit-v56';
+const CACHE = 'mkt-toolkit-v58';
 
 // Re-fetch each URL bypassing the HTTP cache, then store it under the
 // canonical URL. Without this, an old cached CSS can be reinstalled into a
@@ -39,7 +39,7 @@ const SHELL = [
 // so a first visit to the home screen stays cheap.
 const GROUPS = {
   home: ['./assets/mkt-logo.png','./assets/HSBC Logo_2026.png','./assets/HSBC Logo_2026.svg','./the-maker.css','./the-maker/index.html','./apps/maker-page.js'],
-  qr: ['./apps/qr.css','./apps/qr.js','./libs/qrcode-generator.js'],
+  qr: ['./apps/qr.css','./apps/qr.js','./libs/qrcode-generator.js','./libs/jsqr.min.js'],
   convert: ['./apps/converttext.css','./apps/converttext.js'],
   screenshot: ['./apps/screenshot.css','./apps/js/screenshot.js','./libs/html2canvas.min.js','./libs/html-to-image.min.js','./apps/gas/appsscript.json'],
   assembler: ['./apps/assembler.css','./assets/header.jpg','./assets/footer.jpg','./assets/header-premier.jpg','./assets/footer-with-mobile.jpg','./apps/js/assembler.js','./apps/js/parser.js','./apps/js/renderer.js','./apps/js/exporter.js','./libs/html-to-image.min.js'],

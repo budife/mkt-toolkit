@@ -12,7 +12,7 @@
       title: 'QR Code Generator',
       desc: 'Create downloadable QR codes for URLs, text, WhatsApp, phone, email, and Wi-Fi content.',
       css: ['apps/qr.css'],
-      libs: ['libs/qrcode-generator.js'],
+      libs: ['libs/qrcode-generator.js', 'libs/jsqr.min.js'],
       lazyLibs: ['libs/pdf-lib.min.js'],
       scripts: ['apps/qr.js']
     },

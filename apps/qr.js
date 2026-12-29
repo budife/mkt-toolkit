@@ -286,11 +286,30 @@
   function setType(type) {
     const hadGenerated = Boolean(lastPng);
     const previous = activeType;
+    const isDecode = type === 'Decode QR';
     if (hadGenerated && previous !== type) resetPreview();
     activeType = type;
     document
       .querySelectorAll('.type-tab')
       .forEach((button) => button.classList.toggle('active', button.dataset.type === type));
+    $('#preview-title').textContent = isDecode ? 'Result' : 'Preview';
+    $('#tab-notice').textContent = '';
+    $('.options-card').hidden = isDecode;
+    $('.input-card').hidden = isDecode;
+    $('#generate').hidden = isDecode;
+    $('#decode-panel').hidden = !isDecode;
+    $('#result-panel').hidden = !isDecode;
+    $('.qr-output').hidden = isDecode;
+    $('.download-row').hidden = isDecode;
+    $('#qr-status').hidden = isDecode;
+    if (isDecode) {
+      resetDecodeUI();
+      return;
+    }
+    if (previous === 'Decode QR') {
+      resetDecodeUI();
+      resetPreview();
+    }
     if (type === 'vCard') {
       $('#input-area').innerHTML = vCardForm();
       var area = $('#vcard-bundle'),
@@ -323,6 +342,382 @@
       $('#input-area').innerHTML =
         `<label for="qr-input">${copy[0]}</label><p id="input-help" class="field-help">${copy[1]}</p><textarea id="qr-input" placeholder="${type === 'URL' ? 'https://example.com' : 'Type or paste your content here'}" spellcheck="false"></textarea>`;
     }
+  }
+  let decodeObjectUrl = '';
+  function setResultStatus(message, kind) {
+    const element = $('#result-status');
+    if (!element) return;
+    element.textContent = message || '';
+    element.classList.toggle('is-error', kind === 'error');
+  }
+  function classifyQr(text) {
+    const value = String(text || '').trim();
+    if (/^BEGIN:VCARD/i.test(value)) return 'vCard';
+    if (/^WIFI:/i.test(value)) return 'Wi-Fi';
+    if (/^mailto:/i.test(value)) return 'Mail';
+    if (/^https?:\/\//i.test(value)) return 'URL';
+    return 'Plain Text';
+  }
+  function unescapeQrValue(value) {
+    return String(value || '')
+      .replace(/\\([\\;,:])/g, '$1')
+      .replace(/\\n/gi, '\n');
+  }
+  function safeDecode(value) {
+    try {
+      return decodeURIComponent(String(value).replace(/\+/g, ' '));
+    } catch (error) {
+      return String(value);
+    }
+  }
+  function parseVCardInfo(text) {
+    const info = { name: '', phone: '', email: '', org: '' };
+    String(text || '').split(/\r?\n/).forEach((line) => {
+      const index = line.indexOf(':');
+      if (index < 0) return;
+      const key = line.slice(0, index).toUpperCase().split(';')[0];
+      if (key === 'N') {
+        const parts = line.slice(index + 1).split(/(?<!\\);/).map(unescapeQrValue);
+        info.name = [parts[1] || '', parts[0] || ''].filter(Boolean).join(' ');
+      } else if (key === 'FN') {
+        info.name = unescapeQrValue(line.slice(index + 1));
+      } else if (key === 'TEL' && !info.phone) {
+        info.phone = unescapeQrValue(line.slice(index + 1));
+      } else if (key === 'EMAIL' && !info.email) {
+        info.email = unescapeQrValue(line.slice(index + 1));
+      } else if (key === 'ORG' && !info.org) {
+        info.org = unescapeQrValue(line.slice(index + 1));
+      }
+    });
+    return info;
+  }
+  function parseWifiInfo(text) {
+    const info = { ssid: '', password: '', security: '' };
+    String(text || '')
+      .replace(/^WIFI:/i, '')
+      .split(/(?<!\\);/)
+      .forEach((part) => {
+        const index = part.indexOf(':');
+        if (index < 0) return;
+        const key = part.slice(0, index).toUpperCase();
+        const value = unescapeQrValue(part.slice(index + 1));
+        if (key === 'S') info.ssid = value;
+        else if (key === 'P') info.password = value;
+        else if (key === 'T') info.security = value || 'WPA';
+      });
+    if (!info.ssid) info.ssid = String(text || '').trim();
+    return info;
+  }
+  function parseMailto(text) {
+    const info = { email: '', subject: '', body: '' };
+    const match = String(text || '').match(/^mailto:(.*?)(?:\?(.*))?$/i);
+    if (!match) return info;
+    info.email = safeDecode(match[1]);
+    (match[2] || '').split('&').forEach((pair) => {
+      const index = pair.indexOf('=');
+      if (index < 0) return;
+      const key = pair.slice(0, index).toLowerCase();
+      const value = safeDecode(pair.slice(index + 1));
+      if (key === 'subject') info.subject = value;
+      else if (key === 'body') info.body = value;
+    });
+    return info;
+  }
+  function appendResultRow(key, value) {
+    const summary = $('#result-summary');
+    if (!summary) return;
+    const row = document.createElement('div');
+    row.className = 'result-row';
+    const keyEl = document.createElement('span');
+    keyEl.className = 'result-key';
+    keyEl.textContent = key;
+    const valueEl = document.createElement('span');
+    valueEl.className = 'result-value';
+    valueEl.textContent = value || '(empty)';
+    row.append(keyEl, valueEl);
+    summary.appendChild(row);
+  }
+  function showResult(text, fileName) {
+    const value = String(text || '');
+    const kind = classifyQr(value);
+    $('#result-type').textContent = kind;
+    $('#result-sub').textContent = fileName ? 'from ' + fileName : '';
+    const summary = $('#result-summary');
+    summary.hidden = false;
+    summary.textContent = '';
+    if (kind === 'vCard') {
+      const info = parseVCardInfo(value);
+      appendResultRow('Nama', info.name);
+      appendResultRow('Telepon', info.phone);
+      appendResultRow('Email', info.email);
+      appendResultRow('Perusahaan', info.org);
+    } else if (kind === 'Wi-Fi') {
+      const info = parseWifiInfo(value);
+      appendResultRow('SSID', info.ssid);
+      appendResultRow('Password', info.password || '(none)');
+      appendResultRow('Security', info.security);
+    } else if (kind === 'Mail') {
+      const info = parseMailto(value);
+      appendResultRow('Email', info.email);
+      appendResultRow('Subject', info.subject);
+      appendResultRow('Body', info.body);
+    }
+    $('#result-raw').value = value;
+    $('#open-link').hidden = kind !== 'URL';
+    $('#copy-text').disabled = false;
+    $('#edit-generator').hidden = false;
+    $('#result-panel').hidden = false;
+    setResultStatus('');
+  }
+  function showDecodeError(message) {
+    $('#result-type').textContent = 'Error';
+    $('#result-sub').textContent = '';
+    const summary = $('#result-summary');
+    summary.hidden = true;
+    summary.textContent = '';
+    $('#result-raw').value = '';
+    $('#open-link').hidden = true;
+    $('#edit-generator').hidden = true;
+    $('#copy-text').disabled = true;
+    $('#result-panel').hidden = false;
+    setResultStatus(message, 'error');
+  }
+  function formatBytes(size) {
+    if (!size) return '';
+    if (size < 1024) return size + ' B';
+    if (size < 1024 * 1024) return (size / 1024).toFixed(1) + ' KB';
+    return (size / 1048576).toFixed(1) + ' MB';
+  }
+  function resetDecodeUI() {
+    if (decodeObjectUrl) {
+      URL.revokeObjectURL(decodeObjectUrl);
+      decodeObjectUrl = '';
+    }
+    const image = $('#decode-preview-img');
+    if (image) {
+      image.removeAttribute('src');
+      image.alt = '';
+    }
+    $('#decode-preview').hidden = true;
+    $('#decode-dropzone').hidden = false;
+    const fileInput = $('#decode-file');
+    if (fileInput) fileInput.value = '';
+    $('#result-panel').hidden = true;
+    $('#result-raw').value = '';
+    const summary = $('#result-summary');
+    summary.hidden = true;
+    summary.textContent = '';
+    $('#open-link').hidden = true;
+    $('#edit-generator').hidden = true;
+    $('#copy-text').disabled = true;
+    $('#result-type').textContent = '—';
+    $('#result-sub').textContent = '';
+    setResultStatus('Upload a QR image to decode it.');
+  }
+  function jsQRCapture(canvas) {
+    if (typeof jsQR !== 'function') return '';
+    const context = canvas.getContext('2d', { willReadFrequently: true });
+    if (!context) return '';
+    let imageData;
+    try {
+      imageData = context.getImageData(0, 0, canvas.width, canvas.height);
+    } catch (error) {
+      return '';
+    }
+    try {
+      const code = jsQR(imageData.data, imageData.width, imageData.height, {
+        inversionAttempts: 'attemptBoth',
+      });
+      return code && code.data ? code.data : '';
+    } catch (error) {
+      return '';
+    }
+  }
+  function decodeWithJsQR(canvas) {
+    const attempts = [1, 0.9, 0.75, 0.5, 0.25];
+    for (let index = 0; index < attempts.length; index += 1) {
+      const factor = attempts[index];
+      if (factor === 1) {
+        const text = jsQRCapture(canvas);
+        if (text) return text;
+        continue;
+      }
+      const small = document.createElement('canvas');
+      small.width = Math.max(1, Math.round(canvas.width * factor));
+      small.height = Math.max(1, Math.round(canvas.height * factor));
+      const smallContext = small.getContext('2d', { willReadFrequently: true });
+      if (!smallContext) continue;
+      smallContext.clearRect(0, 0, small.width, small.height);
+      smallContext.drawImage(canvas, 0, 0, small.width, small.height);
+      const text = jsQRCapture(small);
+      if (text) return text;
+    }
+    return '';
+  }
+  async function decodeImage(image, file) {
+    const canvas = $('#decode-canvas');
+    const maxSide = 2000;
+    const width = image.naturalWidth || image.width;
+    const height = image.naturalHeight || image.height;
+    if (!width || !height) {
+      showDecodeError('Could not read that image. Try another file.');
+      return;
+    }
+    const scale = Math.min(1, maxSide / Math.max(width, height));
+    canvas.width = Math.max(1, Math.round(width * scale));
+    canvas.height = Math.max(1, Math.round(height * scale));
+    const context = canvas.getContext('2d', { willReadFrequently: true });
+    if (!context) {
+      showDecodeError('Could not read that image. Try another file.');
+      return;
+    }
+    context.clearRect(0, 0, canvas.width, canvas.height);
+    context.drawImage(image, 0, 0, canvas.width, canvas.height);
+    let text = decodeWithJsQR(canvas);
+    if (!text && 'BarcodeDetector' in window) {
+      try {
+        const detector = new BarcodeDetector({ formats: ['qr_code'] });
+        const found = await detector.detect(canvas);
+        if (found && found.length) text = found[0].rawValue;
+      } catch (error) {
+        /* fall through to the no-code message */
+      }
+    }
+    if (text) showResult(text, file && file.name);
+    else showDecodeError('No QR code found in this image. Try a clearer or cropped image.');
+  }
+  function handleDecodeFile(file) {
+    if (!file) return;
+    if (activeType !== 'Decode QR') setType('Decode QR');
+    if (!/^image\/(png|jpeg|webp)$/.test(file.type || '')) {
+      showDecodeError('Unsupported file type. Use PNG, JPG, JPEG, or WebP.');
+      return;
+    }
+    if (decodeObjectUrl) URL.revokeObjectURL(decodeObjectUrl);
+    decodeObjectUrl = URL.createObjectURL(file);
+    const image = $('#decode-preview-img');
+    image.src = decodeObjectUrl;
+    image.alt = file.name || 'Uploaded QR image';
+    $('#decode-preview-name').textContent = file.name || 'Pasted image';
+    $('#decode-preview-sub').textContent = formatBytes(file.size);
+    $('#decode-preview').hidden = false;
+    $('#decode-dropzone').hidden = true;
+    setResultStatus('Decoding image…');
+    const probe = new Image();
+    probe.onload = () => decodeImage(probe, file);
+    probe.onerror = () => showDecodeError('Could not read that image. Try another file.');
+    probe.src = decodeObjectUrl;
+  }
+  async function copyResult() {
+    const text = $('#result-raw').value;
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      setResultStatus('Copied to clipboard.');
+    } catch (error) {
+      const area = $('#result-raw');
+      area.focus();
+      area.select();
+      try {
+        if (document.execCommand('copy')) setResultStatus('Copied to clipboard.');
+        else setResultStatus('Copy failed. Select the text and copy manually.', 'error');
+      } catch (error) {
+        setResultStatus('Copy failed. Select the text and copy manually.', 'error');
+      }
+    }
+  }
+  function openResultLink() {
+    const value = $('#result-raw').value.trim();
+    if (!/^https?:\/\//i.test(value)) return;
+    window.open(value, '_blank', 'noopener');
+  }
+  function editInGenerator() {
+    const text = $('#result-raw').value;
+    const kind = classifyQr(text);
+    if (kind === 'vCard') {
+      setType('vCard');
+      applyVCardBundle(text);
+      generate();
+      return;
+    }
+    let target = 'URL';
+    let payload = text;
+    if (kind === 'Wi-Fi') {
+      const info = parseWifiInfo(text);
+      target = 'Wi-Fi';
+      payload = [info.ssid, info.password, info.security].join('\n');
+    } else if (kind === 'Mail') {
+      const info = parseMailto(text);
+      target = 'Mail';
+      payload = [info.email, info.subject, info.body].join('\n');
+    }
+    setType(target);
+    const input = $('#qr-input');
+    if (input) input.value = payload;
+    generate();
+  }
+  function initDecodeTab() {
+    const dropzone = $('#decode-dropzone');
+    const fileInput = $('#decode-file');
+    if (!dropzone) return;
+    const choose = $('#choose-image');
+    const clear = $('#decode-clear');
+    if (choose) {
+      choose.addEventListener('click', (event) => {
+        event.stopPropagation();
+        fileInput.click();
+      });
+    }
+    dropzone.addEventListener('click', () => fileInput.click());
+    dropzone.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        fileInput.click();
+      }
+    });
+    fileInput.addEventListener('change', () => {
+      handleDecodeFile(fileInput.files && fileInput.files[0]);
+      fileInput.value = '';
+    });
+    ['dragenter', 'dragover'].forEach((name) =>
+      dropzone.addEventListener(name, (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        dropzone.classList.add('dragover');
+      }),
+    );
+    ['dragleave', 'dragend'].forEach((name) =>
+      dropzone.addEventListener(name, (event) => {
+        event.preventDefault();
+        dropzone.classList.remove('dragover');
+      }),
+    );
+    dropzone.addEventListener('drop', (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      dropzone.classList.remove('dragover');
+      handleDecodeFile(event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files[0]);
+    });
+    clear.addEventListener('click', resetDecodeUI);
+    document.addEventListener('paste', (event) => {
+      if (activeType !== 'Decode QR') return;
+      const items = event.clipboardData && event.clipboardData.items;
+      if (!items) return;
+      for (let index = 0; index < items.length; index += 1) {
+        const item = items[index];
+        if (item.type && item.type.indexOf('image/') === 0) {
+          const file = item.getAsFile();
+          if (file) {
+            event.preventDefault();
+            handleDecodeFile(file);
+          }
+          return;
+        }
+      }
+    });
+    $('#copy-text').addEventListener('click', copyResult);
+    $('#open-link').addEventListener('click', openResultLink);
+    $('#edit-generator').addEventListener('click', editInGenerator);
   }
   function valueFor(name) {
     const field = document.querySelector(`[data-vcard="${name}"]`);
@@ -585,5 +980,6 @@
       if (lastPng) generate();
     }),
   );
+  initDecodeTab();
   setType('URL');
 })();
