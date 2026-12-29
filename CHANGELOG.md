@@ -2,6 +2,10 @@
 
 All notable user-visible changes are recorded here. The newest entry must match the first item in `maker-data.js` under `changes`.
 
+## v2.8.36 — 29 Dec 2026
+
+- Viewport lock sub-tool halaman desktop >900px: `html`/`body`/`#app-view`/`.app-shell` jadi flex column `height:100vh; overflow:hidden`; header/footer `flex-shrink:0`; `.tool-card.main-card` flex 1 min-height 0 max-width 1120 overflow hidden; `.tool-head` fixed dan `.tool-body`/layout flex 1 min-height 0 overflow hidden; panel form/preview memakai `overflow-y:auto` internal (QR, PDF controls/preview, Diff output, Screenshot/Assembler kolom, FX sidebar, Convert panes). QR 901–1079 satu kolom 2 baris dengan preview stretch+scroll; `.pane` Convert min-height 341; `.diff-results` min-height 80. Fallback <=900 tetap scroll halaman normal. Divalidasi 7 route x 1440/1280/1024/901: docH = viewport, header/card/footer utuh, 0 scroll halaman; internal scrollers `scrollHeight > clientHeight`; diff 200 baris tetap terkunci. Fallback 900/390 tetap scroll normal. SW v63.
+
 ## v2.8.35 — 29 Dec 2026
 
 - Footer/card spacing: hapus fixed height dan `overflow: hidden` pada `#app-view`, `.app-shell` tool, `.app-body`, `.app-body-scroll`, dan `.tool-card`; `body` jadi flex column `min-height: 100vh`; `#app-view` `flex: 1 0 auto` + `padding-bottom: 48px`; `footer` `flex-shrink: 0` + `margin-top: auto` dan tetap `static` (bukan fixed/absolute). `.tool-card` margin bawah 0 dan `overflow: visible` agar border bawah, radius, dan shadow utuh; halaman scroll natural, bukan scroll internal.

@@ -396,3 +396,469 @@ h1:focus-visible, h1[tabindex="-1"]:focus {
   .footer-meta { justify-content: center; }
   .social-links { justify-content: center; }
 }
+
+/* Desktop >900: sub-tool pages lock to one viewport. Header/footer stay put,
+   the white card fills the remaining height, and work columns scroll internally.
+   Tablet/mobile <=900 keep normal page scroll. */
+@media (min-width: 901px) {
+  html:has(body > #app-view > .app-shell > .app-body.app-body-scroll),
+  body:has(#app-view > .app-shell > .app-body.app-body-scroll) {
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  body:has(#app-view > .app-shell > .app-body.app-body-scroll) {
+    display: flex;
+    flex-direction: column;
+  }
+
+  #app-view:has(> .app-shell > .app-body.app-body-scroll) {
+    flex: 1 1 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 0;
+  }
+
+  #app-view > header.app-header {
+    flex: 0 0 auto;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll {
+    flex: 1 1 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 20px 24px;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card.main-card,
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card {
+    flex: 1 1 0;
+    min-height: 0;
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-head {
+    flex: 0 0 auto;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body {
+    flex: 1 1 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .qr-layout,
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .convert-layout,
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .ss-layout,
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .as-layout,
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .pdf-layout,
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .currency-layout,
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .diff-layout {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .qr-layout {
+    grid-template-rows: minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .qr-main,
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .qr-layout > .preview-card {
+    min-height: 0;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .qr-main {
+    overflow-y: auto;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .qr-layout > .preview-card {
+    overflow: hidden;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .pdf-layout {
+    display: flex;
+    flex-direction: column;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .pdf-main {
+    flex: 1 1 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .pdf-columns {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .pdf-controls {
+    flex: 0 0 300px;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .pdf-results.pdf-preview-panel {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .pdf-preview {
+    min-height: 0;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .pdf-preview-panel iframe {
+    min-height: 0;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .diff-main {
+    flex: 1 1 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .diff-files,
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .diff-bar,
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .diff-status {
+    flex: 0 0 auto;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .diff-results {
+    flex: 1 1 0;
+    min-height: 80px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .diff-results-head {
+    flex: 0 0 auto;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .diff-output {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .ss-main {
+    flex: 1 1 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .ss-main > .ss-columns {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .ss-col-left,
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .ss-col-right {
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .ss-col-right > .preview-card {
+    min-height: 0;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .preview-inner img {
+    max-height: 100%;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .as-main {
+    flex: 1 1 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .as-main > .as-columns {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .as-main > * {
+    flex-shrink: 1;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .as-col-left,
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .as-col-right {
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .preview-card.as-col-right {
+    min-height: 0;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .convert-layout {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .convert-layout > .convert-main {
+    flex: 1 1 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .convert-layout > .convert-main > .panes {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .pane {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .case-buttons {
+    flex: 0 0 100%;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .currency-layout {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .sidebar {
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .workspace {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .preview-stage {
+    min-height: 0;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1079px) {
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .qr-layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .convert-layout > .convert-main > .panes {
+    overflow-y: auto;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .convert-layout > .convert-main > .panes > .pane {
+    min-height: 341px;
+  }
+}
+
+@media (min-width: 901px) {
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .qr-layout > .qr-main {
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .qr-layout > .preview-card {
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .pdf-layout {
+    display: flex;
+    flex-direction: column;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .pdf-layout > .pdf-main {
+    flex: 1 1 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .pdf-layout > .pdf-main > .pdf-columns {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .pdf-layout > .pdf-main > .pdf-columns > .pdf-controls {
+    flex: 0 0 300px;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .pdf-layout > .pdf-main > .pdf-columns > .pdf-results.pdf-preview-panel {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .pdf-layout > .pdf-main > .pdf-columns > .pdf-preview-panel iframe {
+    min-height: 0;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .diff-layout > .diff-main {
+    flex: 1 1 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .diff-layout > .diff-main > .diff-files,
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .diff-layout > .diff-main > .diff-bar,
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .diff-layout > .diff-main > .diff-status {
+    flex: 0 0 auto;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .diff-layout > .diff-main > .diff-results {
+    flex: 1 1 0;
+    min-height: 80px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .diff-layout > .diff-main > .diff-results > .diff-results-head {
+    flex: 0 0 auto;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .diff-layout > .diff-main > .diff-results > .diff-output {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .ss-layout > .ss-main {
+    flex: 1 1 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .ss-layout > .ss-main > .ss-columns {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .ss-layout > .ss-main > .ss-columns > .ss-col-left,
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .ss-layout > .ss-main > .ss-columns > .ss-col-right {
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .ss-layout > .ss-main > .ss-columns > .preview-card.ss-col-right {
+    min-height: 0;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .ss-layout > .ss-main > .ss-columns > .preview-inner img {
+    max-height: 100%;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .as-layout > .as-main {
+    flex: 1 1 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .as-layout > .as-main > .as-columns {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .as-layout > .as-main > * {
+    flex-shrink: 1;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .as-layout > .as-main > .as-columns > .as-col-left,
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .as-layout > .as-main > .as-columns > .as-col-right {
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .as-layout > .as-main > .as-columns > .preview-card.as-col-right {
+    min-height: 0;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .convert-layout > .convert-main {
+    flex: 1 1 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .convert-layout > .convert-main > .panes {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .convert-layout > .convert-main > .panes > .pane {
+    min-height: 341px;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .currency-layout > .sidebar {
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .currency-layout > .workspace {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .currency-layout > .workspace > .preview-stage {
+    min-height: 0;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1079px) {
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .qr-layout {
+    align-items: stretch;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .qr-layout > .preview-card {
+    align-self: stretch;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  #app-view > .app-shell > .app-body.app-body-scroll > .tool-card > .tool-body > .convert-layout > .convert-main > .panes {
+    overflow-y: auto;
+  }
+}
