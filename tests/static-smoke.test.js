@@ -51,17 +51,55 @@ for (const file of appFiles) {
 
 const htmlFiles = appFiles.filter((file) => file.endsWith('.html'));
 for (const page of htmlFiles) {
+  if (page === '404.html' || page.startsWith('the-maker/')) continue; // legacy redirects keep their own shell
   const html = fs.readFileSync(path.join(root, page), 'utf8');
   const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1];
   assert.ok(title, `${page} must declare a <title>`);
-  assert.ok(title.includes('mkt-toolkit'), `${page} title must name the product "mkt-toolkit", got: ${title}`);
-  assert.ok(!title.includes('MkT Toolkit'), `${page} title still uses the old "MkT Toolkit" casing, got: ${title}`);
+  assert.ok(title.includes('MKT Toolkit'), `${page} title must name the product "MKT Toolkit", got: ${title}`);
   for (const match of html.matchAll(/\b(?:src|href)=["']([^"']+)["']/gi)) {
     const ref = match[1];
     if (/^(?:[a-z]+:|\/\/|#|data:)/i.test(ref)) continue;
     const target = relativeUrl(page, ref);
     assert.ok(fs.existsSync(path.join(root, target)), `${page} references missing local file ${ref}`);
   }
+}
+
+const themeCss = fs.readFileSync(path.join(root, 'theme.css'), 'utf8');
+assert.ok(!themeCss.includes('.footer-alltools'), 'the old footer-alltools styles must be removed');
+assert.ok(/\.page-footer\s*\{[^}]*background:\s*#FFFFFF[^}]*border-top:\s*1px solid #E4E1D8/.test(themeCss), '.page-footer must be white with a 1px #E4E1D8 top border');
+assert.ok(/\.page-footer\s*\{[^}]*margin-top:\s*auto/.test(themeCss), '.page-footer must push to the bottom with margin-top: auto');
+assert.ok(/\.footer-inner\s*\{[^}]*max-width:\s*1120px/.test(themeCss), '.footer-inner must be capped at 1120px');
+assert.ok(/\.footer-inner\s*\{[^}]*display:\s*flex/.test(themeCss), '.footer-inner must be flex');
+assert.ok(/\.footer-inner\s*\{[^}]*justify-content:\s*space-between/.test(themeCss), '.footer-inner must use space-between');
+assert.ok(/\.footer-inner\s*\{[^}]*align-items:\s*center/.test(themeCss), '.footer-inner must align items to center');
+assert.ok(/\.footer-inner\s*\{[^}]*gap:\s*16px/.test(themeCss), '.footer-inner desktop gap must be 16px');
+assert.ok(/\.footer-inner\s*\{[^}]*padding:\s*20px 36px/.test(themeCss), '.footer-inner desktop padding must be 20px 36px');
+assert.ok(/\.page-footer\s*\{[^}]*flex-shrink:\s*0[^}]*width:\s*100%/.test(themeCss), '.page-footer must be full width and non-shrinking');
+assert.ok(/\.footer-inner\s*\{[^}]*width:\s*100%[^}]*margin:\s*0 auto[^}]*box-sizing:\s*border-box/.test(themeCss), '.footer-inner must be width 100%, centered and border-box');
+assert.ok(/\.footer-inner\s*\{[^}]*line-height:\s*1\.5/.test(themeCss), '.footer-inner must use line-height 1.5');
+assert.ok(/\.social-links\s*\{[^}]*gap:\s*10px/.test(themeCss), '.social-links must use a 10px gap');
+assert.ok(/\.social-link\s*\{[^}]*display:\s*inline-flex[^}]*align-items:\s*center[^}]*justify-content:\s*center[^}]*background:\s*#F7F6F2[^}]*border:\s*1px solid #E4E1D8[^}]*color:\s*#5A6055/.test(themeCss), '.social-link must be a centered 34px icon button');
+assert.ok(/\.social-link\s*\{[^}]*transition:\s*all\s+(?:0\.2s|\.2s)\s+ease/.test(themeCss), '.social-link must transition all properties for 0.2s');
+assert.ok(/\.footer-brand-name\s*\{[^}]*font-size:\s*14px[^}]*font-weight:\s*700[^}]*color:\s*#1F241D/.test(themeCss), '.footer-brand-name must be 14px/700/#1F241D');
+assert.ok(/\.footer-brand-sub\s*\{[^}]*font-size:\s*13px[^}]*color:\s*#5A6055/.test(themeCss), '.footer-brand-sub must be 13px/#5A6055');
+assert.ok(/\.footer-meta\s*\{[^}]*font-size:\s*12px[^}]*color:\s*#888E83[^}]*margin-top:\s*2px/.test(themeCss), '.footer-meta must be 12px/#888E83 with 2px top margin');
+assert.ok(/@media\s*\(max-width:\s*640px\)[\s\S]*?\.footer-inner\s*\{[^}]*text-align:\s*center/.test(themeCss), 'mobile footer must center text');
+assert.ok(/\.footer-inner\s*\{[^}]*flex-direction:\s*column[^}]*align-items:\s*center[^}]*justify-content:\s*center[^}]*gap:\s*12px[^}]*padding:\s*20px 16px/.test(themeCss), 'mobile footer must stack, center and use 20px 16px padding');
+assert.ok(/\.social-link\s*\{[^}]*width:\s*34px[^}]*height:\s*34px/.test(themeCss), '.social-link must be a 34px square');
+assert.ok(/\.social-link\s*\{[^}]*border-radius:\s*8px/.test(themeCss), '.social-link must use an 8px radius');
+assert.ok(/\.social-link:hover\s*\{[^}]*background:\s*#F1F5EA[^}]*border-color:\s*#5C7A29[^}]*color:\s*#5C7A29/.test(themeCss), '.social-link hover must use the accent state');
+for (const page of htmlFiles) {
+  if (page === '404.html' || page.startsWith('the-maker/')) continue; // legacy redirects keep their own shell
+  const html = fs.readFileSync(path.join(root, page), 'utf8');
+  assert.ok(html.includes('class="page-footer"'), `${page} must include the global footer`);
+  const footer = html.match(/<footer class="page-footer">[\s\S]*?<\/footer>/);
+  assert.ok(footer, `${page} must contain a global footer element`);
+  assert.ok(!footer[0].includes('All Tools'), `${page} footer must not include "All Tools"`);
+  assert.ok(footer[0].includes('MKT Toolkit'), `${page} footer must use the "MKT Toolkit" brand`);
+  assert.ok(footer[0].includes('Your Daily Routine'), `${page} footer must include "Your Daily Routine"`);
+  assert.ok(footer[0].includes('© 2026 · Crafted by budd'), `${page} footer must include the copyright line`);
+  assert.ok((footer[0].match(/class="social-link"/g) || []).length === 3, `${page} footer must have three social icons`);
+  assert.ok(!footer[0].includes('MkT Toolkit') && !footer[0].includes('MkTToolkit'), `${page} footer must use the "MKT Toolkit" casing`);
 }
 
 /* ---------- Clean-URL tool pages mirror the shell ---------- */

@@ -1,4 +1,4 @@
-/* MkT Toolkit — home grid builder (single source: window.MKT_APPS). */
+/* MKT Toolkit — home grid builder (single source: window.MKT_APPS). */
 (function initHomeCategories() {
   function buildGrid() {
     var appsWrap = document.querySelector('.apps-wrap');

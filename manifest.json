@@ -1,6 +1,6 @@
 {
-  "name": "MkT Toolkit",
-  "short_name": "MkT",
+  "name": "MKT Toolkit",
+  "short_name": "MKT Toolkit",
   "description": "Small, focused browser utilities for reporting, communication, and everyday workflow.",
   "start_url": "./index.html",
   "scope": "./",

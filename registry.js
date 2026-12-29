@@ -1,4 +1,4 @@
-/* MkT Toolkit — app registry: single source of truth for routes, cards, and
+/* MKT Toolkit — app registry: single source of truth for routes, cards, and
  * which stylesheets/scripts each view needs. Used by maker.js (home grid)
  * and app.js (router).
  */

@@ -2,6 +2,12 @@
 
 All notable user-visible changes are recorded here. The newest entry must match the first item in `maker-data.js` under `changes`.
 
+## v2.8.37 — 29 Dec 2026
+
+- Footer global ditulis ulang dan dipakai seragam di 9 halaman (home, 7 tool, /maker): "MKT Toolkit" 700/14px + "Your Daily Routine" 13px + "© 2026 · Crafted by budd" 12px; ikon Instagram/LinkedIn/Github di kotak 34×34 radius 8, #F7F6F2, border #E4E1D8, warna #5A6055, hover #F1F5EA/#5C7A29, transition all .2s. Inner max-width 1120, padding 20px 36px (20px 16px di <=640), flex space-between/align center/gap 16; mobile <=640 column center gap 12. Link "← All Tools" dihapus dari semua footer.
+- Penulisan brand diganti "MKT Toolkit" (huruf kapital semua + satu spasi) di <title>, meta description/OG, header/navbar, footer, README, CHANGELOG, maker-data, dan metadata PWA; dihapus varian casing lama.
+- Divalidasi di browser 9 halaman x 1440/390: footer identik, 3 ikon 34×34, 0 "All Tools", brand casing benar, CSS hover/responsive sesuai. SW v64.
+
 ## v2.8.36 — 29 Dec 2026
 
 - Viewport lock sub-tool halaman desktop >900px: `html`/`body`/`#app-view`/`.app-shell` jadi flex column `height:100vh; overflow:hidden`; header/footer `flex-shrink:0`; `.tool-card.main-card` flex 1 min-height 0 max-width 1120 overflow hidden; `.tool-head` fixed dan `.tool-body`/layout flex 1 min-height 0 overflow hidden; panel form/preview memakai `overflow-y:auto` internal (QR, PDF controls/preview, Diff output, Screenshot/Assembler kolom, FX sidebar, Convert panes). QR 901–1079 satu kolom 2 baris dengan preview stretch+scroll; `.pane` Convert min-height 341; `.diff-results` min-height 80. Fallback <=900 tetap scroll halaman normal. Divalidasi 7 route x 1440/1280/1024/901: docH = viewport, header/card/footer utuh, 0 scroll halaman; internal scrollers `scrollHeight > clientHeight`; diff 200 baris tetap terkunci. Fallback 900/390 tetap scroll normal. SW v63.
@@ -34,7 +40,7 @@ Divalidasi di browser: 3 tab, label/default vCard, auto-generate saat input dan 
 
 ## v2.8.31 — 29 Dec 2026
 
-- Footer di semua halaman dibuat konsisten dan tidak lagi tipis, mepet tepi, atau terpotong: satu markup `.page-footer > .footer-inner` dipakai di home, 7 tool, dan /maker — baris "MkT Toolkit · Your Daily Routine", "© 2026 · Crafted by budd", link "← All Tools", dan 3 tombol sosial 34×34 radius 8. `.footer-inner` max-width 1120px, margin 0 auto, padding 20px 36px (20px 20px <=640px), flex space-between/center/wrap gap 16px; `.page-footer` latar #FFFFFF, border-top 1px #E4E1D8, margin-top 48px. Tombol sosial #F7F6F2/#E4E1D8/#5A6055, hover #F1F5EA/#5C7A29, transisi .2s; <=640px menumpuk vertikal dan rata tengah. CSS footer lama di home.css (11px, padding 12-14px, ikon 28px, tooltip creator) dan theme.css dihapus supaya tidak menimpa. Divalidasi di browser 1440×900 dan 390×844 di 9 halaman: footer di dasar viewport, isi 1120px tersesat di tengah, 0 horizontal overflow, ikon 34px utuh. SW naik ke v56.
+- Footer di semua halaman dibuat konsisten dan tidak lagi tipis, mepet tepi, atau terpotong: satu markup `.page-footer > .footer-inner` dipakai di home, 7 tool, dan /maker — baris "MKT Toolkit · Your Daily Routine", "© 2026 · Crafted by budd", link "← All Tools", dan 3 tombol sosial 34×34 radius 8. `.footer-inner` max-width 1120px, margin 0 auto, padding 20px 36px (20px 20px <=640px), flex space-between/center/wrap gap 16px; `.page-footer` latar #FFFFFF, border-top 1px #E4E1D8, margin-top 48px. Tombol sosial #F7F6F2/#E4E1D8/#5A6055, hover #F1F5EA/#5C7A29, transisi .2s; <=640px menumpuk vertikal dan rata tengah. CSS footer lama di home.css (11px, padding 12-14px, ikon 28px, tooltip creator) dan theme.css dihapus supaya tidak menimpa. Divalidasi di browser 1440×900 dan 390×844 di 9 halaman: footer di dasar viewport, isi 1120px tersesat di tengah, 0 horizontal overflow, ikon 34px utuh. SW naik ke v56.
 
 ## v2.8.30 — 29 Dec 2026
 
@@ -223,7 +229,7 @@ Divalidasi di browser: 3 tab, label/default vCard, auto-generate saat input dan 
 
 ## v2.1.15 — 21 Oct 2026
 
-- Renamed the toolkit from Epsilon to MkT Toolkit across the UI, docs, and repository; the GitHub repo is now `budife/mkt-toolkit`.
+- Renamed the toolkit from Epsilon to MKT Toolkit across the UI, docs, and repository; the GitHub repo is now `budife/mkt-toolkit`.
 
 ## v2.1.14 — 29 Sep 2026
 
@@ -284,7 +290,7 @@ Divalidasi di browser: 3 tab, label/default vCard, auto-generate saat input dan 
 
 ## v2.1.0 — 13 Sep 2026
 
-- Unified all MkT Toolkit tools into one home grid without category tabs.
+- Unified all MKT Toolkit tools into one home grid without category tabs.
 - Added workflow labels and stronger hover states to make cards easier to scan and discover.
 
 ## v2.0.0 — 13 Sep 2026
@@ -488,4 +494,4 @@ Divalidasi di browser: 3 tab, label/default vCard, auto-generate saat input dan 
 
 ## v1.0.0 — 14 Aug 2026
 
-- Initial MkT Toolkit toolkit release with FX rate reporting from Counter Rate workbooks.
+- Initial MKT Toolkit release with FX rate reporting from Counter Rate workbooks.

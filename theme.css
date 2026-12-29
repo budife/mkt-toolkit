@@ -1,4 +1,4 @@
-/* MkT Toolkit — design system: tokens, base, shared components. */
+/* MKT Toolkit — design system: tokens, base, shared components. */
 :root {
   /* Palette */
   --bg: #F2F0EA;
@@ -199,7 +199,6 @@ h1:focus-visible, h1[tabindex="-1"]:focus {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
   gap: 16px;
   color: #888E83;
   font-size: 12px;
@@ -207,22 +206,22 @@ h1:focus-visible, h1[tabindex="-1"]:focus {
 }
 .footer-brand { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .footer-brand-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; margin: 0; }
-.footer-brand-name { font-size: 14px; font-weight: 600; color: #1F241D; text-decoration: none; }
+.footer-brand-name { font-size: 14px; font-weight: 700; color: #1F241D; text-decoration: none; }
 .footer-brand-name:hover { color: #5C7A29; }
 .footer-sep { color: #C9C4B4; }
 .footer-brand-sub { font-size: 13px; color: #5A6055; }
-.footer-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; }
-.footer-alltools { color: #5A6055; text-decoration: none; }
-.footer-alltools:hover { color: #5C7A29; }
+.footer-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; font-size: 12px; color: #888E83; margin-top: 2px; }
 .social-links { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .social-link {
-  display: grid; place-items: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 34px; height: 34px;
   border-radius: 8px;
   background: #F7F6F2;
   border: 1px solid #E4E1D8;
   color: #5A6055;
-  transition: background .2s ease, border-color .2s ease, color .2s ease;
+  transition: all .2s ease;
 }
 .social-link:hover { background: #F1F5EA; border-color: #5C7A29; color: #5C7A29; }
 .social-link:focus-visible { outline: 2px solid #5C7A29; outline-offset: 2px; }
@@ -391,7 +390,7 @@ h1:focus-visible, h1[tabindex="-1"]:focus {
 /* Footer — stacked and centered on small screens */
 @media (max-width: 640px) {
   .tool-card { width: auto; margin: 16px 12px 0; padding: 20px 16px; }
-  .footer-inner { flex-direction: column; text-align: center; gap: 12px; padding: 20px 16px; }
+  .footer-inner { flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 12px; padding: 20px 16px; }
   .footer-brand { align-items: center; }
   .footer-meta { justify-content: center; }
   .social-links { justify-content: center; }

@@ -1,4 +1,4 @@
-/* MkT Toolkit — SPA router: hash routes render views into #app-view and
+/* MKT Toolkit — SPA router: hash routes render views into #app-view and
  * load the view's CSS + libraries + scripts on demand. No fetch of HTML
  * fragments, so it also works from file://. */
 (function () {
@@ -125,7 +125,7 @@
       (entry.scripts || []).forEach(function (src) { loadScript(src, false); });
     }
 
-    document.title = entry ? entry.title + ' — mkt-toolkit' : 'mkt-toolkit — Your Daily Routine';
+    document.title = entry ? entry.title + ' — MKT Toolkit' : 'MKT Toolkit — Your Daily Routine';
     if (window.mktRoute) window.mktRoute('/' + key, entry, VIEWS[key]);
     if (window.MKT_ROUTE) {
       shell.querySelectorAll('a[href^="#/"]').forEach(function (anchor) {

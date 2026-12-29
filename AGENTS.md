@@ -1,16 +1,16 @@
-# AGENTS.md — MkT Toolkit Toolkit
+# AGENTS.md — MKT Toolkit
 
 > Panduan untuk AI agent / contributor yang bekerja di repo ini.
 
 ## 1. Project Overview
 
-MkT Toolkit adalah **Excel Report Studio & Toolkit** — kumpulan utilitas kecil berbasis browser tanpa build step, tanpa server, dan tanpa instalasi npm.
+MKT Toolkit adalah **Excel Report Studio & Toolkit** — kumpulan utilitas kecil berbasis browser tanpa build step, tanpa server, dan tanpa instalasi npm.
 
 - Buka `index.html` langsung di browser desktop modern.
 - Semua logic jalan client-side. Lib di-bundle offline di `libs/`.
 - Live Server (VS Code) pakai port `5501` — lihat `.vscode/settings.json:1`.
 
-Branding: MkT Toolkit, warna utama `--red: #db0011`, `--ink: #17212b`, font `Univers 45 Light` fallback `Arial`. Logo di `assets/mkt-logo.png`.
+Branding: MKT Toolkit, warna utama `--red: #db0011`, `--ink: #17212b`, font `Univers 45 Light` fallback `Arial`. Logo di `assets/mkt-logo.png`.
 
 ## 2. Struktur Proyek
 
