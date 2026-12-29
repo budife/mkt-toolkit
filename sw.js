@@ -1,5 +1,18 @@
 // Service worker: precache the whole toolkit so every tool works offline.
-const CACHE = 'mkt-toolkit-v51';
+const CACHE = 'mkt-toolkit-v52';
+
+// Re-fetch each URL bypassing the HTTP cache, then store it under the
+// canonical URL. Without this, an old cached CSS can be reinstalled into a
+// new cache name when GitHub Pages still serves a stale response.
+async function refreshCache(cache, urls) {
+  await Promise.all(urls.map(async (url) => {
+    try {
+      const response = await fetch(url, { cache: 'reload' });
+      if (response && response.ok) await cache.put(url, response);
+    } catch (e) {}
+  }));
+}
+
 // Core shell: cached immediately on install.
 const SHELL = [
   './index.html',
@@ -40,9 +53,9 @@ self.addEventListener('install', (event) => {
   // Warm the shell only. Tool assets are cached on demand so the first
   // visit does not download everything at once.
   event.waitUntil(
-    caches.open(CACHE).then((cache) =>
-      Promise.all(SHELL.map((url) => cache.add(url).catch(() => null)))
-    )
+    caches.open(CACHE).then(async (cache) => {
+      await refreshCache(cache, SHELL);
+    })
   );
   self.skipWaiting();
 });
@@ -60,9 +73,9 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('message', (event) => {
   if (event.data && event.data.type === 'precache-apps') {
     event.waitUntil(
-      caches.open(CACHE).then((cache) =>
-        Promise.all((GROUPS[event.data.group] || []).map((url) => cache.add(url).catch(() => null)))
-      )
+      caches.open(CACHE).then(async (cache) => {
+        await refreshCache(cache, GROUPS[event.data.group] || []);
+      })
     );
   }
 });

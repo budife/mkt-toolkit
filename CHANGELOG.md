@@ -2,6 +2,10 @@
 
 All notable user-visible changes are recorded here. The newest entry must match the first item in `maker-data.js` under `changes`.
 
+## v2.8.28 — 29 Dec 2026
+
+- Cache service worker naik ke v52 (dari v51). Asset statik seperti `theme.css` dan `apps/diff.css` masih tersimpan lama di cache SW v51 sehingga beberapa tab membuka CSS lama; Bandingkan File tampil tanpa dua kolom dan halaman tool tidak ikut fill viewport. SW v52 mem-precache ulang shell dan grup tool dengan `fetch(..., cache: 'reload')` sebelum menyimpan, jadi isi cache tidak lagi turun dari HTTP cache lama. Reload satu kali setelah update, lalu ulangi; offline tetap berjalan lewat cache.
+
 ## v2.8.27 — 29 Dec 2026
 
 - Perbaikan lanjutan layout tool: selector scroll internal diganti dari `:has(.app-body-scroll)` menjadi `#app-view > .app-shell:not(.home)`, jadi semua halaman tool ikut flex fill `#app-view`, termasuk Bandingkan File dan FX Rate Daily Currency yang sebelumnya tidak punya `.app-body-scroll`. Dua halaman itu sebelumnya kolaps (panel hasil Bandingkan File hanya 20px, konten tersembunyi); kini view main flex column penuh, `.app-body`/`.diff-layout`/`.app-body-scroll` bounded, scroll internal. Home tetap normal page scroll. Ditambah CSS dua kolom (Lama/Baru) untuk renderer Bandingkan File yang sebelumnya tampil inline tanpa kolom/padding/warna: `.diff-row`, `.diff-change`, `.diff-side`, `.diff-cols-head` jadi flex, `.diff-num` 34px, `.diff-cell` 13px pre-wrap, tinta untuk sisi lama/baru, state `is-empty` dipertahankan. Divalidasi di browser 1280×900 & 390×844: 9 route, 0 JS error; hasil diff dua kolom tampil. SW naik ke v51.
