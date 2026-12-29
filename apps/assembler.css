@@ -137,6 +137,12 @@
   .as-col-left, .as-col-right { width: 100%; }
   .as-col-right .preview-frame-wrap { min-height: 400px; }
 }
+@media (max-width: 640px) {
+  .as-drop-zone { width: 100%; }
+  .as-actions-row, .as-actions-row-primary, .as-actions-row-secondary { grid-template-columns: 1fr; }
+  .field-inline { flex-direction: column; align-items: stretch; gap: 4px; min-width: 0; }
+  .format-select { width: 100%; }
+}
 @media (max-width: 480px) {
   .as-actions-row-primary { grid-template-columns: 1fr; }
   .format-select { width: 100%; }

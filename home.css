@@ -194,10 +194,10 @@ h1,h2,h3,p { margin: 0; }
 /* Footer — one shared bar (styles in theme.css) */
 
 /* Responsive */
-@media (max-width: 960px) {
+@media (max-width: 900px) {
   .app-grid { grid-template-columns: repeat(2, 1fr); }
 }
-@media (max-width: 620px) {
+@media (max-width: 640px) {
   .app-grid { grid-template-columns: 1fr; }
   .home-header { padding: 14px 0; }
   .home-header-inner { flex-direction: column; gap: 12px; }

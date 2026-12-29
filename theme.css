@@ -393,7 +393,8 @@ body {
 
 /* Footer — stacked and centered on small screens */
 @media (max-width: 640px) {
-  .footer-inner { flex-direction: column; text-align: center; gap: 12px; padding: 20px 20px; }
+  .tool-card { width: auto; margin: 16px 12px; padding: 20px 16px; }
+  .footer-inner { flex-direction: column; text-align: center; gap: 12px; padding: 20px 16px; }
   .footer-brand { align-items: center; }
   .footer-meta { justify-content: center; }
   .social-links { justify-content: center; }

@@ -86,3 +86,6 @@
   .ss-col-left { width: 100%; }
   .ss-col-right { width: 100%; }
 }
+@media (max-width: 640px) {
+  .url-row { grid-template-columns: 1fr; }
+}

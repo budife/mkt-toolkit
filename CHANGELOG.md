@@ -2,6 +2,12 @@
 
 All notable user-visible changes are recorded here. The newest entry must match the first item in `maker-data.js` under `changes`.
 
+## v2.8.34 — 29 Dec 2026
+
+- Responsive layout global: kartu kerja pakai padding 20px 16px dan margin 16px 12px di <=640px; dashboard grid 3 kolom desktop -> 2 kolom <=900px -> 1 kolom <=640px; header dan search berstack di mobile; footer vertical, rata tengah, gap 12px, padding 20px 16px.
+- Semua halaman tool: layout dua kolom input/preview menumpuk <=900px (FX <=860px); /qr vCard grid satu kolom <=640px; tombol download QR tinggi minimum 44px; Bandingkan File tumpuk <=900px.
+- Divalidasi di browser 9 route x 900/860/640/390/320: 0 page horizontal overflow (root/body), grid/footer/header sesuai, diff dua kolom tampil lalu menumpuk, tombol QR 44px. SW v61.
+
 ## v2.8.33 — 29 Dec 2026
 
 - QR: hapus tab "Mail" dan "Wi-Fi"; tab kini hanya URL, vCard, dan Decode QR.

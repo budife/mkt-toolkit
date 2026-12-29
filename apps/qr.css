@@ -373,6 +373,9 @@
 .result-status.is-error { color: #B3261E; }
 
 @media (max-width: 640px) {
+  .vcard-grid { grid-template-columns: 1fr; }
+  .tool-card:has(.qr-layout) { padding: 20px 16px; }
   .result-row { grid-template-columns: 1fr; gap: 2px; }
   .result-actions button { flex: 1 1 auto; }
+  .download-row button { min-height: 44px; }
 }
