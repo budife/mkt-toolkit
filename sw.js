@@ -1,5 +1,5 @@
 // Service worker: precache the whole toolkit so every tool works offline.
-const CACHE = 'mkt-toolkit-v58';
+const CACHE = 'mkt-toolkit-v60';
 
 // Re-fetch each URL bypassing the HTTP cache, then store it under the
 // canonical URL. Without this, an old cached CSS can be reinstalled into a

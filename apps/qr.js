@@ -12,11 +12,78 @@
     WhatsApp: ['WhatsApp', 'Enter a phone number or WhatsApp link'],
     Phone: ['Phone', 'Enter a phone number'],
     SMS: ['SMS', 'Enter a phone number and message'],
-    Mail: ['Mail', 'Enter an email address'],
-    'Wi-Fi': ['Wi-Fi', 'Enter Wi-Fi details or a network link'],
   };
+  const VCARD_DEFAULTS = {
+    first: '',
+    last: '',
+    mobile: '',
+    phone: '',
+    fax: '',
+    email: '',
+    company: 'PT Bank HSBC Indonesia',
+    job: '',
+    street: '',
+    city: '',
+    zip: '',
+    state: '',
+    country: '',
+    website: 'https://www.hsbc.co.id/',
+  };
+  let vcardValues = null;
+  function vcardState() {
+    if (!vcardValues) {
+      vcardValues = {};
+      Object.keys(VCARD_DEFAULTS).forEach((key) => {
+        vcardValues[key] = VCARD_DEFAULTS[key];
+      });
+    }
+    return vcardValues;
+  }
+  function vcardAttr(value) {
+    return String(value == null ? '' : value)
+      .replace(/&/g, '&amp;')
+      .replace(/"/g, '&quot;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
+  function vCardField(name, label, wide, type) {
+    const value = vcardState()[name] || '';
+    const typeAttr = type ? ` type="${type}"` : '';
+    return (
+      `<div class="vcard-field${wide ? ' wide' : ''}">` +
+      `<label for="vcard-${name}">${label}</label>` +
+      `<input id="vcard-${name}" data-vcard="${name}"${wide ? ' class="wide"' : ''}${typeAttr} value="${vcardAttr(value)}" placeholder="${vcardAttr(label)}">` +
+      `</div>`
+    );
+  }
   function vCardForm() {
-    return `<div class="vcard-paste"><label for="vcard-bundle">Paste vCard bundle</label><textarea id="vcard-bundle" rows="5" placeholder="Paste a complete vCard here..." spellcheck="false"></textarea><div class="vcard-apply-row"><button type="button" id="vcard-apply" class="vcard-apply" disabled>Apply to fields</button><small>or press Ctrl+Enter</small></div><small>Fields below will fill automatically. You can still edit them.</small></div><div class="vcard-grid"><input data-vcard="first" placeholder="First name"><input data-vcard="last" placeholder="Last name"><input data-vcard="mobile" class="wide" placeholder="Mobile"><input data-vcard="phone" placeholder="Phone"><input data-vcard="fax" placeholder="Fax"><input data-vcard="email" class="wide" type="email" placeholder="Email"><input data-vcard="company" placeholder="Company"><input data-vcard="job" placeholder="Your job"><input data-vcard="street" class="wide" placeholder="Street"><input data-vcard="city" placeholder="City"><input data-vcard="zip" placeholder="ZIP"><input data-vcard="state" class="wide" placeholder="State"><input data-vcard="country" class="wide" placeholder="Country"><input data-vcard="website" class="wide" placeholder="Website (e.g. hsbc.co.id)"></div>`;
+    return (
+      '<div class="vcard-paste"><label for="vcard-bundle">Paste vCard bundle</label>' +
+      '<textarea id="vcard-bundle" rows="5" placeholder="Paste a complete vCard here..." spellcheck="false"></textarea>' +
+      '<div class="vcard-apply-row"><button type="button" id="vcard-apply" class="vcard-apply" disabled>Apply to fields</button><small>or press Ctrl+Enter</small></div>' +
+      '<small>Fields below will fill automatically. You can still edit them.</small></div>' +
+      '<div class="vcard-grid">' +
+      vCardField('first', 'First name') +
+      vCardField('last', 'Last name') +
+      vCardField('mobile', 'Mobile', true) +
+      vCardField('phone', 'Phone') +
+      vCardField('fax', 'Fax') +
+      vCardField('email', 'Email', true, 'email') +
+      vCardField('company', 'Company') +
+      vCardField('job', 'Your job') +
+      vCardField('street', 'Street', true) +
+      vCardField('city', 'City') +
+      vCardField('zip', 'ZIP') +
+      vCardField('state', 'State', true) +
+      vCardField('country', 'Country', true) +
+      vCardField('website', 'Website', true) +
+      '</div>'
+    );
+  }
+  function syncVCardValues() {
+    document.querySelectorAll('[data-vcard]').forEach((field) => {
+      vcardState()[field.dataset.vcard] = field.value;
+    });
   }
   function unescapeVCard(value) {
     return String(value || '')
@@ -319,7 +386,9 @@
         },
         runApply = function () {
           applyVCardBundle(area.value);
+          syncVCardValues();
           syncButton();
+          if (activeType === 'vCard') generate();
         };
       area.addEventListener('input', runApply);
       area.addEventListener('paste', function () {
@@ -336,6 +405,8 @@
       });
       applyButton.addEventListener('click', runApply);
       syncButton();
+      syncVCardValues();
+      generate();
     } else {
       setTabNotice('');
       const copy = simpleCopy[type];
@@ -737,7 +808,15 @@
       const first = valueFor('first'),
         last = valueFor('last'),
         full = [first, last].filter(Boolean).join(' ');
-      if (!full && !valueFor('mobile') && !valueFor('phone') && !valueFor('email')) return '';
+      if (
+        !full &&
+        !valueFor('mobile') &&
+        !valueFor('phone') &&
+        !valueFor('email') &&
+        !valueFor('company') &&
+        !valueFor('website')
+      )
+        return '';
       const lines = [
         'BEGIN:VCARD',
         'VERSION:3.0',
@@ -787,35 +866,9 @@
         message = parts.join(' ').trim();
       return 'smsto:' + number + (message ? '?body=' + encodeURIComponent(message) : '');
     }
-    if (activeType === 'Mail') {
-      var mail = text.split(/\n|\|/),
-        address = (mail.shift() || '').trim(),
-        subject = (mail.shift() || '').trim(),
-        body = mail.join(' ').trim();
-      return (
-        'mailto:' +
-        address +
-        (subject || body
-          ? '?' +
-            [
-              subject ? 'subject=' + encodeURIComponent(subject) : '',
-              body ? 'body=' + encodeURIComponent(body) : '',
-            ]
-              .filter(Boolean)
-              .join('&')
-          : '')
-      );
-    }
     if (activeType === 'WhatsApp') {
       var phone = text.replace(/^https?:\/\/wa\.me\//i, '').replace(/\s+/g, '');
       return /^https?:\/\//i.test(text) ? text : 'https://wa.me/' + phone;
-    }
-    if (activeType === 'Wi-Fi' && !/^WIFI:/i.test(text)) {
-      var wifi = text.split(/\n|\|/),
-        ssid = (wifi[0] || '').trim(),
-        password = (wifi[1] || '').trim(),
-        security = (wifi[2] || 'WPA').trim();
-      return 'WIFI:T:' + security + ';S:' + ssid + ';P:' + password + ';;';
     }
     return text;
   }
@@ -883,6 +936,16 @@
         }
     return canvas;
   }
+  function urlFileName(text) {
+    const cleaned = String(text || '')
+      .trim()
+      .replace(/^https?:\/\//i, '')
+      .replace(/^www\./i, '')
+      .replace(/[^a-z0-9.-]+/gi, '-')
+      .replace(/^-+|-+$/g, '')
+      .slice(0, 80);
+    return `qr-${cleaned || 'qr'}`.toLowerCase();
+  }
   function generate() {
     const text = getContent();
     if (!text) {
@@ -904,14 +967,11 @@
       if (activeType === 'vCard') {
         const first = valueFor('first'),
           last = valueFor('last');
-        lastFileName = `qr-${[first, last].filter(Boolean).join('-')}`
+        lastFileName = `qr-${[first, last].filter(Boolean).join('-') || 'vcard'}`
           .toLowerCase()
           .replace(/[^a-z0-9-]/g, '-');
       } else if (activeType === 'URL') {
-        lastFileName = `qr-${text}`
-          .toLowerCase()
-          .replace(/[^a-z0-9:/.?&=-]/g, '-')
-          .slice(0, 80);
+        lastFileName = urlFileName(text);
       } else {
         const d = new Date(),
           ts = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}-${String(d.getHours()).padStart(2, '0')}${String(d.getMinutes()).padStart(2, '0')}`;
@@ -934,6 +994,19 @@
       console.error('[QR] generation failed:', error);
       $('#qr-status').textContent = 'Could not generate this QR code. Try shorter content.';
     }
+  }
+  let generateTimer = 0;
+  function scheduleGenerate(event) {
+    if (activeType !== 'URL' && activeType !== 'vCard') return;
+    if (event && event.target && event.target.id === 'vcard-bundle') return;
+    clearTimeout(generateTimer);
+    generateTimer = setTimeout(() => {
+      if (!getContent()) {
+        resetPreview();
+        return;
+      }
+      generate();
+    }, 250);
   }
   function saveBlob(blob, name) {
     const link = document.createElement('a');
@@ -971,6 +1044,11 @@
   document
     .querySelectorAll('.type-tab')
     .forEach((button) => button.addEventListener('click', () => setType(button.dataset.type)));
+  $('#input-area').addEventListener('input', (event) => {
+    const field = event.target.closest('[data-vcard]');
+    if (field) vcardState()[field.dataset.vcard] = field.value;
+    scheduleGenerate(event);
+  });
   $('#generate').addEventListener('click', generate);
   $('#download-png').addEventListener('click', downloadPng);
   $('#download-svg').addEventListener('click', downloadSvg);

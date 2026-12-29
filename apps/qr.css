@@ -76,7 +76,7 @@
 }
 #qr-input::placeholder { color: var(--soft-muted); }
 
-/* Global form fields — every tab (URL, vCard, Mail, Wi-Fi) */
+/* Global form fields — every tab (URL, vCard) */
 #input-area input,
 #input-area textarea {
   width: 100%;
@@ -133,7 +133,10 @@
   gap: 12px;
   margin-top: 12px;
 }
-.vcard-grid input.wide { grid-column: 1 / -1; }
+.vcard-grid .vcard-field.wide { grid-column: 1 / -1; }
+#input-area .vcard-field { display: flex; flex-direction: column; min-width: 0; }
+#input-area .vcard-field label { margin: 0 0 4px; font-size: 12px; font-weight: 500; color: #5A6055; }
+#input-area .vcard-field input { margin: 0; }
 @media (max-width: 600px) {
   .vcard-grid { grid-template-columns: 1fr; }
 }

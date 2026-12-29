@@ -2,6 +2,16 @@
 
 All notable user-visible changes are recorded here. The newest entry must match the first item in `maker-data.js` under `changes`.
 
+## v2.8.33 — 29 Dec 2026
+
+- QR: hapus tab "Mail" dan "Wi-Fi"; tab kini hanya URL, vCard, dan Decode QR.
+- QR: auto-generate QR saat input URL/vCard berubah (debounce 250ms), termasuk setelah paste vCard bundle; tombol "Generate QR Code" dipindah ke atas panel preview, tepat di bawah label PREVIEW, dan tetap tersedia sebagai tombol manual.
+- QR: nama file download URL memakai domain/path tanpa protokol http(s) dan tanpa www (mis. `qr-budife.github.io-mkt-toolkit-qr.png`) dan vCard tanpa nama memakai `qr-vcard.png`.
+- QR: default vCard Company "PT Bank HSBC Indonesia" dan Website "https://www.hsbc.co.id/".
+- QR: label 12px warna #5A6055 dengan margin-bottom 4px di atas semua field vCard, sehingga tetap terlihat saat kolom terisi penuh.
+
+Divalidasi di browser: 3 tab, label/default vCard, auto-generate saat input dan paste bundle, tombol Generate di atas preview, dan nama file URL.
+
 ## v2.8.32 — 29 Dec 2026
 
 - Tab baru "Reverse QR" (decode QR) di /qr, ditambah setelah tab URL/vCard/Mail/Wi-Fi. Kolom kiri berubah dari input teks + tombol Generate menjadi dropzone gambar (drag & drop, klik "Choose Image", paste Ctrl/Cmd+V) untuk PNG/JPG/JPEG/WebP; preview 96px beserta tombol Clear/Remove dan tombol pilih ulang. Panel opsi generator (Error correction, Export size, Module shape, Module color) + tombol Generate + preview+download tersembunyi; kolom kanan menjadi panel Result: badge tipe (URL, vCard, Wi-Fi, Mail, Plain Text), ringkasan field (Nama/Telepon/Email/Perusahaan untuk vCard; SSID/Password/Security untuk Wi-Fi; Email/Subject/Body untuk Mail), kotak read-only raw teks (#F4F3EE, dashed #D5D2C8), tombol "Copy Text", tombol "Open Link ↗" hanya untuk URL, dan "Edit in Generator →" yang mengirim ke tab URL/vCard/Wi-Fi lalu generate. Decoding 100% client-side: jsQR 1.4.0 di-vendor di libs/jsqr.min.js (bukan CDN), dirender ke hidden canvas dan di-decode otomatis saat upload/paste; fallback BarcodeDetector kalau jsQR return kosong, dan resize maksimal 2000px sisi. Error rapi: "No QR code found in this image. Try a clearer or cropped image." atau "Unsupported file type...". Perpindahan tab reset state decode; JSQR dimuat lewat registry.js dan masuk cache SW v58. Perbaikan verifikasi: potong awalan `WIFI:` sebelum split field (sebelumnya field Security kosong), otomatis pindah ke tab Decode saat upload/drop/paste, dan ladder resize 90/75/50/25% agar QR 1000px tetap ter-decode. Divalidasi di browser: tab URL tetap generate, balik ke URL opsi generator kembali muncul, 0 horizontal overflow 1440×900 dan 390×844.
