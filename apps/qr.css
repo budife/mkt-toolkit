@@ -2,7 +2,7 @@
 
 /* Main work card: breathing room so title, tabs and both columns
    never touch the white card edge. The QR card is the one holding .qr-layout. */
-.tool-card:has(.qr-layout) { padding: 32px; }
+.tool-card:has(.qr-layout) { padding: 32px 36px; }
 
 .qr-layout {
   display: grid;

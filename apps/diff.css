@@ -1,12 +1,11 @@
 /* File Diff — updated to new design system */
 .diff-layout {
-  flex: 1 1 0; min-height: 0; overflow: hidden;
-  display: flex; flex-direction: column;
+  display: flex; flex-direction: column; gap: 16px;
   width: 100%;
 }
 .diff-main {
-  flex: 1 1 0; min-width: 0; min-height: 0;
-  display: flex; flex-direction: column;
+  display: flex; flex-direction: column; gap: 16px;
+  min-width: 0;
 }
 
 /* header */
@@ -24,7 +23,7 @@
 .diff-files {
   flex-shrink: 0;
   display: flex; align-items: center; gap: 16px;
-  padding: 0 28px 20px;
+  padding: 0;
   flex-wrap: wrap;
 }
 .diff-slot {
@@ -57,10 +56,10 @@
 .diff-bar {
   flex-shrink: 0;
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  padding: 12px 28px;
+  padding: 12px 16px;
   background: var(--surface-2);
-  border-top: 1px solid var(--divider);
-  border-bottom: 1px solid var(--divider);
+  border: 1px solid var(--divider);
+  border-radius: var(--r-sm);
 }
 .diff-options { display: flex; gap: 18px; flex-wrap: wrap; }
 .check-field { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 12px; cursor: pointer; }
@@ -93,8 +92,34 @@
 
 /* results */
 .diff-results {
-  flex: 1 1 0; min-height: 0; overflow: auto;
-  padding: 0 28px 28px;
+  display: flex; flex-direction: column;
+  min-height: 260px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+.diff-results-head {
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 14px 18px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--divider);
+}
+.diff-results-head .eyebrow { margin: 0 0 4px; }
+.diff-results-head h2 { font-size: 16px; }
+.diff-toolbar { display: flex; flex-wrap: wrap; gap: 8px; }
+.diff-status {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.diff-output {
+  flex: 1 1 auto;
+  min-height: 200px;
+  max-height: 46vh;
+  overflow: auto;
 }
 .diff-results-inner {
   background: var(--surface); border: 1px solid var(--line);
@@ -140,11 +165,12 @@
 }
 
 @media (max-width: 900px) {
-  .diff-files { flex-direction: column; }
+  .diff-files { flex-direction: column; align-items: stretch; }
   .diff-arrow { display: none; }
   .diff-head { flex-direction: column; align-items: flex-start; gap: 12px; padding: 16px 20px; }
-  .diff-bar { flex-direction: column; align-items: flex-start; gap: 12px; padding: 12px 20px; }
-  .diff-results { padding: 0 20px 20px; }
+  .diff-bar { flex-direction: column; align-items: flex-start; gap: 12px; padding: 12px 14px; }
+  .diff-results-head { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .diff-output { max-height: 36vh; }
 }
 /* two-column compare markup (current renderer) */
 .diff-cols-head {

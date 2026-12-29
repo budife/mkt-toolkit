@@ -7,6 +7,11 @@
   padding: 16px 18px 18px;
   gap: 16px;
 }
+.app-body.app-body-scroll {
+  display: block;
+  padding: 0 var(--gutter) 32px;
+  overflow-y: auto;
+}
 
 .sidebar {
   width: var(--sidebar-width);
@@ -162,6 +167,27 @@
 }
 .button-row { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
 
+.currency-layout {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 18px;
+  align-items: stretch;
+}
+.currency-layout .sidebar {
+  width: auto;
+  flex: none;
+  padding: 18px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  box-shadow: none;
+  overflow: visible;
+}
+.currency-layout .workspace {
+  min-height: clamp(420px, 56vh, 600px);
+  box-shadow: none;
+}
+
 .workspace {
   min-width: 0;
   flex: 1;
@@ -262,6 +288,10 @@
 
 @media (max-width: 760px) {
   .app-body { flex-direction: column; padding: 12px; gap: 12px; }
+  .app-body.app-body-scroll { padding: 0 16px 24px; }
+  .currency-layout { grid-template-columns: 1fr; }
+  .currency-layout .sidebar { padding: 16px; }
+  .currency-layout .workspace { min-height: 60vh; }
   .sidebar { width: auto; flex: 0 0 auto; }
   .workspace { height: 70vh; }
   .workspace-header { padding: 12px 16px; flex-direction: column; align-items: flex-start; gap: 4px; }
@@ -286,5 +316,5 @@
 
 /* Shared component states (compact to keep the three-token contract stable). */
 .segmented { background:var(--surface-2) }
-.segment.is-active { background:var(--surface); color:var(--matcha-dark) }
-.sidebar-actions .primary { background:var(--matcha); color:#fff }
+.segment.is-active { background:var(--surface); color:var(--accent-dark) }
+.sidebar-actions .primary { background:var(--accent); color:#fff }

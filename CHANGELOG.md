@@ -2,6 +2,10 @@
 
 All notable user-visible changes are recorded here. The newest entry must match the first item in `maker-data.js` under `changes`.
 
+## v2.8.29 — 29 Dec 2026
+
+- Treatment halaman /QR dipakai sebagai standar untuk semua sub-tool (Bandingkan File, Convert Text, FX Rate Daily Currency, PDF Merge, Template Assembler): satu kartu putih #FFFFFF di tengah, max-width 1120px, margin 32px auto, padding 32px 36px, border 1px solid #E4E1D8, radius 16px, shadow 0 8px 24px rgba(0,0,0,0.04), tanpa elemen yang menempel ke tepi kartu. Header jadi h1 + lead dengan border-bottom 1px solid #EFECE6 dan margin-bottom 24px; outline/garis hijau pada judul dihapus. Bandingkan File isinya dikemas di kartu dan status rata dengan elemen atas; Convert Text padding kartu dibuka; FX Rate sidebar + preview dikemas di kartu center dan outline hijau kotak input kosong dihapus; PDF Merge padding atas agar PREPARE DOCUMENTS tidak menempel tepi dan jarak aman di bawah tombol Download Merged PDF; Template Assembler tombol Download (Image/Header/Footer) + dropdown Format sejajar grid 3 kolom. Logika JS tidak diubah. Divalidasi di browser: kelima halaman 1 kartu, 0 horizontal overflow, h1 benar. SW di naikkan ke v53.
+
 ## v2.8.28 — 29 Dec 2026
 
 - Cache service worker naik ke v52 (dari v51). Asset statik seperti `theme.css` dan `apps/diff.css` masih tersimpan lama di cache SW v51 sehingga beberapa tab membuka CSS lama; Bandingkan File tampil tanpa dua kolom dan halaman tool tidak ikut fill viewport. SW v52 mem-precache ulang shell dan grup tool dengan `fetch(..., cache: 'reload')` sebelum menyimpan, jadi isi cache tidak lagi turun dari HTTP cache lama. Reload satu kali setelah update, lalu ulangi; offline tetap berjalan lewat cache.
