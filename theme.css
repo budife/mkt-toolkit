@@ -185,54 +185,50 @@ body {
    floor them to content so form/preview size the body and can scroll */
 .tool-body [class$="-layout"] > * { min-height: auto; }
 
-/* Page footer */
+/* Page footer — one bar across every page, aligned with the tool card */
 .page-footer {
   flex: 0 0 auto;
+  width: 100%;
+  margin-top: 48px;
+  background: #FFFFFF;
+  border-top: 1px solid #E4E1D8;
+}
+.footer-inner {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 20px 36px;
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
-  padding: 14px var(--gutter);
-  background: var(--surface);
-  border-top: 1px solid var(--line);
-  color: var(--soft-muted);
-  font-size: 11px;
+  flex-wrap: wrap;
+  gap: 16px;
+  color: #888E83;
+  font-size: 12px;
+  line-height: 1.5;
 }
-.page-footer p { margin: 0; }
-.creator-link { position: relative; color: var(--soft-muted); font-weight: 600; text-decoration: none; }
-.creator-link:hover { color: var(--accent-dark); }
-.creator-tooltip {
-  position: absolute;
-  bottom: calc(100% + 8px);
-  left: 50%;
-  transform: translateX(-50%);
-  padding: 6px 10px;
-  background: var(--ink);
-  color: var(--surface);
-  font-size: 10px;
-  font-weight: 400;
-  white-space: nowrap;
-  border-radius: 6px;
-  opacity: 0; visibility: hidden;
-  transition: opacity .15s, visibility .15s;
-  pointer-events: none;
-  z-index: 10;
-}
-.creator-tooltip::after {
-  content: ''; position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
-  border: 5px solid transparent; border-top-color: var(--ink);
-}
-.creator-link:hover .creator-tooltip { opacity: 1; visibility: visible; }
-.social-links { display: flex; gap: 8px; align-items: center; }
-.social-links a {
+.footer-brand { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.footer-brand-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; margin: 0; }
+.footer-brand-name { font-size: 14px; font-weight: 600; color: #1F241D; text-decoration: none; }
+.footer-brand-name:hover { color: #5C7A29; }
+.footer-sep { color: #C9C4B4; }
+.footer-brand-sub { font-size: 13px; color: #5A6055; }
+.footer-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; }
+.footer-alltools { color: #5A6055; text-decoration: none; }
+.footer-alltools:hover { color: #5C7A29; }
+.social-links { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.social-link {
   display: grid; place-items: center;
-  width: 28px; height: 28px;
-  border-radius: var(--r-sm);
-  background: var(--surface-2);
-  color: var(--soft-muted);
-  transition: background .15s, color .15s, transform .15s;
+  width: 34px; height: 34px;
+  border-radius: 8px;
+  background: #F7F6F2;
+  border: 1px solid #E4E1D8;
+  color: #5A6055;
+  transition: background .2s ease, border-color .2s ease, color .2s ease;
 }
-.social-links a:hover { background: var(--accent-tint); color: var(--accent-dark); transform: translateY(-1px); }
+.social-link:hover { background: #F1F5EA; border-color: #5C7A29; color: #5C7A29; }
+.social-link:focus-visible { outline: 2px solid #5C7A29; outline-offset: 2px; }
 
 /* Panels */
 .panel {
@@ -393,6 +389,12 @@ body {
   .tool-card { border-radius: 14px; max-width: 100%; }
   .tool-head { padding: 0 0 16px; margin-bottom: 20px; }
   .tool-head h1 { font-size: 22px; }
-  .page-footer { flex-direction: column; text-align: center; gap: 10px; padding: 12px 16px; }
-  .page-footer .social-links { justify-content: center; }
+}
+
+/* Footer — stacked and centered on small screens */
+@media (max-width: 640px) {
+  .footer-inner { flex-direction: column; text-align: center; gap: 12px; padding: 20px 20px; }
+  .footer-brand { align-items: center; }
+  .footer-meta { justify-content: center; }
+  .social-links { justify-content: center; }
 }

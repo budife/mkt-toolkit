@@ -93,16 +93,7 @@
 #change-search:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px rgba(92,122,41,.14); }
 #change-search::placeholder { color: var(--soft-muted); }
 
-.page-footer {
-  flex: 0 0 auto;
-  display: flex; align-items: center; justify-content: center;
-  padding: 14px var(--gutter);
-  background: var(--surface);
-  border-top: 1px solid var(--line);
-  color: var(--soft-muted); font-size: 11px;
-}
-.page-footer a { color: var(--soft-muted); text-decoration: none; font-weight: 600; }
-.page-footer a:hover { color: var(--accent-dark); }
+/* Footer lives in theme.css (shared markup across all pages) */
 
 @media (max-width: 760px) {
   .maker-page-main { padding: 24px 18px; }

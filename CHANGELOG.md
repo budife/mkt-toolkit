@@ -2,6 +2,10 @@
 
 All notable user-visible changes are recorded here. The newest entry must match the first item in `maker-data.js` under `changes`.
 
+## v2.8.31 — 29 Dec 2026
+
+- Footer di semua halaman dibuat konsisten dan tidak lagi tipis, mepet tepi, atau terpotong: satu markup `.page-footer > .footer-inner` dipakai di home, 7 tool, dan /maker — baris "MkT Toolkit · Your Daily Routine", "© 2026 · Crafted by budd", link "← All Tools", dan 3 tombol sosial 34×34 radius 8. `.footer-inner` max-width 1120px, margin 0 auto, padding 20px 36px (20px 20px <=640px), flex space-between/center/wrap gap 16px; `.page-footer` latar #FFFFFF, border-top 1px #E4E1D8, margin-top 48px. Tombol sosial #F7F6F2/#E4E1D8/#5A6055, hover #F1F5EA/#5C7A29, transisi .2s; <=640px menumpuk vertikal dan rata tengah. CSS footer lama di home.css (11px, padding 12-14px, ikon 28px, tooltip creator) dan theme.css dihapus supaya tidak menimpa. Divalidasi di browser 1440×900 dan 390×844 di 9 halaman: footer di dasar viewport, isi 1120px tersesat di tengah, 0 horizontal overflow, ikon 34px utuh. SW naik ke v56.
+
 ## v2.8.30 — 29 Dec 2026
 
 - Perbaikan halaman Template Assembler: kartu kerja disamakan dengan standar /QR — padding 32px 36px, max-width 1120px, margin 32px auto, box-sizing border-box — sehingga judul, subjudul, kotak upload, dan panel preview tidak menempel tepi kartu dan kartu tetap di tengah horizontal. Deretan tombol Download dirapikan: baris 1 = tombol Download Image (primary, memakai sisa lebar) + label Format + dropdown PNG/JPG sejajar (grid `minmax(0,1fr) auto`); baris 2 = Download Header dan Download Footer dua kolom sama besar dengan gap 8px dan tinggi/padding sama (36px). Jarak bawah tombol 16px + padding kartu 32px sebelum tepi bawah kartu. Di <=480px tombol Download Image menumpuk penuh di atas dropdown Format (dropdown lebar penuh), sedangkan Download Header/Footer tetap dua kolom 50%-50%. Divalidasi di browser 1280, 1440, 1024, dan 390px: baris, ukuran, dan kolom sesuai; 0 horizontal overflow; tidak ada konten yang menempel tepi. Garis di bawah judul tetap 1px #EFECE6 seperti /qr (garis hijau memang sudah dihapus di v2.8.29 untuk semua halaman). SW naik ke v54.

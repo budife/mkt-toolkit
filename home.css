@@ -191,45 +191,7 @@ h1,h2,h3,p { margin: 0; }
   text-align: center; color: var(--soft-muted); font-size: 13px; padding: 40px 0;
 }
 
-/* Footer — aligned with header/grid */
-.page-footer {
-  flex: 0 0 auto;
-  background: var(--surface); border-top: 1px solid var(--line);
-  color: var(--soft-muted); font-size: 11px;
-  width: 100%; box-sizing: border-box;
-  padding: 0;
-}
-.footer-inner {
-  display: flex; align-items: center; justify-content: space-between; gap: 20px;
-  padding: 12px 24px;
-  width: 100%;
-  max-width: 1120px;
-  margin: 0 auto;
-  box-sizing: border-box;
-}
-.footer-inner p { margin: 0; }
-.footer-inner .social-links { display: flex; gap: 6px; align-items: center; }
-.creator-link { position: relative; color: var(--soft-muted); font-weight: 600; text-decoration: none; }
-.creator-link:hover { color: var(--accent-dark); }
-.creator-tooltip {
-  position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%);
-  padding: 6px 10px; background: var(--ink); color: var(--surface);
-  font-size: 10px; font-weight: 400; white-space: nowrap; border-radius: 6px;
-  opacity: 0; visibility: hidden; transition: opacity .15s; z-index: 10; pointer-events: none;
-}
-.creator-tooltip::after {
-  content: ''; position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
-  border: 5px solid transparent; border-top-color: var(--ink);
-}
-.creator-link:hover .creator-tooltip { opacity: 1; visibility: visible; }
-.social-links { display: flex; gap: 6px; align-items: center; }
-.social-links a {
-  display: grid; place-items: center;
-  width: 28px; height: 28px; border-radius: var(--r-sm);
-  background: var(--surface-2); color: var(--soft-muted);
-  transition: background .15s, color .15s;
-}
-.social-links a:hover { background: var(--accent-tint); color: var(--accent-dark); }
+/* Footer — one shared bar (styles in theme.css) */
 
 /* Responsive */
 @media (max-width: 960px) {
@@ -242,8 +204,5 @@ h1,h2,h3,p { margin: 0; }
   .home-search { max-width: 100%; }
   .home-logo { width: 40px; height: 40px; }
   .apps-wrap { padding: 16px 0 20px; }
-  .page-footer { padding: 0; }
-  .footer-inner { flex-direction: column; text-align: center; gap: 8px; padding: 10px 16px; }
-  .footer-inner .social-links { justify-content: center; }
   .home-header > .home-header-inner > .filter-pills { flex: 0 0 auto; width: 100%; }
 }
