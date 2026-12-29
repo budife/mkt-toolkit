@@ -2,13 +2,19 @@
 
 All notable user-visible changes are recorded here. The newest entry must match the first item in `maker-data.js` under `changes`.
 
-## v2.8.25 — 28 Dec 2026
+## v2.8.27 — 29 Dec 2026
 
-- Perbaikan tab vCard di halaman QR (/qr): styling form kini global di dalam `#input-area`, jadi semua tab (URL, vCard, Mail, Wi-Fi) konsisten — input/textarea (text/email/tel/url/password) pakai lebar penuh, border-box, padding 10px 12px, latar #FAF9F6, border #DCD9D0, radius 8px, font 14px, warna #1F241D, fokus ring olive #5C7A29; label di atas input (block, 13px, 500, #5A6055). Area paste vCard di susun vertikal (label > textarea min-height 90px > tombol "Apply to fields" secondary #F7F6F2/#DCD9D0 + teks "or press Ctrl+Enter"). Grid field vCard pakai CSS Grid 2 kolom (gap 12px, 1 kolom di mobile) dan Website span penuh (`grid-column: 1 / -1`). Mail dan Wi-Fi ikut konsisten, tanpa kontrol default browser. SW naik ke v49.
+- Perbaikan lanjutan layout tool: selector scroll internal diganti dari `:has(.app-body-scroll)` menjadi `#app-view > .app-shell:not(.home)`, jadi semua halaman tool ikut flex fill `#app-view`, termasuk Bandingkan File dan FX Rate Daily Currency yang sebelumnya tidak punya `.app-body-scroll`. Dua halaman itu sebelumnya kolaps (panel hasil Bandingkan File hanya 20px, konten tersembunyi); kini view main flex column penuh, `.app-body`/`.diff-layout`/`.app-body-scroll` bounded, scroll internal. Home tetap normal page scroll. Ditambah CSS dua kolom (Lama/Baru) untuk renderer Bandingkan File yang sebelumnya tampil inline tanpa kolom/padding/warna: `.diff-row`, `.diff-change`, `.diff-side`, `.diff-cols-head` jadi flex, `.diff-num` 34px, `.diff-cell` 13px pre-wrap, tinta untuk sisi lama/baru, state `is-empty` dipertahankan. Divalidasi di browser 1280×900 & 390×844: 9 route, 0 JS error; hasil diff dua kolom tampil. SW naik ke v51.
+
 
 ## v2.8.26 — 28 Dec 2026
 
 - Perbaikan scroll halaman tool (QR, Convert, Assembler, PDF Merge, Screenshot): sebelumnya konten melebihi viewport terkunci di atas dan tidak bisa di-scroll karena struktur ganda main.app-shell (app view & view main) dengan #app-view overflow hidden; #app-view > .app-shell (view main) tidak di-enforcing tinggi sehingga .app-body-scroll tidak bisa bounded. Kini view main dijadikan flex column yang mengisi #app-view (simulasi stacked flex), .app-body-scroll jadi area scroll internal dengan flex: 1 1 0; min-height: 0; overflow-y: auto, dan .tool-card dibuat flex: 0 0 auto agar konten tidak terpotong oleh container scroll. Scroll internal viewport-first dan tidak ada scroll halaman penuh. Home view tidak terdampak karena tidak punya .app-body-scroll. SW naik ke v50.
+
+
+## v2.8.25 — 28 Dec 2026
+
+- Perbaikan tab vCard di halaman QR (/qr): styling form kini global di dalam `#input-area`, jadi semua tab (URL, vCard, Mail, Wi-Fi) konsisten — input/textarea (text/email/tel/url/password) pakai lebar penuh, border-box, padding 10px 12px, latar #FAF9F6, border #DCD9D0, radius 8px, font 14px, warna #1F241D, fokus ring olive #5C7A29; label di atas input (block, 13px, 500, #5A6055). Area paste vCard di susun vertikal (label > textarea min-height 90px > tombol "Apply to fields" secondary #F7F6F2/#DCD9D0 + teks "or press Ctrl+Enter"). Grid field vCard pakai CSS Grid 2 kolom (gap 12px, 1 kolom di mobile) dan Website span penuh (`grid-column: 1 / -1`). Mail dan Wi-Fi ikut konsisten, tanpa kontrol default browser. SW naik ke v49.
 
 ## v2.8.24 — 28 Dec 2026
 

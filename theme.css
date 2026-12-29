@@ -78,8 +78,8 @@ body {
   overflow: hidden;
 }
 /* Tool view main (direct child of #app-view) fills #app-view and scrolls internally.
-   Only matches tool pages that have .app-body-scroll (not home/maker). */
-#app-view > .app-shell:has(.app-body-scroll) {
+   All tool views share this; home (.home) keeps normal page scroll; maker page is not .app-shell. */
+#app-view > .app-shell:not(.home) {
   display: flex;
   flex-direction: column;
   flex: 1 1 0;
