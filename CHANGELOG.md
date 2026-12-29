@@ -2,6 +2,12 @@
 
 All notable user-visible changes are recorded here. The newest entry must match the first item in `maker-data.js` under `changes`.
 
+## v2.8.35 — 29 Dec 2026
+
+- Footer/card spacing: hapus fixed height dan `overflow: hidden` pada `#app-view`, `.app-shell` tool, `.app-body`, `.app-body-scroll`, dan `.tool-card`; `body` jadi flex column `min-height: 100vh`; `#app-view` `flex: 1 0 auto` + `padding-bottom: 48px`; `footer` `flex-shrink: 0` + `margin-top: auto` dan tetap `static` (bukan fixed/absolute). `.tool-card` margin bawah 0 dan `overflow: visible` agar border bawah, radius, dan shadow utuh; halaman scroll natural, bukan scroll internal.
+- Home dan `/maker` ikut: `.home`/`.apps-wrap` tidak lagi `height: 100%`/collapse, `.maker-page`/`.maker-page-main`/`.maker-change-scroll` memanjang; footer selalu setelah card dengan gap 48px.
+- Divalidasi 9 halaman x 1440/390/320: gap card-footer 48px, footer static, card `overflow: visible`, 0 horizontal scroll. QR/PDF/Screenshot visual dicek: border bawah/radius/shadow utuh, gap 48–49px. SW v62.
+
 ## v2.8.34 — 29 Dec 2026
 
 - Responsive layout global: kartu kerja pakai padding 20px 16px dan margin 16px 12px di <=640px; dashboard grid 3 kolom desktop -> 2 kolom <=900px -> 1 kolom <=640px; header dan search berstack di mobile; footer vertical, rata tengah, gap 12px, padding 20px 16px.
