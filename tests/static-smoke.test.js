@@ -132,8 +132,8 @@ assert.ok(!currencyPage.includes('Generate Preview — '), 'orientation toggle r
 assert.ok(currencyScript.includes("'#download-both-button'"), 'download-both button must be wired');
 assert.ok(currencyScript.includes("'#orientation-vertical'"), 'vertical orientation tab must be wired');
 assert.ok(/\.segmented\s*\{([^}]*?)background:\s*var\(--surface-2\)/.test(currencyStyles), 'orientation toggle must use the surface-2 pill container');
-assert.ok(/\.segment\.is-active \{[^}]*background:var\(--surface\)[^}]*color:var\(--matcha-dark\)/.test(currencyStyles), 'active tab must be white with matcha green text');
-assert.ok(/\.sidebar-actions \.primary \{[^}]*background:var\(--matcha\)/.test(currencyStyles), 'primary action must use matcha green');
+assert.ok(/\.segment\.is-active \{[^}]*background:var\(--surface\)[^}]*color:var\(--accent-dark\)/.test(currencyStyles), 'active tab must be white with accent green text');
+assert.ok(/\.sidebar-actions \.primary \{[^}]*background:var\(--accent\)/.test(currencyStyles), 'primary action must use accent green');
 
 const diff = registry.find((entry) => entry.key === 'diff');
 assert.ok(diff, 'registry must include the File Diff tool');

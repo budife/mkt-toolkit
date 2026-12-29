@@ -40,8 +40,9 @@
   box-shadow: 0 0 0 3px rgba(92,122,41,.14);
 }
 
-.url-row { display: flex; gap: 10px; }
-.url-row input { flex: 1; }
+.url-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.url-row > .capture-btn, .url-row > .download-btn { width: 100%; }
+.url-row > input { grid-column: 1 / -1; min-width: 0; }
 .capture-btn, .download-btn {
   height: var(--ctl); padding: 0 16px; border-radius: var(--r-sm);
   border: 1px solid var(--line); background: var(--surface);
