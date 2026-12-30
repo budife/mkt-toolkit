@@ -762,6 +762,16 @@
 .diff-results.is-fullscreen .diff-summary {
   flex-shrink: 0;
 }
+.diff-results.is-fullscreen .diff-results-head {
+  padding: 10px 16px;
+}
+.diff-results.is-fullscreen .diff-toolbar {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+}
+.diff-results.is-fullscreen .diff-summary {
+  display: none;
+}
 .diff-results.is-fullscreen #diff-output {
   display: flex;
   flex-direction: column;
@@ -779,7 +789,51 @@
 .diff-results.is-fullscreen .diff-visual-columns,
 .diff-results.is-fullscreen .docx-change-row,
 .diff-results.is-fullscreen .diff-image-panes {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  align-items: stretch !important;
+}
+.diff-results.is-fullscreen .diff-visual-pane,
+.diff-results.is-fullscreen .docx-columns .diff-visual-pane {
+  width: 50% !important;
+  min-width: 0 !important;
+}
+.diff-results.is-fullscreen #diff-visual-pane {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+}
+.diff-results.is-fullscreen #diff-visual-pane > .diff-visual-toolbar {
+  flex-shrink: 0;
+}
+.diff-results.is-fullscreen #diff-visual-pane > .diff-visual-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+}
+.diff-results.is-fullscreen #diff-visual-pane > .diff-image-stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+}
+.diff-results.is-fullscreen .diff-image-panes {
+  height: 100%;
   align-items: stretch;
+}
+.diff-results.is-fullscreen .diff-image-pane {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.diff-results.is-fullscreen .diff-image-pane > img {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
 }
 .diff-results.is-fullscreen .diff-visual-pane,
 .diff-results.is-fullscreen .docx-columns .diff-visual-pane {

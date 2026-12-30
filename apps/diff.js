@@ -461,10 +461,10 @@
     label.classList.add('has-file');
     if (side === 'old') { state.oldFile = file; state.oldName = file.name; }
     else { state.newFile = file; state.newName = file.name; }
-    if (state.oldFile && state.newFile) runCompare();
+    if (state.oldFile && state.newFile) runCompare(false);
   }
 
-  function runCompare() {
+  function runCompare(shouldCollapse) {
     if (!state.oldFile || !state.newFile) return;
     setStatus('Membandingkan file…');
     els.compare.disabled = true;
@@ -514,7 +514,7 @@
       els.download.disabled = !hasText;
       els.copy.disabled = !hasText;
       els.fullscreen.disabled = false;
-      collapseControls();
+      if (shouldCollapse === true) collapseControls();
 
       if (bothVisual) {
         setStatus('Selesai: bandingkan visual, atau pilih Text Diff untuk teks.');
@@ -654,7 +654,7 @@
     bindDropzone('old', $('diff-old'));
     bindDropzone('new', $('diff-new'));
 
-    els.compare.addEventListener('click', runCompare);
+    els.compare.addEventListener('click', function () { runCompare(true); });
     $('diff-reset').addEventListener('click', reset);
     els.download.addEventListener('click', downloadReport);
     els.copy.addEventListener('click', copyReport);
@@ -663,7 +663,7 @@
     els.visualTab.addEventListener('click', function () { setMode('visual'); });
 
     els.expand.addEventListener('click', toggleControls);
-    els.rerun.addEventListener('click', function () { if (state.oldFile && state.newFile) runCompare(); else expandControls(); });
+    els.rerun.addEventListener('click', function () { if (state.oldFile && state.newFile) runCompare(true); else expandControls(); });
     els.clearCompact.addEventListener('click', reset);
     els.fullscreen.addEventListener('click', toggleFullscreen);
     document.addEventListener('keydown', function (event) {
