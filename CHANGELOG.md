@@ -2,6 +2,12 @@
 
 All notable user-visible changes are recorded here. The newest entry must match the first item in `maker-data.js` under `changes`.
 
+## v2.8.40 — 30 Dec 2026
+
+- Bandingkan File: setelah Compare selesai, upload Old/New dan bar opsi otomatis dirapatkan jadi bar compact satu baris dengan `[Old] nama` vs `[New] nama`, tombol "Ubah File ▾"/"Expand", "Compare Ulang", dan "Clear". Panel RESULT naik ke atas dan mendapat ruang vertikal lebih luas.
+- Tambahan tombol "Fullscreen" (⛶) di panel RESULT. Mode fullscreen memakai `position: fixed; inset: 0; z-index: 9999; height: 100vh; width: 100vw; border-radius: 0; background: #FFFFFF`; header/tabs/ringkasan tetap flex-shrink 0 dan area perbandingan flex 1/min-height 0/overflow auto. Keluar dengan tombol Exit Fullscreen atau Esc.
+- Divalidasi di headless Chrome: upload 2 file text, Compare -> controls hidden true, compact hidden false, fullscreen enabled; fullscreen position fixed/inset 0/z-index 9999, Esc keluar dan label kembali Fullscreen, expand controls -> controls hidden false/compact hidden true/aria-expanded true. `node --check` lulus. SW v68.
+
 ## v2.8.39 — 30 Dec 2026
 
 - Perbaikan Bandingkan File: kotak visual PDF kini dipaint langsung setelah kolom lama/baru ditempatkan, bukan lewat `requestAnimationFrame`, sehingga kotak tetap muncul dan tidak tertunda. PDF dirender dengan `intent:'print'`; text layer PDF opsional dan skalanya disinkronkan dengan canvas.

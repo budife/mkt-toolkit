@@ -45,6 +45,63 @@
     els.status.classList.toggle('is-error', !!isError);
   }
 
+  function syncCompactNames() {
+    if (!els.compactOld || !els.compactNew) return;
+    els.compactOld.textContent = state.oldName || '';
+    els.compactNew.textContent = state.newName || '';
+  }
+
+  function collapseControls() {
+    if (!els.controls || !els.compact) return;
+    if (!state.oldFile || !state.newFile) return;
+    syncCompactNames();
+    els.controls.hidden = true;
+    els.compact.hidden = false;
+    if (els.expand) {
+      els.expand.textContent = 'Ubah File ▾';
+      els.expand.setAttribute('aria-expanded', 'false');
+    }
+  }
+
+  function expandControls() {
+    if (!els.controls || !els.compact) return;
+    els.controls.hidden = false;
+    els.compact.hidden = true;
+    if (els.expand) {
+      els.expand.textContent = 'Expand';
+      els.expand.setAttribute('aria-expanded', 'true');
+    }
+  }
+
+  function toggleControls() {
+    if (!els.controls || !els.compact) return;
+    if (!els.controls.hidden) collapseControls();
+    else expandControls();
+  }
+
+  function enterFullscreen() {
+    if (!els.results || !els.fullscreen) return;
+    if (els.results.classList.contains('is-fullscreen')) return;
+    els.results.classList.add('is-fullscreen');
+    els.fullscreen.setAttribute('aria-pressed', 'true');
+    els.fullscreen.textContent = '⛶ Exit Fullscreen';
+    els.fullscreen.title = 'Keluar dari layar penuh (Esc)';
+  }
+
+  function exitFullscreen() {
+    if (!els.results || !els.fullscreen) return;
+    els.results.classList.remove('is-fullscreen');
+    els.fullscreen.setAttribute('aria-pressed', 'false');
+    els.fullscreen.textContent = '⛶ Fullscreen';
+    els.fullscreen.title = 'Layar penuh hasil';
+  }
+
+  function toggleFullscreen() {
+    if (!els.results || !els.fullscreen) return;
+    if (els.results.classList.contains('is-fullscreen')) exitFullscreen();
+    else enterFullscreen();
+  }
+
   function loadLibrary(src) {
     if (window.MKT_LOAD_LIB) return window.MKT_LOAD_LIB(src);
     return Promise.resolve();
@@ -456,6 +513,8 @@
       els.compare.disabled = false;
       els.download.disabled = !hasText;
       els.copy.disabled = !hasText;
+      els.fullscreen.disabled = false;
+      collapseControls();
 
       if (bothVisual) {
         setStatus('Selesai: bandingkan visual, atau pilih Text Diff untuk teks.');
@@ -472,6 +531,8 @@
       els.compare.disabled = false;
       els.download.disabled = true;
       els.copy.disabled = true;
+      if (els.fullscreen) els.fullscreen.disabled = true;
+      expandControls();
       clearOutput();
       renderEmpty(error && error.message ? error.message : 'Gagal membandingkan file.');
       setStatus('Perbandingan gagal: ' + (error && error.message ? error.message : error), true);
@@ -479,6 +540,8 @@
   }
 
   function reset() {
+    if (els.results && els.results.classList.contains('is-fullscreen')) exitFullscreen();
+    if (els.fullscreen) els.fullscreen.disabled = true;
     state.oldFile = null;
     state.newFile = null;
     state.result = null;
@@ -503,6 +566,7 @@
     els.compare.disabled = true;
     els.download.disabled = true;
     els.copy.disabled = true;
+    expandControls();
     setStatus('Tambahkan kedua file untuk mulai.');
   }
 
@@ -568,6 +632,15 @@
       visualPane: $('diff-visual-pane'),
       textTab: $('diff-text-tab'),
       visualTab: $('diff-visual-tab'),
+      controls: $('diff-file-controls'),
+      compact: $('diff-compact'),
+      compactOld: $('diff-compact-old'),
+      compactNew: $('diff-compact-new'),
+      expand: $('diff-expand'),
+      rerun: $('diff-rerun'),
+      clearCompact: $('diff-clear-compact'),
+      results: $('diff-results'),
+      fullscreen: $('diff-fullscreen'),
       widthToggle: $('diff-width-toggle'),
       status: $('diff-status'),
       compare: $('diff-compare'),
@@ -588,6 +661,17 @@
 
     els.textTab.addEventListener('click', function () { setMode('text'); });
     els.visualTab.addEventListener('click', function () { setMode('visual'); });
+
+    els.expand.addEventListener('click', toggleControls);
+    els.rerun.addEventListener('click', function () { if (state.oldFile && state.newFile) runCompare(); else expandControls(); });
+    els.clearCompact.addEventListener('click', reset);
+    els.fullscreen.addEventListener('click', toggleFullscreen);
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && els.results && els.results.classList.contains('is-fullscreen')) {
+        event.preventDefault();
+        exitFullscreen();
+      }
+    });
 
     if (els.widthToggle) {
       els.widthToggle.addEventListener('click', function () {
