@@ -2,6 +2,12 @@
 
 All notable user-visible changes are recorded here. The newest entry must match the first item in `maker-data.js` under `changes`.
 
+## v2.8.39 — 30 Dec 2026
+
+- Perbaikan Bandingkan File: kotak visual PDF kini dipaint langsung setelah kolom lama/baru ditempatkan, bukan lewat `requestAnimationFrame`, sehingga kotak tetap muncul dan tidak tertunda. PDF dirender dengan `intent:'print'`; text layer PDF opsional dan skalanya disinkronkan dengan canvas.
+- Kotak beda difilter per cluster (minimal 16 px beda, maks 200 kotak per halaman); PDF 1 vs 2 halaman menampilkan missing page dengan benar. Tombol Compact/Full Width kini juga menyesuaikan class card dan label.
+- Divalidasi di headless Chrome: simple vs simple2 44 kotak/2 halaman, identik 0 kotak, 2 vs 2 16 kotak, 1 vs 2 30 kotak + 1 missing, Text Diff 13 baris. `node --check` dan static smoke lulus. SW v67.
+
 ## v2.8.38 — 30 Dec 2026
 
 - Bandingkan File kini punya tampilan visual asli untuk PDF, DOCX, dan gambar, bukan jatuh ke Text Diff. PDF dirender 2 halaman dengan dua kolom lama/baru dan kotak perbedaan; DOCX dipecah per blok dengan hanya baris lama di kolom lama dan baris baru di kolom baru; gambar memakai side-by-side, overlay difference, dan slider drag. Ringkasan sekarang tampil di atas hasil dengan chip baris + meta format, tombol Compact/Full Width, dan tab Visual Compare aktif.

@@ -594,8 +594,13 @@
         var compact = els.widthToggle.getAttribute('aria-pressed') !== 'true';
         els.widthToggle.setAttribute('aria-pressed', compact ? 'true' : 'false');
         els.widthToggle.textContent = compact ? 'Full Width' : 'Compact';
+        els.widthToggle.title = compact ? 'Tampilkan layout penuh' : 'Tampilkan layout compact';
         var page = document.querySelector('.diff-page');
-        if (page) page.classList.toggle('is-compact', compact);
+        if (page) {
+          page.classList.toggle('is-compact', compact);
+          var card = page.querySelector('.main-card');
+          if (card) card.classList.toggle('is-compact', compact);
+        }
       });
     }
   }

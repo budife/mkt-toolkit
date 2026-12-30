@@ -128,15 +128,20 @@
         renderPdfPageCanvas(pages[0], scale),
         renderPdfPageCanvas(pages[1], scale)
       ]).then(function (canvases) {
-        var oldSection = pdfSection(pageNumber, oldTotal, canvases[0], 'old');
-        var newSection = pdfSection(pageNumber, newTotal, canvases[1], 'new');
-        var boxes = diffBoxes(canvases[0], canvases[1]);
+        var oldSection = pdfSection(pageNumber, oldTotal, canvases[0], 'old', pages[0]);
+        var newSection = pdfSection(pageNumber, newTotal, canvases[1], 'new', pages[1]);
+        var diff = diffBoxes(canvases[0], canvases[1]);
         oldSide.appendChild(oldSection.section);
         newSide.appendChild(newSection.section);
-        requestAnimationFrame(function () {
-          paintBoxes(oldSection.overlay, boxes, 'old');
-          paintBoxes(newSection.overlay, boxes, 'new');
-        });
+        var layerTasks = [
+          renderPdfTextLayer(oldSection.page, oldSection.canvas, oldSection.textLayer),
+          renderPdfTextLayer(newSection.page, newSection.canvas, newSection.textLayer)
+        ];
+        if (!diff.identical && diff.boxes.length) {
+          paintBoxes(oldSection.overlay, diff.boxes, 'old');
+          paintBoxes(newSection.overlay, diff.boxes, 'new');
+        }
+        return Promise.all(layerTasks);
       });
     });
   }
@@ -147,20 +152,22 @@
     canvas.width = Math.max(1, Math.ceil(viewport.width));
     canvas.height = Math.max(1, Math.ceil(viewport.height));
     canvas.className = 'pdf-canvas';
-    return page.render({ canvasContext: canvas.getContext('2d'), viewport: viewport }).promise.then(function () {
+    return page.render({ canvasContext: canvas.getContext('2d'), viewport: viewport, intent: 'print' }).promise.then(function () {
       return canvas;
     });
   }
 
-  function pdfSection(pageNumber, total, canvas, side) {
+  function pdfSection(pageNumber, total, canvas, side, page) {
     var section = el('section', 'pdf-page');
     section.appendChild(el('div', 'pdf-page-head', 'Halaman ' + pageNumber + ' dari ' + total));
     var wrap = el('div', 'pdf-canvas-wrap');
     wrap.appendChild(canvas);
     var overlay = el('div', 'pdf-overlay ' + side);
     wrap.appendChild(overlay);
+    var textLayer = el('div', 'pdf-text-layer');
+    wrap.appendChild(textLayer);
     section.appendChild(wrap);
-    return { section: section, overlay: overlay };
+    return { section: section, overlay: overlay, textLayer: textLayer, page: page, canvas: canvas };
   }
 
   function pdfMissingSection(pageNumber, total, otherTotal) {
@@ -168,6 +175,35 @@
     section.appendChild(el('div', 'pdf-page-head', 'Halaman ' + pageNumber + ' dari ' + total));
     section.appendChild(el('div', 'diff-visual-missing', 'Halaman ini tidak ada pada dokumen ' + (otherTotal > total ? 'yang lain' : 'dua dokumen') + '.'));
     return section;
+  }
+
+  function syncPdfTextLayerScale(page, canvas, textLayer) {
+    var rect = canvas.getBoundingClientRect();
+    var width = rect.width;
+    if (!width) return false;
+    var pageWidth = page.getViewport({ scale: 1 }).width;
+    var scale = width / pageWidth;
+    textLayer.style.setProperty('--scale-factor', String(scale));
+    return true;
+  }
+
+  function renderPdfTextLayer(page, canvas, textLayer) {
+    if (!page || !canvas || !textLayer) return Promise.resolve();
+    if (!syncPdfTextLayerScale(page, canvas, textLayer)) return Promise.resolve();
+    if (window.ResizeObserver && !canvas._pdfTextLayerScaleObserver) {
+      var observer = new ResizeObserver(function () {
+        syncPdfTextLayerScale(page, canvas, textLayer);
+      });
+      observer.observe(canvas);
+      canvas._pdfTextLayerScaleObserver = observer;
+    }
+    return page.getTextContent().then(function (textContent) {
+      return window.pdfjsLib.renderTextLayer({
+        textContentSource: textContent,
+        container: textLayer,
+        viewport: page.getViewport({ scale: parseFloat(textLayer.style.getPropertyValue('--scale-factor')) })
+      }).promise.catch(function () { /* text layer optional */ });
+    }).catch(function () { /* text layer optional */ });
   }
 
   function chooseScale(width, height) {
@@ -178,20 +214,33 @@
   }
 
   function diffBoxes(oldCanvas, newCanvas) {
-    if (!oldCanvas || !newCanvas) return [];
-    if (oldCanvas.width !== newCanvas.width || oldCanvas.height !== newCanvas.height) return [];
+    if (!oldCanvas || !newCanvas) return { boxes: [], identical: true };
+    if (oldCanvas.width !== newCanvas.width || oldCanvas.height !== newCanvas.height) {
+      return { boxes: [], identical: false };
+    }
     var width = oldCanvas.width;
     var height = oldCanvas.height;
+    var totalPixels = width * height;
+
     var oldData = oldCanvas.getContext('2d').getImageData(0, 0, width, height).data;
     var newData = newCanvas.getContext('2d').getImageData(0, 0, width, height).data;
-    var mask = new Uint8Array(width * height);
+
+    var mask = new Uint8Array(totalPixels);
+    var diffPixels = 0;
     var index = 0;
-    for (var pixel = 0; pixel < width * height; pixel += 1, index += 4) {
-      var distance = Math.abs(oldData[index] - newData[index]) +
-        Math.abs(oldData[index + 1] - newData[index + 1]) +
-        Math.abs(oldData[index + 2] - newData[index + 2]);
-      if (distance > 36) mask[pixel] = 1;
+    for (var pixel = 0; pixel < totalPixels; pixel += 1, index += 4) {
+      var dr = Math.abs(oldData[index] - newData[index]);
+      var dg = Math.abs(oldData[index + 1] - newData[index + 1]);
+      var db = Math.abs(oldData[index + 2] - newData[index + 2]);
+      if (dr > 20 || dg > 20 || db > 20) {
+        if (dr + dg + db > 60) {
+          mask[pixel] = 1;
+          diffPixels += 1;
+        }
+      }
     }
+    /* Exact same page => zero changed pixels => clean, no tint at all. */
+    if (diffPixels === 0) return { boxes: [], identical: true };
 
     var boxes = [];
     for (var y = 0; y < height; y += 1) {
@@ -226,14 +275,33 @@
       if (!found) merged.push({ x: box.x, y: box.y, w: box.w, h: box.h });
     });
 
-    return merged.map(function (box) {
-      return {
-        x: Math.max(0, box.x - 2),
-        y: Math.max(0, box.y - 2),
-        w: box.w + 4,
-        h: box.h + 4
-      };
+    /* Keep only regions that hold a real cluster of differing pixels, so
+       stray anti-aliasing specks never tint the page. */
+    var filtered = [];
+    merged.forEach(function (box) {
+      if (box.w < 8 || box.h < 1) return;
+      var count = 0;
+      for (var yy = box.y; yy < box.y + box.h && yy < height; yy += 1) {
+        var rowStart = yy * width + box.x;
+        for (var xx = 0; xx < box.w && box.x + xx < width; xx += 1) {
+          if (mask[rowStart + xx]) count += 1;
+        }
+      }
+      if (count >= 16) filtered.push(box);
     });
+    if (filtered.length > 200) filtered.length = 200;
+
+    return {
+      boxes: filtered.map(function (box) {
+        return {
+          x: Math.max(0, box.x - 2),
+          y: Math.max(0, box.y - 2),
+          w: box.w + 4,
+          h: box.h + 4
+        };
+      }),
+      identical: false
+    };
   }
 
   function paintBoxes(overlay, boxes, side) {

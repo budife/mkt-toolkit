@@ -234,11 +234,26 @@
 /* ---------- Bandingkan File: lega layout, ringkasan, dan tampilan visual ---------- */
 
 .diff-page .main-card {
-  max-width: min(96vw, 1520px);
+  max-width: 100%;
   margin-right: auto;
   margin-left: auto;
 }
-.diff-page .main-card.is-compact { max-width: 1120px; }
+.diff-page .main-card.is-compact,
+.diff-page.is-compact .main-card { max-width: 1120px; }
+
+@media (min-width: 901px) {
+  #app-view > .diff-page.app-shell > .app-body.app-body-scroll {
+    padding: 0;
+  }
+  #app-view > .diff-page.app-shell > .app-body.app-body-scroll > .tool-card.main-card {
+    width: calc(100% - 48px);
+    max-width: none;
+    margin: 24px auto;
+  }
+  #app-view > .diff-page.app-shell > .app-body.app-body-scroll > .tool-card.main-card.is-compact {
+    max-width: 1120px;
+  }
+}
 
 .diff-mode-tabs {
   display: inline-flex;
@@ -323,6 +338,32 @@
   justify-content: space-between;
   padding: 10px 0 8px;
 }
+.diff-visual-toolbar .diff-visual-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--soft-muted);
+  cursor: pointer;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  user-select: none;
+  transition: all 0.15s;
+}
+.diff-visual-toolbar .diff-visual-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent-dark);
+}
+.diff-visual-toolbar .diff-visual-toggle-label {
+  font-weight: 600;
+  color: var(--ink);
+}
+.diff-visual-toolbar .diff-visual-toggle-icon {
+  font-size: 10px;
+  opacity: 0.6;
+}
 .diff-visual-caption {
   color: var(--soft-muted);
   font-size: 12px;
@@ -398,15 +439,41 @@
 .pdf-overlay {
   position: absolute;
   inset: 0;
+  z-index: 3;
   pointer-events: none;
 }
-.pdf-overlay.old { background: rgba(206, 61, 61, 0.08); }
-.pdf-overlay.new { background: rgba(72, 122, 48, 0.08); }
+.pdf-text-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  line-height: 1;
+  text-align: initial;
+  text-rendering: geometricPrecision;
+  pointer-events: auto;
+  cursor: text;
+  user-select: text;
+  overflow: hidden;
+}
+.pdf-text-layer span {
+  color: transparent;
+  position: absolute;
+  white-space: pre;
+  transform-origin: 0% 0%;
+}
+.pdf-text-layer ::selection {
+  background: rgba(43, 102, 217, 0.25);
+}
 .diff-box {
   position: absolute;
   border: 2px solid rgba(190, 52, 52, 0.9);
   border-radius: 2px;
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.75);
+}
+.diff-box.old {
+  background: rgba(206, 61, 61, 0.18);
+}
+.diff-box.new {
+  background: rgba(72, 122, 48, 0.18);
 }
 .diff-box.new {
   border-color: rgba(52, 112, 42, 0.9);
